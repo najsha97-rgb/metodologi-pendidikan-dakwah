@@ -1,0 +1,227 @@
+{
+  "title": "Sumbangan Manhajiyyah al-Tarbiyyah al-Da‘wiyyah",
+  "arabicTitle": "مِنَ التَّرْبِيَةِ الدَّعْوِيَّةِ إِلَى الْأُمَّةِ الْفَاضِلَةِ وَالْحَضَارَةِ الْجَدِيدَةِ",
+  "subtitle": "Pemetaan Strategik kepada Pembinaan Ummah Fadhilah (UF), Kuasa Nasional (KN) & Peradaban Baru Islam (PBI)",
+  "position": {
+    "tetralogi": [
+      {
+        "ar": "المُنْطَلَق",
+        "name": "Al-Munṭalaq",
+        "role": "Fikrah & Tauhid",
+        "desc": "Asas akidah murni dan keaslian prinsip syariat."
+      },
+      {
+        "ar": "العَوَائِق",
+        "name": "Al-‘Awā’iq",
+        "role": "Radar Risiko",
+        "desc": "Sistem imuniti dan pertahanan saf daripada keretakan."
+      },
+      {
+        "ar": "الرَّقَائِق",
+        "name": "Al-Raqā’iq",
+        "role": "Enjin Rohani",
+        "desc": "Tazkiyah jiwa, qiamullail, dan ketahanan ubudiah."
+      },
+      {
+        "ar": "المَسَار",
+        "name": "Al-Masār",
+        "role": "Polisi & Strategi",
+        "desc": "Seni bina perancangan bertahap, polisi dalaman & luar."
+      }
+    ],
+    "bridge": {
+      "ar": "مَنْهَجِيَّةُ التَّرْبِيَةِ الدَّعْوِيَّةِ (الْكِتَابُ السَّابِعُ)",
+      "name": "Manhajiyyah al-Tarbiyyah al-Da‘wiyyah",
+      "role": "Enjin Kejuruteraan Insan & Pengeluaran Kader Peradaban",
+      "desc": "Menukarkan seluruh fikrah, kerohanian, dan strategi siri Iḥyā’ Fiqh al-Da‘wah kepada sistem pendidikan hidup yang melahirkan kader pakar, usahawan tamkin, pemikir sains bertauhid, dan pemimpin kolektif."
+    }
+  },
+  "pillars": [
+    {
+      "code": "UF",
+      "ar": "الأُمَّةُ الفَاضِلَة",
+      "title": "Ummah Fadhilah (UF)",
+      "badge": "Masyarakat Madani Berakhlak & Berdaya Tahan",
+      "points": [
+        {
+          "head": "Entiti Akhlak 10 Rukun (Bab 3, MS 59–75)",
+          "desc": "Membina ekosistem moral komuniti menerusi qudwah hidup, amanah, itqān, dan kasih sayang kerana Allah.",
+          "cid": "ch03",
+          "page": 59
+        },
+        {
+          "head": "Integrasi 5 Dimensi & Pencantuman Serpihan (Bab 4, MS 87–90)",
+          "desc": "Menyatukan kepelbagaian latar belakang dan bakat umat menjadi satu kekuatan sosial yang padu.",
+          "cid": "ch04",
+          "page": 87
+        },
+        {
+          "head": "Rahmah Awam & Formula Kesetiaan (Bab 12, MS 359–365)",
+          "desc": "Merangkul masyarakat awam menerusi mazhab rahmah Ma‘ruf al-Karkhi dan formula taḥṣīl al-walā’ bagi menyediakan persekitaran subur untuk taubat.",
+          "cid": "ch12",
+          "page": 359
+        },
+        {
+          "head": "Tarbiah Luaran Menyeluruh (Penutup, MS 371–373)",
+          "desc": "Mendidik jutaan rakyat melalui buku awam, media digital, dan TV kebudayaan Islam agar rakyat bersedia menyokong negara adil.",
+          "cid": "ch13",
+          "page": 372
+        }
+      ]
+    },
+    {
+      "code": "KN",
+      "ar": "القُوَّةُ الوَطَنِيَّةُ وَالتَّمْكِين",
+      "title": "Kuasa Nasional (KN)",
+      "badge": "Kedaulatan Institusi, Kepakaran & Ekonomi Watan",
+      "points": [
+        {
+          "head": "Kepimpinan Kolektif & Syura Pakar (Bab 10, MS 261–264 & Bab 12, MS 339–358)",
+          "desc": "Menolak kultus za‘īm auḥad, membudayakan muktamar pemikiran (model Solvay), dan melahirkan pewarisan generasi kepimpinan.",
+          "cid": "ch12",
+          "page": 353
+        },
+        {
+          "head": "Era Pengkhususan & Lingkaran Pakar (Bab 9, MS 197–216 & Penutup, MS 372)",
+          "desc": "Membina rangkaian ulama, teknokrat, ahli parlimen, media, dan usahawan (lelaki & wanita) di sekeliling teras kepimpinan.",
+          "cid": "ch09",
+          "page": 197
+        },
+        {
+          "head": "Sugesti Industri & Segi Tiga Kuasa (Bab 11, MS 297–337 & Bab 12, MS 366–368)",
+          "desc": "Memperkukuh ekonomi watan, perindustrian, teori keadilan kharaj al-Barmaki, dan pembebasan akal kader daripada kemiskinan.",
+          "cid": "ch12",
+          "page": 366
+        },
+        {
+          "head": "Manuver Institusi & Pengurusan Krisis (Bab 6–8, MS 140–196)",
+          "desc": "Menggabungkan kekuatan institusi (al-Khaṭṭ al-Mu’assasī), ketahanan saf (Ma‘an Nu‘ānī), dan inisiatif kepeloporan.",
+          "cid": "ch06",
+          "page": 154
+        }
+      ]
+    },
+    {
+      "code": "PBI",
+      "ar": "الحَضَارَةُ الإِسْلَامِيَّةُ الجَدِيدَة",
+      "title": "Peradaban Baru Islam (PBI)",
+      "badge": "Kepimpinan Sains Bertauhid, Inovasi & Tamadun Sejagat",
+      "points": [
+        {
+          "head": "5 Prestasi Intelek Ketamadunan (Bab 5, MS 124–136)",
+          "desc": "Menguasai sains alam, jiwa merdeka, bahasa-sastera, sejarah tamadun, dan estetika seni berteraskan keterbukaan minda salaf.",
+          "cid": "ch05",
+          "page": 124
+        },
+        {
+          "head": "Revolusi Fizik Kuantum & Tauhid Saintifik (Bab 10, MS 257–267)",
+          "desc": "Meruntuhkan dogma ateisme materialistik dan membina jambatan persekutuan ilmiah bersama komuniti saintis antarabangsa.",
+          "cid": "ch10",
+          "page": 257
+        },
+        {
+          "head": "10 Hukum Evolusi & 8 Saluran Kreativiti (Bab 10, MS 268–295)",
+          "desc": "Menjadikan kebebasan berfikir, inovasi, dan kesejagatan kreativiti seluruh bangsa Muslim sebagai enjin tamadun baharu.",
+          "cid": "ch10",
+          "page": 268
+        },
+        {
+          "head": "Pembebasan Akal & Gabungan ‘Umrān–Iman (Bab 12, MS 361–370)",
+          "desc": "Memadukan pembangunan fizikal zaman al-Walid dengan roh al-Quran zaman Umar bin Abdul Aziz RA berlandaskan kemuliaan akal.",
+          "cid": "ch12",
+          "page": 369
+        }
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "part": "Mukadimah (MS 7–11)",
+      "doctrine": "Keikhlasan & Sanad Pewarisan",
+      "target": "UF",
+      "cid": "ch00",
+      "page": 8,
+      "impact": "Menjamin ketulusan dan keberkatan akar umbi gerakan."
+    },
+    {
+      "part": "Bab 1–2 (MS 13–52)",
+      "doctrine": "Fenomena Tarbiah & 5 Dimensi Usrah",
+      "target": "UF",
+      "cid": "ch02",
+      "page": 27,
+      "impact": "Membina sel sosial mukmin yang hidup dan seimbang."
+    },
+    {
+      "part": "Bab 3 (MS 53–80)",
+      "doctrine": "Entiti Akhlak & 10 Sifat Qudwah",
+      "target": "UF • KN",
+      "cid": "ch03",
+      "page": 59,
+      "impact": "Menegakkan integriti moral masyarakat dan kepimpinan."
+    },
+    {
+      "part": "Bab 4 (MS 81–118)",
+      "doctrine": "Pencantuman Serpihan & 20 Kaedah",
+      "target": "UF • KN",
+      "cid": "ch04",
+      "page": 90,
+      "impact": "Menyatukan kepelbagaian bakat menjadi kuasa kolektif."
+    },
+    {
+      "part": "Bab 5 (MS 119–140)",
+      "doctrine": "5 Prestasi Intelek Ketamadunan",
+      "target": "PBI",
+      "cid": "ch05",
+      "page": 124,
+      "impact": "Melahirkan kader serba boleh dalam sains, sastera & seni."
+    },
+    {
+      "part": "Bab 6–7 (MS 140–186)",
+      "doctrine": "Manuver Institusi & Ma‘an Nu‘ānī",
+      "target": "KN • UF",
+      "cid": "ch06",
+      "page": 154,
+      "impact": "Memelihara kestabilan saf & ketahanan jangka panjang."
+    },
+    {
+      "part": "Bab 8–9 (MS 187–216)",
+      "doctrine": "Kepeloporan & Era Pengkhususan",
+      "target": "KN • PBI",
+      "cid": "ch09",
+      "page": 197,
+      "impact": "Mengisi sektor strategik watan dengan pakar berintegriti."
+    },
+    {
+      "part": "Bab 10 (MS 217–296)",
+      "doctrine": "Fizik Kuantum, 10 Hukum & 8 Kreativiti",
+      "target": "PBI",
+      "cid": "ch10",
+      "page": 268,
+      "impact": "Mengembalikan kepimpinan sains bertauhid & inovasi sejagat."
+    },
+    {
+      "part": "Bab 11 (MS 297–337)",
+      "doctrine": "Sugesti Industri & Kejuruteraan Tamkin",
+      "target": "KN • PBI",
+      "cid": "ch11",
+      "page": 297,
+      "impact": "Membina kemandirian ekonomi, pasaran & prasarana umat."
+    },
+    {
+      "part": "Bab 12 (MS 338–370)",
+      "doctrine": "Kepimpinan, Walā’, Harta & Akal",
+      "target": "UF • KN • PBI",
+      "cid": "ch12",
+      "page": 361,
+      "impact": "Menyatukan sokongan rakyat, dana tamkin & kebebasan akal."
+    },
+    {
+      "part": "Penutup (MS 371–374)",
+      "doctrine": "Tarbiah Luaran & 3 Lingkaran Pakar",
+      "target": "UF • KN • PBI",
+      "cid": "ch13",
+      "page": 371,
+      "impact": "Pelan operasi segera untuk gerakan Islam kontemporari."
+    }
+  ]
+}

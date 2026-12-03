@@ -1,0 +1,25 @@
+{
+  "name": "Manhajiyyah al-Tarbiyyah al-Da‘wiyyah (منهجية التربية الدعوية)",
+  "short_name": "Manhajiah Tarbiah",
+  "description": "Aplikasi Web Progresif (PWA) Dwibahasa kitab Manhajiyyah al-Tarbiyyah al-Da‘wiyyah karya Asy-Syeikh Muhammad Ahmad al-Rasyid rahimahullah. Lengkap Mukadimah, 12 Bab & Penutup (MS 7–374), Matan Arab Bertashkil Penuh, Carian Pantas & Mod Luar Talian.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#091224",
+  "theme_color": "#0b1a36",
+  "orientation": "portrait-primary",
+  "lang": "ms",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

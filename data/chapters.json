@@ -1,0 +1,900 @@
+{
+  "bookTitle": "Manhajiyyah al-Tarbiyyah al-Da‘wiyyah",
+  "bookTitleArabic": "مَنْهَجِيَّةُ التَّرْبِيَةِ الدَّعْوِيَّةِ",
+  "subtitle": "Metodologi Pendidikan Dakwah — Siri Iḥyā’ Fiqh al-Da‘wah (Kitab Ketujuh)",
+  "author": "Asy-Syeikh Muhammad Ahmad al-Rasyid rahimahullah",
+  "authorArabic": "الأُسْتَاذُ مُحَمَّد أَحْمَد الرَّاشِد رَحِمَهُ اللهُ",
+  "totalChapters": 14,
+  "totalPages": 368,
+  "totalWords": 165002,
+  "totalFootnotes": 55,
+  "totalQuotes": 150,
+  "chapters": [
+    {
+      "id": "ch00",
+      "number": "00",
+      "title": "Mukadimah",
+      "arabicTitle": "مُقَدِّمَةُ الْكِتَابِ",
+      "description": "Keikhlasan, Masjid Husain Pasya, dan Amanah Pewarisan Dakwah",
+      "badge": "Keikhlasan & Sanad",
+      "pageStart": 7,
+      "pageEnd": 11,
+      "pagesCount": 5,
+      "wordCount": 2448,
+      "readingMinutes": 12,
+      "footnotesCount": 0,
+      "hasSummary": true,
+      "subtopics": [
+        {
+          "title": "Pengertian Pertama: Kuasa Ikhlas dan Pembebasan Diri daripada Upah Duniawi",
+          "page": 8
+        },
+        {
+          "title": "Pengertian Kedua: Keberkatan Sejarah, Kesinambungan Sanad dan Pewarisan Fikrah",
+          "page": 8
+        },
+        {
+          "title": "Dengan Percikan Fikiran Ijtihad, Metodologi Kita Berkembang",
+          "page": 9
+        },
+        {
+          "title": "Wasiat al-Mursyid Umar al-Tilmisani dan Sempadan Pemikiran Jemaah",
+          "page": 11
+        },
+        {
+          "title": "Nota Kaki",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "number": "01",
+      "title": "Bab 1: Mengamati Fenomena Tarbiah",
+      "arabicTitle": "الظَّاهِرَةُ التَّرْبَوِيَّةُ",
+      "description": "Hakikat pembinaan insan dalam gerakan Islam melepasi pemikiran serpihan",
+      "badge": "Asas Tarbiah",
+      "pageStart": 13,
+      "pageEnd": 24,
+      "pagesCount": 12,
+      "wordCount": 5293,
+      "readingMinutes": 25,
+      "footnotesCount": 0,
+      "hasSummary": true,
+      "subtopics": [
+        {
+          "title": "Pertama: Fenomena Tarbiah",
+          "page": 13
+        },
+        {
+          "title": "Faktor-faktor Kekuatan dan Kelemahan dalam Pengaruh Tarbiah",
+          "page": 16
+        },
+        {
+          "title": "Inovasi Tarbiah",
+          "page": 18
+        },
+        {
+          "title": "Percampuran Acuan Tarbiah",
+          "page": 18
+        },
+        {
+          "title": "Kepatuhan Perancangan Haraki kepada Hakikat Tarbiah",
+          "page": 21
+        },
+        {
+          "title": "Nota Kaki",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "number": "02",
+      "title": "Bab 2: Prinsip-Prinsip Komprehensif Tarbiah",
+      "arabicTitle": "جَوَامِعُ التَّرْبِيَةِ",
+      "description": "Tiang tunjang pembentukan syakhsiah, ibadah, ukhuwah, dan disiplin jemaah",
+      "badge": "Prinsip Tarbiah",
+      "pageStart": 25,
+      "pageEnd": 52,
+      "pagesCount": 28,
+      "wordCount": 12085,
+      "readingMinutes": 58,
+      "footnotesCount": 0,
+      "hasSummary": true,
+      "subtopics": [
+        {
+          "title": "Lima Dimensi Bersepadu bagi Prestasi Usrah",
+          "page": 27
+        },
+        {
+          "title": "Mendidik Mereka yang Terbiar Tanpa Disedari... dan Sentiasa Memelihara Mereka yang Telah Khatam",
+          "page": 32
+        },
+        {
+          "title": "Sumbangan Kesyumulan... dan Kurniaan Asas Dasar",
+          "page": 37
+        },
+        {
+          "title": "Keselarasan Mesej Dakwah yang Satu",
+          "page": 48
+        },
+        {
+          "title": "Nota Kaki Bab 2",
+          "page": 52
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "number": "03",
+      "title": "Bab 3: Entiti Akhlak",
+      "arabicTitle": "الْكُتْلَةُ الْأَخْلَاقِيَّةُ",
+      "description": "Benteng moral dan adab Islami sebagai perisai pendakwah mendepani fitnah",
+      "badge": "Akhlak Haraki",
+      "pageStart": 53,
+      "pageEnd": 80,
+      "pagesCount": 28,
+      "wordCount": 12011,
+      "readingMinutes": 57,
+      "footnotesCount": 0,
+      "hasSummary": true,
+      "subtopics": [
+        {
+          "title": "Apa Yang Sedang Berlaku",
+          "page": 53
+        },
+        {
+          "title": "Sifat-Sifat Luhur yang Wajib bagi Setiap Qudwah",
+          "page": 59
+        },
+        {
+          "title": "Rukun Kedua dalam Perbendaharaan Akhlak: Menghayati Tanggungjawab Peribadi",
+          "page": 65
+        },
+        {
+          "title": "Rukun Ketiga: Mengharap Besarnya Ganjaran Pahala",
+          "page": 66
+        },
+        {
+          "title": "Rukun Keempat: Kemurahan Hati dan Keluasan Berkorban Harta",
+          "page": 66
+        },
+        {
+          "title": "Sifat Kelima: Menggandakan Amal dan Melaksanakannya secara Itqan",
+          "page": 67
+        },
+        {
+          "title": "Sifat Keenam: Keseimbangan antara Ibadah Peribadi dengan Menjaga Maslahat Umat",
+          "page": 68
+        },
+        {
+          "title": "Sifat Ketujuh: Berpegang kepada 'Azimah dan Meninggalkan Rukhsah",
+          "page": 70
+        },
+        {
+          "title": "Sifat Kelapan: Berekreasi Menyegarkan Diri Selepas Keletihan",
+          "page": 72
+        },
+        {
+          "title": "Sifat Kesembilan: Memanjangkan Daya Kesabaran",
+          "page": 73
+        },
+        {
+          "title": "Rukun Kesepuluh: Mempersiapkan Jiwa untuk Kekal sebagai Murid Walau Sejauh Mana Sekalipun Diteladani oleh Para Pengikut",
+          "page": 75
+        },
+        {
+          "title": "Arus Amal Memperbetul Kelambatan Golongan yang Teragak-agak",
+          "page": 76
+        },
+        {
+          "title": "Nota Kaki Bab 3",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "number": "04",
+      "title": "Bab 4: Pencantuman Semula Serpihan",
+      "arabicTitle": "تَرْكِيبُ الشَّظَايَا",
+      "description": "Menyulam bakat, kecenderungan, dan latar belakang kader menjadi saf padu",
+      "badge": "Amal Jamaie",
+      "pageStart": 81,
+      "pageEnd": 118,
+      "pagesCount": 38,
+      "wordCount": 17426,
+      "readingMinutes": 83,
+      "footnotesCount": 0,
+      "hasSummary": true,
+      "subtopics": [
+        {
+          "title": "Teori Integrasi (Nazariyyat al-Takamul)",
+          "page": 83
+        },
+        {
+          "title": "Pewarisan Jama'i yang Murni di Segenap Pelusuk Bumi",
+          "page": 86
+        },
+        {
+          "title": "1. Integrasi dalam Dimensi Masa (al-Bu'd al-Zamani):",
+          "page": 87
+        },
+        {
+          "title": "2. Integrasi dalam Dimensi Ruang (al-Bu'd al-Makani):",
+          "page": 88
+        },
+        {
+          "title": "3. Integrasi dalam Dimensi Kemanusiaan (al-Bu'd al-Basyari):",
+          "page": 89
+        },
+        {
+          "title": "4. Integrasi dalam Dimensi Objektif (al-Bu'd al-Mawdhu'i):",
+          "page": 89
+        },
+        {
+          "title": "5. Integrasi dalam Dimensi Sarana (al-Bu'd al-Tawassuli):",
+          "page": 90
+        },
+        {
+          "title": "Sepuluh Kaedah Penetapan Kaedah Tarbawi ('Usyariyyah fi al-Taq'id al-Tarbawi)",
+          "page": 90
+        },
+        {
+          "title": "Kaedah Pertama: Mengutamakan Pengasasan Bersandarkan Syarak (al-Ta'shil al-Syar'i) bagi Segala Gerak Kerja Tarbiah, serta Mendidik Para Pendakwah Menuntut Keaslian",
+          "page": 91
+        },
+        {
+          "title": "Kaedah Kedua: Mengharuskan Pencedokan Ilmu daripada Tamadun Lain Selain Islam Selagi Tidak Bercanggah dengan Hakikat Iman, Hukum Syarak, dan Maqasidnya",
+          "page": 91
+        },
+        {
+          "title": "Kaedah Ketiga: Penderitaan Mematangkan Para Pendakwah; Kesedaran Terbina Melalui Akumulasi Perlahan Pelbagai Emosi daripada Amalan Praktikal; Maka Kematangan Berperingkat dalam Amal Dakwah Merupakan Jalan Mencapai Ketelitian (al-Itqan)",
+          "page": 92
+        },
+        {
+          "title": "Kaedah Keempat: Mengambil Tindakan Fleksibel Berdasarkan Nisbah (al-Tasarruf al-Nisbi) dan Menyediakan Pelbagai Alternatif",
+          "page": 93
+        },
+        {
+          "title": "Kaedah Kelima: Mengimbangi antara Perkara yang Bertentangan (al-Naqa'idh) dan Perkara yang Saling Melengkapi (al-Mutakamilat)",
+          "page": 94
+        },
+        {
+          "title": "Kaedah Keenam: Tarbiah Menyahut Cabaran Menghasilkan Sumbangan yang Jauh Lebih Agung Berbanding Sumbangan Perancangan Tarbawi Semata-mata",
+          "page": 95
+        },
+        {
+          "title": "Kaedah Ketujuh: Mengikat Para Perancang dengan Matlamat \"Realistik\" Semata-mata Bukanlah Suatu Kebenaran Mutlak",
+          "page": 96
+        },
+        {
+          "title": "Kaedah Kelapan: Menuntut Kesatuan Hati dan Maknawi antara Para Pendakwah Melalui Amalan Syura (Talab al-Wahdah al-Qalbiyyah al-Ma'nawiyyah bayna al-Du'at 'abra al-Mumarasah al-Syurawiyyah)",
+          "page": 97
+        },
+        {
+          "title": "Kaedah Kesembilan: Pemikiran yang Lurus adalah Permulaan Islah (Anna al-Fikr al-Qawim Mubtada' al-Islah)",
+          "page": 98
+        },
+        {
+          "title": "Kaedah Kesepuluh: Dialog antara Pendakwah adalah Penggerak Pemikiran, Bukannya Imla' (Dikte) Mahupun Keistimewaan Tokoh Genius Semata-mata (Anna al-Hiwar bayna al-Du'at Huwa alladhi Yūqizhu al-Afkār, Laysa al-Imlā', wa lā Infirād al-Nawābigh)",
+          "page": 100
+        },
+        {
+          "title": "Sepuluh Hala Tuju Utama Tarbiah ('Usyariyyah Tarsudu al-Tawajjuhat al-Tarbawiyyah al-Ra'isah)",
+          "page": 100
+        },
+        {
+          "title": "Hala Tuju Pertama: Menguasai Pemanfaatan Asas Keagamaan (Rukn al-Tadayyun) dalam Jiwa Manusia yang Mengurniakan Kelebihan Mutlak Berterusan Mengatasi Pihak Lain",
+          "page": 100
+        },
+        {
+          "title": "Hala Tuju Kedua: Menyempurnakan Pemanfaatan daripada Kurniaan Kesejagatan Antarabangsa (Istifa' al-Istifadah min 'Atha' al-'Alamiyyah)",
+          "page": 101
+        },
+        {
+          "title": "Hala Tuju Ketiga: Memecahkan Kepompong dan Melangkah Keluar Menuju Kehidupan Luas yang Lapang (Kasr al-Qawqa'ah wal-Khuruj ila al-Hayah al-Fasihah)",
+          "page": 101
+        },
+        {
+          "title": "Hala Tuju Keempat: Keyakinan Bahawa Mencapai Kedalaman Tarbawi Merupakan Kejayaan Teragung yang Menjadi Pengukur Sebenar Kejayaan Gerakan Dakwah (al-Yaqin bi anna Tahqiq al-'Umq al-Tarbawi Huwa al-Injaz al-A'zham alladhi Yuqasu bihi Mada Najah al-Da'wah)",
+          "page": 103
+        },
+        {
+          "title": "Hala Tuju Kelima: Mendidik Pendakwah Menerima Hubungan Kerjasama dengan Rakan Sekutu (Tarbiyyah al-Du'at 'ala Qabul al-Ta'amul ma'a al-Halif)",
+          "page": 103
+        },
+        {
+          "title": "Hala Tuju Keenam: Menemui dan Menyantuni Keperluan Hidup Masyarakat (al-Iltiqa' ma'a Hajat al-Nas)",
+          "page": 104
+        },
+        {
+          "title": "Hala Tuju Ketujuh: Memanfaatkan Titik Kelemahan Para Pengikut Tatanan Dunia Baharu (Istitsmaruna li Nuqtat Dha'f Atba' al-Nizham al-'Alami al-Jadid)",
+          "page": 104
+        },
+        {
+          "title": "Hala Tuju Kelapan: Persidangan Pemikiran Kepimpinan Merupakan Keperluan yang Seimbang dengan Langkah Pentadbiran (al-Mu'tamarāt al-Fikriyyah al-Qiyādiyyah Dharūrah Muwāziyah li Tadābīr al-Idārah)",
+          "page": 105
+        },
+        {
+          "title": "Hala Tuju Kesembilan: Mengarabkan Bahagian-Bahagian Bukan Arab ('Ajam) dalam Gerakan Dakwah (Ta'rib al-Ajza' al-A'jamiyyah min al-Da'wah)",
+          "page": 106
+        },
+        {
+          "title": "Hala Tuju Kesepuluh: Menguasai Kemahiran Menyebarkan Kasih Sayang Kerana Allah (Itqan San'at Isya'at al-Hubb fillah)",
+          "page": 106
+        },
+        {
+          "title": "Alfiah Ibnu Salik dalam Nahu Tarbawi Rekonstruktif (Alfiyyah Ibni Sālik fī al-Naḥw al-Tarbawī al-Tarkībī)",
+          "page": 108
+        },
+        {
+          "title": "Nota Kaki Bab 4",
+          "page": 118
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "number": "05",
+      "title": "Bab 5: Prestasi Intelek Ketamadunan",
+      "arabicTitle": "الْأَدَاءُ الْمَعْرِفِيُّ الْحَضَارِيُّ",
+      "description": "Mengintegrasikan kekuatan spiritual dengan kecemerlangan ilmu dan tamadun",
+      "badge": "Ilmu & Tamadun",
+      "pageStart": 119,
+      "pageEnd": 140,
+      "pagesCount": 22,
+      "wordCount": 9577,
+      "readingMinutes": 46,
+      "footnotesCount": 0,
+      "hasSummary": true,
+      "subtopics": [
+        {
+          "title": "Generasi Salaf Kita yang Bertamadun: Pemilik Metodologi & Minda Terbuka",
+          "page": 121
+        },
+        {
+          "title": "Golongan Merdeka & Sasterawan Pencinta Keindahan... Mengembara di Muka Bumi",
+          "page": 124
+        },
+        {
+          "title": "Prestasi Pertama: Merenung Ciptaan, Meneliti Sistem Makhluk & Keajaiban Alam Semesta",
+          "page": 124
+        },
+        {
+          "title": "Prestasi Kedua: Mendendangkan Nasyid Kebebasan & Menghayati Ketinggian Syakhsiah Golongan Merdeka",
+          "page": 127
+        },
+        {
+          "title": "Prestasi Ketiga: Meluaskan Jangkauan Bahasa & Memetik Mutiara Sastera",
+          "page": 128
+        },
+        {
+          "title": "Prestasi Keempat: Meneliti Sejarah & Peristiwa Zaman",
+          "page": 132
+        },
+        {
+          "title": "Prestasi Kelima: Menyuburkan Penghayatan Seni & Estetika",
+          "page": 133
+        },
+        {
+          "title": "Hakikat di Lapangan, Ilham Muzium & Ibrah Pelancongan Pengembaraan",
+          "page": 137
+        },
+        {
+          "title": "Nota Kaki Bab 5",
+          "page": 140
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "number": "06",
+      "title": "Bab 6: Manuver & Keanjalan Tarbiah",
+      "arabicTitle": "الْمُنَاوَرَةُ التَّرْبَوِيَّةُ",
+      "description": "Seni pedagogi murabbi mengendalikan perbezaan mad'u dan keluwesan wasilah",
+      "badge": "Pedagogi Murabbi",
+      "pageStart": 140,
+      "pageEnd": 164,
+      "pagesCount": 25,
+      "wordCount": 11710,
+      "readingMinutes": 56,
+      "footnotesCount": 4,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "BAB 6: MANUVER & KEANJALAN TARBIAH (المُنَاوَرَةُ التَّرْبَوِيَّة)",
+          "page": 141
+        },
+        {
+          "title": "Pemurnian Tarbiah (Tamhīṣ al-Tarbiyyah) & Penapisan Saf Gerakan",
+          "page": 141
+        },
+        {
+          "title": "Model Penyokong (Namādhij al-Muwālīn) & Cabaran Tarbiah",
+          "page": 142
+        },
+        {
+          "title": "Membaiki & Menampung Lompang Metodologi Tarbiah (Al-Tarmīm wa Saddu al-Naqṣ)",
+          "page": 144
+        },
+        {
+          "title": "MANUVER TARBIAH BAGI MEMAJUKAN PRESTASI DAKWAH",
+          "page": 154
+        },
+        {
+          "title": "Landasan Pertama: Pengukuhan Institusi (al-Khath al-Mu'assasi)",
+          "page": 154
+        },
+        {
+          "title": "Landasan Kedua: Kaedah Pentadbiran dan Kreativiti (al-Khaṭṭ al-Idārī wal-Ibdā‘ī)",
+          "page": 161
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "number": "07",
+      "title": "Bab 7: Bersama Kita Memikul Kesukaran",
+      "arabicTitle": "مَعاً نُعَانِي",
+      "description": "Diagnosis dan rawatan tuntas keletihan rohani (futūr) serta tribulasi medan",
+      "badge": "Rawatan & Sabar",
+      "pageStart": 165,
+      "pageEnd": 186,
+      "pagesCount": 22,
+      "wordCount": 11990,
+      "readingMinutes": 57,
+      "footnotesCount": 15,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "7. BERSAMA KITA MEMIKUL KESUKARAN (مَعاً نُعَانِي)",
+          "page": 165
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "number": "08",
+      "title": "Bab 8: Metodologi Prestasi Kepeloporan",
+      "arabicTitle": "مَنْهَجِيَّةُ الْأَدَاءِ الرِّيَادِيِّ",
+      "description": "Strategi kepimpinan proaktif, inisiatif riyādah, dan pengukuhan saf haraki",
+      "badge": "Kepeloporan",
+      "pageStart": 187,
+      "pageEnd": 196,
+      "pagesCount": 10,
+      "wordCount": 4259,
+      "readingMinutes": 20,
+      "footnotesCount": 0,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "Nama Yang Berpadanan Dengan Hakikatnya (Ism ‘alā Musammā)",
+          "page": 188
+        },
+        {
+          "title": "Kami Binakan Mimbar Untukmu... Kini Kewajipanmu Ialah Memanjatnya",
+          "page": 192
+        },
+        {
+          "title": "Kitalah Para Khalifah di Muka Bumi (Nahnu al-Khulafā' fī al-Arḍ)",
+          "page": 194
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "number": "09",
+      "title": "Bab 9: Penyesuaian dengan Era Pengkhususan",
+      "arabicTitle": "مَنْهَجِيَّةُ التَّجَانُسِ مَعَ عَصْرِ التَّخَصُّصِ",
+      "description": "Transformasi keterbukaan medan awam dan pengukuhan pakar dakwah pelbagai bidang",
+      "badge": "Era Pengkhususan",
+      "pageStart": 197,
+      "pageEnd": 216,
+      "pagesCount": 20,
+      "wordCount": 7930,
+      "readingMinutes": 38,
+      "footnotesCount": 0,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "Takdir Kita: Memperbaiki Kehidupan di Zaman Yang Rumit",
+          "page": 198
+        },
+        {
+          "title": "Bersama Manusia... Di Tengah Kebingitan Pasar Mereka Kita Ditarbiah",
+          "page": 199
+        },
+        {
+          "title": "Telah Berlalu Zaman Primitif (Dhahaba Zaman al-Bidā'iyyah)",
+          "page": 204
+        },
+        {
+          "title": "Keunggulan Kualitatif Kita Melayakkan Kita Memimpin Manusia",
+          "page": 205
+        },
+        {
+          "title": "Kepimpinan Yang Penyayang Memelihara Cita-cita Yang Menggunung",
+          "page": 208
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "number": "10",
+      "title": "Bab 10: Tugasan Fizik Dakwah",
+      "arabicTitle": "مُهِمَّةُ الْفِيزْيَاءِ الدَّعَوِيَّةِ",
+      "description": "Iktibar sejarah sains, fizik kuantum, dan hukum evolusi dinamika dakwah",
+      "badge": "Fizik Dakwah",
+      "pageStart": 217,
+      "pageEnd": 296,
+      "pagesCount": 80,
+      "wordCount": 37170,
+      "readingMinutes": 177,
+      "footnotesCount": 3,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "(Muhimmah al-Fīziyā' al-Da‘wiyyah)",
+          "page": 217
+        },
+        {
+          "title": "(Wa Tafattaḥat Akmām al-Zaharāt)",
+          "page": 245
+        },
+        {
+          "title": "(al-Naqlah al-Ḥāsimah allatī Ḥaqqaqathā Fīziyā' al-Kamm)",
+          "page": 248
+        },
+        {
+          "title": "Tujuh Isyarat Pedagogi Kuantum (Sab‘iyyat al-Iḥā'āt al-Kammiyyah)",
+          "page": 257
+        },
+        {
+          "title": "Perbandingan Kedua: Elit Tokoh Pemimpin Unggul (Qiyādah al-Qillah)",
+          "page": 260
+        },
+        {
+          "title": "Isyarat Ketiga: Matahari Tanpa Planet (Syamsun Bilā Kawākib)",
+          "page": 261
+        },
+        {
+          "title": "Isyarat Keempat: Persidangan Solvay 1927 (Mu'tamar Solvay)",
+          "page": 262
+        },
+        {
+          "title": "Isyarat Kelima: Sifat Sejagat Kreativiti Sains & Dakwah (‘Ālamiyyah al-Ibdā‘)",
+          "page": 264
+        },
+        {
+          "title": "Isyarat Keenam: Menggandakan Impak Menerusi Sains & Teknologi Moden",
+          "page": 265
+        },
+        {
+          "title": "Sepuluh Hukum Evolusi Dakwah (‘Usyāriyyah al-Tatawwur al-Da‘wī)",
+          "page": 268
+        },
+        {
+          "title": "1. Kesinambungan Langkah, Sifat Bertahap, dan Perancangan Berperingkat",
+          "page": 268
+        },
+        {
+          "title": "2. Membina Semangat Kerja Berpasukan (Rūḥ al-Farīq)",
+          "page": 269
+        },
+        {
+          "title": "3. Gerakan Islam Berteraskan Pengkhususan Bersepadu (al-Takhaṣṣuṣāt al-Mutakāmilah)",
+          "page": 270
+        },
+        {
+          "title": "4. Ketokohan Wilayah-wilayah Dakwah Veteran (Ustādhiyyah al-Aqṭār al-Mukhaḍramah)",
+          "page": 272
+        },
+        {
+          "title": "\"Dia Mendahuluiku Dua Tahun, Lalu Dia Memiliki Dua Akal\"",
+          "page": 273
+        },
+        {
+          "title": "5. Pewarisan Generasi dan Kesetiaan Terhadap Salaf (Tawālī al-Ajyāl wal-Wafā’ lis-Salaf)",
+          "page": 273
+        },
+        {
+          "title": "6. Projek Ketamadunan yang Syumul (al-Masyrū‘ al-Ḥaḍārī al-Syumūlī)",
+          "page": 274
+        },
+        {
+          "title": "Di Atas Belakang Kuda Fizik Kita Melangkah Membuka Gelanggang",
+          "page": 275
+        },
+        {
+          "title": "7. Memantau Impak Sains Terhadap Dinamika Kehidupan dan Penguasaan Pusat Pengaruh",
+          "page": 275
+        },
+        {
+          "title": "8. Memanfaatkan Sains dan Mukjizat al-Quran bagi Menyemai Keimanan",
+          "page": 277
+        },
+        {
+          "title": "Nasihat Menerusi Senandung Kebebasan",
+          "page": 278
+        },
+        {
+          "title": "9. Kebebasan Merupakan Laluan Terdekat Menuju Matlamat Kita",
+          "page": 278
+        },
+        {
+          "title": "Kreativiti Mengetuai Ketumbukan Kilauan Cahaya",
+          "page": 279
+        },
+        {
+          "title": "10. Kreativiti Golongan Pencipta Merupakan Faktor Terkuat dalam Evolusi Dakwah",
+          "page": 279
+        },
+        {
+          "title": "\"Duduklah Bersama Kami Menghayati Nilai Kreativiti Selama Sesaat\"",
+          "page": 283
+        },
+        {
+          "title": "1. Kreativiti Menerusi Ukiran Sejak Usia Kanak-kanak (al-Ibdā‘ bin-Naqsyi al-Mubakkir)",
+          "page": 292
+        },
+        {
+          "title": "2. Kreativiti Menerusi Bentuk Visual (al-Ibdā‘ bil-Asykāl)",
+          "page": 293
+        },
+        {
+          "title": "3. Kreativiti Menerusi Pemerhatian Alam (al-Ibdā‘ bil-Musyāhadah)",
+          "page": 293
+        },
+        {
+          "title": "4. Kreativiti Menerusi Teka-Teki (al-Ibdā‘ bil-Alghāz)",
+          "page": 293
+        },
+        {
+          "title": "5. Kreativiti Menerusi Penceritaan Kisah (al-Ibdā‘ bil-Qiṣṣah)",
+          "page": 293
+        },
+        {
+          "title": "6. Kreativiti Menerusi Kebersamaan Menghayati Hidup (al-Ibdā‘ bil-Mu‘āyasyah)",
+          "page": 293
+        },
+        {
+          "title": "7. Kreativiti Menerusi Kemahiran Berpidato (al-Ibdā‘ bil-Khiṭābah)",
+          "page": 293
+        },
+        {
+          "title": "8. Kreativiti Menerusi Latihan Daya Ingatan (al-Ibdā‘ bidh-Dhākirah)",
+          "page": 293
+        },
+        {
+          "title": "Kita Mengadaptasi Ilmu Lalu Mengagihkannya (Nasriqu al-‘Ilma wa Nuwazzi‘uh)",
+          "page": 295
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "number": "11",
+      "title": "Bab 11: Tarbiah Berpandukan Sugesti Industri",
+      "arabicTitle": "مَنْهَجُ التَّرْبِيَةِ بِإِيحَاءَاتِ الصِّنَاعَةِ",
+      "description": "Kejuruteraan institusi, ketahanan ekonomi, dan seni pengurusan peradaban",
+      "badge": "Industri & Tamkin",
+      "pageStart": 297,
+      "pageEnd": 337,
+      "pagesCount": 41,
+      "wordCount": 17294,
+      "readingMinutes": 82,
+      "footnotesCount": 19,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "CUKUP DI SINI (QAṬ)",
+          "page": 297
+        },
+        {
+          "title": "Langkah-langkah Pelaksanaan (al-Khuṭuwāt)",
+          "page": 299
+        },
+        {
+          "title": "Kita Bersekutu dengan Majoriti Umat Islam (Nuhālifu Sawād al-Muslimīn)",
+          "page": 300
+        },
+        {
+          "title": "Mengapa Anjakan Ini Berlaku? (Limādhā Hādhā al-Taḥawwul?)",
+          "page": 303
+        },
+        {
+          "title": "CARTA ALIR PERKEMBANGAN SEJARAH SILAM DAN MASA DEPAN DAKWAH (Mukhaṭṭaṭ al-Taṭawwur al-Māḍī wal-Mustaqbalī)",
+          "page": 314
+        },
+        {
+          "title": "Jangkitan Positif Industri dan Penyebarannya (‘Adwā al-Ṣinā‘ah wa Intisyāruhā)",
+          "page": 316
+        },
+        {
+          "title": "Mazhab Salaf dalam Menaruh Keyakinan Terhadap Perindustrian (Madhhab al-Salaf fī al-Thiqah bi-al-Ṣinā‘ah)",
+          "page": 318
+        },
+        {
+          "title": "Bab Apa yang Disebutkan Mengenai Pasar-pasar Menurut al-Bukhari",
+          "page": 319
+        },
+        {
+          "title": "Umar bin al-Khattab: Perniagaan Itu Satu Pertiga Pemerintahan",
+          "page": 319
+        },
+        {
+          "title": "Mengqaskan Kewajipan Dakwah di Atas Kewajipan Negara",
+          "page": 320
+        },
+        {
+          "title": "Wawasan Sahabat Huwaitib bin Abdul Uzza al-Qurasyi RA",
+          "page": 321
+        },
+        {
+          "title": "Kesetaraan Darjat Perniagaan dan Jihad dalam al-Quran",
+          "page": 322
+        },
+        {
+          "title": "Keteladanan Harta Abu Bakr, Uthman, dan Keluarga Sa‘d bin ‘Ubadah RA",
+          "page": 323
+        },
+        {
+          "title": "Kesimpulan-Kesimpulan Penting",
+          "page": 325
+        },
+        {
+          "title": "Clinton, Kemudian Bush, Mengheret Kita Menuju Harta dengan Rantai",
+          "page": 326
+        },
+        {
+          "title": "Menjawab Bantahan Negara-Negara Miskin",
+          "page": 326
+        },
+        {
+          "title": "Menjawab Bantahan Negara-Negara di Bawah Cengkaman Kezaliman",
+          "page": 328
+        },
+        {
+          "title": "Mengapakah Kalian Masih Terpegun?",
+          "page": 329
+        },
+        {
+          "title": "Namun Aku Berlepas Diri daripada Sikap Melulu Kalian!",
+          "page": 329
+        },
+        {
+          "title": "Pengajaran daripada Ribuan Beca di Kota Dhaka",
+          "page": 330
+        },
+        {
+          "title": "Menjawab Tiga Kebimbangan Klasik",
+          "page": 331
+        },
+        {
+          "title": "Antara Jurutera Bergaji dengan Pemilik Industri",
+          "page": 332
+        },
+        {
+          "title": "Meluruskan Salah Faham Istilah \"Projek Perindustrian Gergasi\"",
+          "page": 332
+        },
+        {
+          "title": "Permulaan Projek Ialah Sebuah Dana",
+          "page": 333
+        },
+        {
+          "title": "Peluang Perindustrian Kecil Mendepani Perjanjian Perdagangan Dunia (WTO)",
+          "page": 334
+        },
+        {
+          "title": "Telusurilah Haluan Perjuangan... dan Binalah Satu Tonggak dalam Projek Gergasi",
+          "page": 335
+        },
+        {
+          "title": "Teladan Wahyu Pertama: Bergerak dengan Pertolongan Allah",
+          "page": 336
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "number": "12",
+      "title": "Bab 12: Mencapai Kemuncak",
+      "arabicTitle": "بُلُوغُ الذُّرْوَةِ",
+      "description": "Formula kepimpinan, memenangi kesetiaan awam, generasi kepimpinan, dan pembebasan akal",
+      "badge": "Puncak Kepimpinan",
+      "pageStart": 338,
+      "pageEnd": 370,
+      "pagesCount": 33,
+      "wordCount": 14289,
+      "readingMinutes": 68,
+      "footnotesCount": 13,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "BARANGKALI (Rubbamā)",
+          "page": 338
+        },
+        {
+          "title": "Dua Laluan Kepimpinan Kolektif",
+          "page": 339
+        },
+        {
+          "title": "Takdir Menjamin Kewujudan Blok Positif dalam Jemaah Setiap Hari, Namun Anggotanya Silih Berganti",
+          "page": 342
+        },
+        {
+          "title": "Titik Fokus Kepimpinan yang Menghimpunkan Serpihan Positif",
+          "page": 343
+        },
+        {
+          "title": "Dalam Kalangan Bukan Pendakwah Terdapat Pelbagai Potensi yang Boleh Dimanfaatkan oleh Pelan Dakwah",
+          "page": 345
+        },
+        {
+          "title": "Metodologi Prestasi Kepimpinan Membolehkan Hala Tuju Projek Peradaban Dipandu",
+          "page": 348
+        },
+        {
+          "title": "Pembentukan Seorang Pendakwah Hakikatnya Diterjemahkan oleh Proses Kolektif dengan Seribu Pengaruh",
+          "page": 349
+        },
+        {
+          "title": "Melucutkan Proses Pengumpulan Kader daripada Sungai-Sungai Kepimpinannya Akan Menghentikannya",
+          "page": 352
+        },
+        {
+          "title": "Hanya Insan Berbuat Baik, Mendahului, Bermusyawarah, Berdialog, lagi Proaktif yang Memimpin Kita",
+          "page": 353
+        },
+        {
+          "title": "Manhaj Kita Hanya Sempurna Apabila Kita Mencintai Masyarakat Awam dan Memenangi Kesetiaan Mereka",
+          "page": 359
+        },
+        {
+          "title": "Golongan Awam yang Serba Kekurangan Mempunyai Fungsi Perancangan yang Kita Perlukan",
+          "page": 362
+        },
+        {
+          "title": "Amal Jamaie Memungkinkan Himpunan Kesan Merentasi Generasi",
+          "page": 365
+        },
+        {
+          "title": "Tinta Hitam... dan Celupan Merah... Menyirami Mawar Putih Kita",
+          "page": 366
+        },
+        {
+          "title": "Mawar Putih Kita di dalam Bekas Kuning Emas",
+          "page": 366
+        },
+        {
+          "title": "Setitik dalam Imaginasi... Sebuah Epik pada Kesudahannya",
+          "page": 368
+        }
+      ]
+    },
+    {
+      "id": "ch13",
+      "number": "13",
+      "title": "Penutup Kitab (Khātimah)",
+      "arabicTitle": "خَاتِمَةُ الْكِتَابِ",
+      "description": "Pelan tindakan praktikal, tarbiah luaran, dan seruan akhir buat pendakwah",
+      "badge": "Penutup & Amanat",
+      "pageStart": 371,
+      "pageEnd": 374,
+      "pagesCount": 4,
+      "wordCount": 1520,
+      "readingMinutes": 7,
+      "footnotesCount": 1,
+      "hasSummary": false,
+      "subtopics": [
+        {
+          "title": "Amma Ba‘du...",
+          "page": 371
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#0b1a36">
+  <meta name="description" content="Aplikasi Web Progresif (PWA) Dwibahasa kitab Manhajiyyah al-Tarbiyyah al-Da‘wiyyah (منهجية التربية الدعوية) karya Asy-Syeikh Muhammad Ahmad al-Rasyid rahimahullah. Lengkap Mukadimah, 12 Bab & Penutup (MS 7–374), Matan Arab Bertashkil Penuh & Mod Luar Talian.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Manhajiyyah al-Tarbiyyah al-Da‘wiyyah | Metodologi Pendidikan Dakwah</title>
+
+  <!-- Open Graph / WhatsApp / Telegram Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Manhajiyyah al-Tarbiyyah al-Da‘wiyyah | Metodologi Pendidikan Dakwah">
+  <meta property="og:description" content="Naskhah Digital Dwibahasa (Melayu–Arab Bertashkil) karya Asy-Syeikh Muhammad Ahmad al-Rasyid rahimahullah — Siri Iḥyā’ Fiqh al-Da‘wah (Kitab Ketujuh).">
+  <meta property="og:image" content="./images/cover_manhajiah.jpg">
+
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- Google Fonts: Amiri (Arabic), Outfit (Headings), Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#beranda" id="brandHomeLink">
+        <img class="brand-logo" src="./icons/icon-192.png" alt="Kulit Manhajiyyah al-Tarbiyyah al-Da‘wiyyah" width="42" height="42">
+        <div class="brand-text">
+          <div class="brand-title">Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</div>
+          <div class="brand-sub">Siri Iḥyā’ Fiqh al-Da‘wah • Kitab Ketujuh</div>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-amber" id="btnInstallPwa" hidden>Pasang App</button>
+        <button type="button" class="btn btn-icon" id="btnThemeToggle" title="Tukar Tema Cerah / Gelap">
+          <span class="theme-icon-to-light" aria-hidden="true">☀️<span class="sr-only">Tukar ke mod cerah</span></span>
+          <span class="theme-icon-to-dark" aria-hidden="true">🌙<span class="sr-only">Tukar ke mod gelap</span></span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btnInfoDialog" title="Maklumat Naskhah & Panduan">ⓘ</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Navigasi Utama">
+    <div class="nav-tabs-inner">
+      <button type="button" class="tab-btn active" data-view="beranda">🏠 Beranda</button>
+      <button type="button" class="tab-btn" data-view="pembaca">📖 Pembaca Kitab</button>
+      <button type="button" class="tab-btn" data-view="infografik">📊 Ringkasan &amp; Infografik</button>
+      <button type="button" class="tab-btn" data-view="pbi">🏛️ Gagasan PBI</button>
+      <button type="button" class="tab-btn" data-view="hikmah">✨ Mutiara Hikmah</button>
+      <button type="button" class="tab-btn" data-view="carian">🔍 Carian Penuh</button>
+      <button type="button" class="tab-btn" data-view="penanda">★ Penanda &amp; Nota Kaki</button>
+    </div>
+  </nav>
+
+  <main class="app-main">
+    <!-- VIEW 1: BERANDA -->
+    <section id="view-beranda" class="view-section active">
+      <article class="hero-card">
+        <button type="button" class="hero-cover-btn" id="btnCoverPhilosophyImg" title="Klik untuk melihat Falsafah Kulit &amp; Epigraf Kitab">
+          <img class="hero-cover" src="./images/cover_manhajiah.jpg" alt="Kulit Kitab Manhajiyyah al-Tarbiyyah al-Da‘wiyyah">
+          <span class="hero-cover-hint">🎨 Singkap Falsafah Kulit</span>
+        </button>
+        <div class="hero-content">
+          <div class="hero-badge">✦ Siri Iḥyā’ Fiqh al-Da‘wah — Kitab Ketujuh</div>
+          <p class="hero-arabic" dir="rtl">مَنْهَجِيَّةُ التَّرْبِيَةِ الدَّعْوِيَّةِ</p>
+          <p class="hero-epigraph" dir="rtl">«سَيْفٌ ... وَمِحْرَابٌ ... وَدَمْعَةُ عَابِدٍ»</p>
+          <h1 class="hero-title">Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</h1>
+          <p class="hero-desc">
+            <strong>Metodologi Pendidikan Dakwah</strong> karya <em>Asy-Syeikh Muhammad Ahmad al-Rasyid rahimahullah</em>. Edisi digital dwibahasa lengkap dengan teks Melayu terselaras, matan Arab bertashkil penuh halaman demi halaman, 88 subtajuk fokus, nota kaki ilmiah, 150 mutiara hikmah, dan carian pantas luar talian.
+          </p>
+          <div class="hero-stats" id="heroStats">
+            <span class="stat-pill"><strong>14</strong> Bahagian (MS 7–374)</span>
+            <span class="stat-pill"><strong>88</strong> Subtajuk Fokus</span>
+            <span class="stat-pill"><strong>150</strong> Mutiara Hikmah</span>
+            <span class="stat-pill"><strong>12</strong> Infografik &amp; PBI</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-amber" id="btnStartReading">📖 Mula Membaca</button>
+            <button type="button" class="btn btn-primary" id="btnResumeHero" hidden>▶ Sambung Bacaan</button>
+            <button type="button" class="btn" id="btnCoverPhilosophy" style="background:rgba(217,155,38,0.18);color:#fde68a;border-color:rgba(245,193,92,0.45);">🎨 Falsafah Kulit &amp; Epigraf</button>
+            <button type="button" class="btn" id="btnOpenSearchHero" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">🔍 Cari Topik</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="spotlight-grid">
+        <div class="spotlight-card warm" id="dailyQuoteCard">
+          <div class="spotlight-label">✨ Mutiara Hikmah Tarbawi</div>
+          <div id="dailyQuoteBody">Memuatkan mutiara hikmah...</div>
+        </div>
+        <div class="spotlight-card" id="resumeStatusCard">
+          <div class="spotlight-label">📌 Kemajuan &amp; Akses Pantas</div>
+          <div id="resumeStatusBody">
+            <p style="margin:0 0 12px;color:var(--text-muted);font-size:0.9rem;">
+              Pilih mana-mana bab di bawah atau gunakan carian penuh untuk menyelusuri 368 halaman kitab secara luar talian.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn" id="btnQuickJumpLast">Buka Penutup (MS 371)</button>
+              <button type="button" class="btn" id="btnQuickBookmarks">Lihat Penanda (★)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Senarai Kandungan Lengkap (14 Bahagian)</h2>
+        <span style="font-size:0.84rem;color:var(--text-muted);">MS 7 – MS 374</span>
+      </div>
+      <div class="chapters-grid" id="chaptersGrid"></div>
+    </section>
+
+    <!-- VIEW 2: PEMBACA KITAB -->
+    <section id="view-pembaca" class="view-section">
+      <div class="reader-toolbar">
+        <div class="toolbar-group">
+          <button type="button" class="btn" id="btnToggleSidebar">☰ Subtajuk &amp; Bab</button>
+          <div class="mode-switch" role="group" aria-label="Mod Bahasa">
+            <button type="button" class="mode-btn active" data-mode="melayu">Melayu</button>
+            <button type="button" class="mode-btn" data-mode="dwibahasa">Dwibahasa</button>
+            <button type="button" class="mode-btn" data-mode="arab">Arab</button>
+          </div>
+          <button type="button" class="btn active" id="btnToggleTasykil" hidden title="Hidupkan atau sembunyikan baris tashkil Arab">Baris: HIDUP</button>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-icon" id="btnFontMinus" title="Kecilkan tulisan">A-</button>
+          <button type="button" class="btn btn-icon" id="btnFontPlus" title="Besarkan tulisan">A+</button>
+          <button type="button" class="btn" id="btnChapterSummary" hidden>📋 Ringkasan Bab</button>
+          <form id="jumpPageForm" style="display:inline-flex;gap:4px;align-items:center;">
+            <label for="jumpPageInput" class="sr-only">Lompat ke halaman buku</label>
+            <input type="number" id="jumpPageInput" class="jump-input" min="7" max="374" placeholder="MS 7-374">
+            <button type="submit" class="btn btn-icon" title="Lompat halaman">↵</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="reader-layout">
+        <aside class="reader-sidebar" id="readerSidebar" aria-label="Isi Kandungan &amp; Subtajuk Bab">
+          <div class="sidebar-tabs" role="tablist" aria-label="Pilih Senarai Subtajuk atau Bab">
+            <button type="button" class="sidebar-tab-btn active" data-side-tab="subtopics" id="btnSideTabSubtopics" role="tab" aria-selected="true">📑 Subtajuk</button>
+            <button type="button" class="sidebar-tab-btn" data-side-tab="chapters" id="btnSideTabChapters" role="tab" aria-selected="false">📚 14 Bab</button>
+          </div>
+          <div class="sidebar-subtopics-panel" id="sidebarSubtopicsWrap">
+            <div class="sidebar-title" id="sidebarSubtopicsHeading">Subtajuk Bab Ini</div>
+            <div id="sidebarSubtopics" class="sidebar-subtopics-list"></div>
+          </div>
+          <div class="sidebar-chapters-panel" id="sidebarChaptersWrap" hidden>
+            <div class="sidebar-title">Bahagian Kitab (14 Bab)</div>
+            <ul class="sidebar-list" id="sidebarChapters"></ul>
+          </div>
+        </aside>
+
+        <div class="reader-content-area">
+          <div class="chapter-header-card" id="readerChapterHeader"></div>
+          <div class="subtopic-focus-bar" id="subtopicFocusBar" hidden></div>
+          <div id="readerPagesContainer"></div>
+          <div class="chapter-pager" id="chapterPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RINGKASAN TAJUK, SUBTAJUK & INFOGRAFIK -->
+    <section id="view-infografik" class="view-section">
+      <div class="chapter-header-card" style="margin-bottom:18px;">
+        <div class="ch-ar-lg" dir="rtl">خَرِيطَةُ الْعَنَاوِينِ وَالْعُشَارِيَّاتِ وَالتَّسَلْسُلِ التَّرْبَوِيِّ</div>
+        <h1>Ringkasan Tajuk, Subtajuk &amp; Infografik Aliran Pernomboran</h1>
+        <div class="chapter-header-meta">
+          <span>📑 14 Ringkasan Bahagian &amp; Subtopik Interaktif</span>
+          <span>📊 12 Modul Infografik Urutan &amp; ‘Usyāriyyāt</span>
+          <a href="./infografik.html" class="btn btn-amber" style="padding:5px 14px;font-size:0.8rem;">🖨️ Paparan Cetak Infografik</a>
+        </div>
+      </div>
+
+      <div class="filter-bar" style="justify-content:space-between;">
+        <div class="mode-switch" role="group" aria-label="Pilih Paparan Ringkasan atau Infografik">
+          <button type="button" class="mode-btn active" data-infotab="modules">📊 12 Infografik Aliran &amp; Nombor</button>
+          <button type="button" class="mode-btn" data-infotab="ringkasan">📑 Ringkasan 14 Bahagian &amp; Subtajuk</button>
+        </div>
+        <input type="search" id="infoSearchInput" class="search-input-lg" style="max-width:340px;padding:8px 16px;font-size:0.88rem;" placeholder="Tapis tajuk, subtajuk, atau infografik...">
+      </div>
+
+      <div id="infoModulesPanel">
+        <div class="chips-row" id="infoCatChips"></div>
+        <div id="infoModulesList"></div>
+      </div>
+
+      <div id="infoRingkasanPanel" hidden>
+        <div id="ringkasanList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: GAGASAN PBI (UMMAH FADHILAH, KUASA NASIONAL & PBI) -->
+    <section id="view-pbi" class="view-section">
+      <div id="pbiContentRoot"></div>
+    </section>
+
+    <!-- VIEW 5: MUTIARA HIKMAH -->
+    <section id="view-hikmah" class="view-section">
+      <div class="section-heading">
+        <h2>Himpunan Mutiara Kata Hikmah Tarbawi</h2>
+        <span id="quotesCountLabel" style="font-size:0.86rem;color:var(--text-muted);"></span>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="quoteSearchInput" class="search-input-lg" placeholder="Cari kata hikmah mengikut tema, istilah, atau teks...">
+      </div>
+      <div class="chips-row" id="quoteThemeChips"></div>
+      <div class="quotes-grid" id="quotesGrid"></div>
+    </section>
+
+    <!-- VIEW 4: CARIAN PENUH -->
+    <section id="view-carian" class="view-section">
+      <div class="section-heading">
+        <h2>Carian Teks Penuh Keseluruhan Kitab (MS 7 – 374)</h2>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="globalSearchInput" class="search-input-lg" placeholder="Taip kata kunci... cth: fizik kuantum, al-Karkhi, walā’, syura, Qusta, Falkland, harta">
+        <button type="button" class="btn btn-primary" id="btnRunSearch">Cari</button>
+      </div>
+      <div id="searchStatus" style="margin-bottom:14px;font-size:0.88rem;color:var(--text-muted);">
+        Taip sekurang-kurangnya 2 aksara untuk mencari merentasi kesemua 368 halaman secara pantas dan luar talian.
+      </div>
+      <div id="searchResultsList"></div>
+    </section>
+
+    <!-- VIEW 5: PENANDA & NOTA KAKI -->
+    <section id="view-penanda" class="view-section">
+      <div class="section-heading">
+        <h2>Halaman Ditanda (★)</h2>
+        <button type="button" class="btn" id="btnClearBookmarks">Padam Semua</button>
+      </div>
+      <div id="bookmarksList" style="margin-bottom:32px;"></div>
+
+      <div class="section-heading">
+        <h2>Indeks Induk Nota Kaki &amp; Rujukan Kitab</h2>
+        <span id="footnotesCountLabel" style="font-size:0.86rem;color:var(--text-muted);"></span>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="footnoteSearchInput" class="search-input-lg" placeholder="Tapis nota kaki mengikut kitab rujukan, pengarang, atau tajuk...">
+      </div>
+      <div id="footnotesIndexList"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer-inner">
+      <div class="footer-epigraph" dir="rtl">«سَيْفٌ ... وَمِحْرَابٌ ... وَدَمْعَةُ عَابِدٍ»</div>
+      <div class="footer-credit">
+        <span><em>Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</em> • Siri Iḥyā’ Fiqh al-Da‘wah (Kitab Ketujuh)</span>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <span>Penyusun Web-PWA: <strong>@Nagieb.SY</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> (Modern Web Guidance compliant: no redundant role/aria-modal, closedby="any" + fallback) -->
+  <dialog id="appDialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h1 id="dialogTitle">Maklumat</h1>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-icon" aria-label="Tutup dialog" autofocus>✕</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+  </dialog>
+
+  <button type="button" class="fab-top" id="btnBackToTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1729 @@
+/* ==========================================================================
+   Manhajiyyah al-Tarbiyyah al-Da'wiyyah — PWA Application Engine
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const ARABIC_DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  const STORAGE_KEYS = {
+    COLOR_SCHEME: 'color-scheme',
+    LAST_READ: 'manhajiah_last_read',
+    BOOKMARKS: 'manhajiah_bookmarks',
+    FONT_SCALE: 'manhajiah_font_scale',
+    READ_MODE: 'manhajiah_read_mode',
+    TASYKIL: 'manhajiah_tasykil',
+    FOCUS_MODE: 'manhajiah_focus_mode',
+  };
+
+  const state = {
+    manifest: null,
+    quotes: [],
+    footnotes: [],
+    infografikData: null,
+    gagasanPbi: null,
+    searchIndex: null,
+    chapterCache: new Map(),
+    currentChapterId: 'ch00',
+    currentSectionIdx: 0,
+    focusMode: 'subtopic', // subtopic | all
+    sidebarTab: 'subtopics', // subtopics | chapters
+    currentView: 'beranda',
+    readMode: 'melayu', // melayu | dwibahasa | arab
+    showTasykil: true,
+    fontScale: 1.0,
+    bookmarks: [],
+    activeQuoteTheme: 'Semua',
+    activeInfoCat: 'all',
+    activeInfoSubtab: 'modules',
+    deferredInstallPrompt: null,
+  };
+
+  // --- Safe Storage Helpers ---
+  function readLS(key, fallback = null) {
+    try {
+      const v = localStorage.getItem(key);
+      return v !== null ? v : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeLS(key, val) {
+    try {
+      if (val === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, val);
+    } catch {}
+  }
+
+  // --- Toast Helper ---
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // --- Dark Mode Toggle (Modern Web Guidance: dark-mode-toggle) ---
+  function initThemeToggle() {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const btn = document.getElementById('btnThemeToggle');
+
+    function applyMeta(val) {
+      if (meta) meta.content = val || 'light dark';
+    }
+
+    function getSystemScheme() {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const stored = readLS(STORAGE_KEYS.COLOR_SCHEME);
+        const sys = getSystemScheme();
+        const currentRendered = stored === 'light' || stored === 'dark' ? stored : sys;
+        const target = currentRendered === 'dark' ? 'light' : 'dark';
+        if (target === sys) {
+          writeLS(STORAGE_KEYS.COLOR_SCHEME, null);
+          applyMeta('light dark');
+          showToast('Tema mengikut sistem peranti');
+        } else {
+          writeLS(STORAGE_KEYS.COLOR_SCHEME, target);
+          applyMeta(target);
+          showToast(target === 'dark' ? 'Mod Gelap diaktifkan' : 'Mod Cerah diaktifkan');
+        }
+      });
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEYS.COLOR_SCHEME) {
+        applyMeta(e.newValue ?? 'light dark');
+      }
+    });
+  }
+
+  // --- Native <dialog> Helper + closedby Fallback (Modern Web Guidance: dialog) ---
+  function initDialogFallback() {
+    const dialog = document.getElementById('appDialog');
+    if (!dialog) return;
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e, dialog);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e, dialog)) dialog.close();
+      });
+    }
+  }
+
+  function openDialog(title, htmlContent) {
+    const dialog = document.getElementById('appDialog');
+    const titleEl = document.getElementById('dialogTitle');
+    const bodyEl = document.getElementById('dialogBody');
+    if (!dialog || !titleEl || !bodyEl) return;
+    titleEl.textContent = title;
+    bodyEl.innerHTML = htmlContent;
+    bodyEl.scrollTop = 0;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  // --- HTML Escaping & Rich Scholarly Markdown Renderer ---
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatInline(raw, pageFootnotes = []) {
+    // Strip any stray raw HTML break/div tags defensively before escaping
+    let cleanRaw = String(raw)
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<\/?div[^>]*>/gi, '');
+
+    let s = escHtml(cleanRaw);
+
+    // Extract interactive footnote pills [1], [2], [*], [^1] into placeholders BEFORE italic parsing
+    // so [*] inside an italicized quote (*... [*] ...*) never breaks italic matching
+    const fnPills = [];
+    if (pageFootnotes && pageFootnotes.length > 0) {
+      const refMap = new Map(pageFootnotes.map((f) => [String(f.ref), f]));
+      s = s.replace(/\[(\^)?(\*|\d+)\]/g, (match, caret, num) => {
+        if (refMap.has(num)) {
+          const idx = fnPills.length;
+          fnPills.push(`<button type="button" class="fn-ref" data-fn-ref="${escHtml(num)}" title="Lihat Nota Kaki [${escHtml(num)}]">${escHtml(num)}</button>`);
+          return `@@FNPILL_${idx}@@`;
+        }
+        return match;
+      });
+    }
+
+    // Bold-italic, bold, italic, code
+    s = s.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(?<!\*)\*(?!\*)([^*]+?)\*(?!\*)/g, '<em>$1</em>');
+    s = s.replace(/`([^`]+?)`/g, '<code>$1</code>');
+
+    // Restore footnote pills
+    if (fnPills.length > 0) {
+      s = s.replace(/@@FNPILL_(\d+)@@/g, (_, idx) => fnPills[Number(idx)]);
+    }
+    return s;
+  }
+
+  function renderMermaidOffline(code) {
+    // Parse nodes like A["Text"] or A[Text] --> B[Text] cleanly into a readable visual card
+    const labels = [];
+    const reNode = /\[(?:"([^"]+)"|([^\]]+))\]/g;
+    let m;
+    while ((m = reNode.exec(code)) !== null) {
+      const txt = (m[1] || m[2] || '').replace(/<br\s*\/?>/gi, ' — ').trim();
+      if (txt && !labels.includes(txt)) labels.push(txt);
+    }
+    const itemsHtml = labels.length
+      ? labels.map((lb, idx) => `<div class="mermaid-step-pill">${idx + 1}. ${escHtml(lb)}</div>`).join('<span aria-hidden="true">→</span>')
+      : `<pre style="white-space:pre-wrap;font-size:0.84rem;margin:0;">${escHtml(code)}</pre>`;
+    return `<div class="mermaid-fallback-box"><div class="mermaid-fallback-title">📊 Rajah Aliran Manhaj</div><div class="mermaid-flow-steps">${itemsHtml}</div></div>`;
+  }
+
+  function renderMarkdown(md, pageFootnotes = []) {
+    if (!md) return '';
+    // Strip harmless raw HTML wrappers & GitHub alert directives defensively
+    let cleaned = md
+      .replace(/<div[^>]*>/gi, '')
+      .replace(/<\/div>/gi, '')
+      .replace(/^\s*<br\s*\/?>\s*$/gim, '')
+      .replace(/^\s*>\s*\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/gim, '');
+
+    // Extract mermaid code blocks first
+    const mermaidBlocks = [];
+    cleaned = cleaned.replace(/```mermaid\s*([\s\S]*?)```/gi, (_, code) => {
+      const token = `@@MERMAID_${mermaidBlocks.length}@@`;
+      mermaidBlocks.push(renderMermaidOffline(code.trim()));
+      return `\n${token}\n`;
+    });
+
+    const lines = cleaned.split(/\r?\n/);
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i].trim();
+      if (!line || line === '---') {
+        i++;
+        continue;
+      }
+
+      // Mermaid placeholder
+      const mm = line.match(/^@@MERMAID_(\d+)@@$/);
+      if (mm) {
+        out.push(mermaidBlocks[Number(mm[1])]);
+        i++;
+        continue;
+      }
+
+      // Headings (H1–H4 cleanly rendered without leaking raw '#')
+      const hm = line.match(/^(#{1,4})\s+(.+)$/);
+      if (hm) {
+        const lvl = Math.min(4, Math.max(2, hm[1].length));
+        out.push(`<h${lvl}>${formatInline(hm[2], pageFootnotes)}</h${lvl}>`);
+        i++;
+        continue;
+      }
+
+      // Poetry pair detection: **Arabic line** immediately followed by *Malay translation*
+      if (
+        line.startsWith('**') && line.endsWith('**') &&
+        /[\u0600-\u06FF]/.test(line) &&
+        i + 1 < lines.length &&
+        lines[i + 1].trim().startsWith('*') && lines[i + 1].trim().endsWith('*') &&
+        !lines[i + 1].trim().startsWith('**')
+      ) {
+        const arText = line.slice(2, -2).trim();
+        const msText = lines[i + 1].trim().slice(1, -1).trim();
+        out.push(
+          `<div class="poetry-pair">` +
+          `<div class="poetry-ar" dir="rtl">${escHtml(arText)}</div>` +
+          `<div class="poetry-ms">${formatInline(msText, pageFootnotes)}</div>` +
+          `</div>`
+        );
+        i += 2;
+        continue;
+      }
+
+      // Blockquote (Quran, Hadith, highlights)
+      if (line.startsWith('>')) {
+        const bqLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          bqLines.push(lines[i].trim().replace(/^>\s?/, ''));
+          i++;
+        }
+        const bqHtml = bqLines
+          .filter(Boolean)
+          .map((bl) => {
+            if (/^[\uFD3E\uFD3F«﴿]/.test(bl) || (/[\u0600-\u06FF]{8,}/.test(bl) && !/[a-zA-Z]{4,}/.test(bl))) {
+              return `<span class="ar-inline-block" dir="rtl">${escHtml(bl)}</span>`;
+            }
+            return `<p>${formatInline(bl, pageFootnotes)}</p>`;
+          })
+          .join('');
+        out.push(`<blockquote>${bqHtml}</blockquote>`);
+        continue;
+      }
+
+      // Markdown table
+      if (line.includes('|') && i + 1 < lines.length && /^\|?[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
+        const tblLines = [];
+        while (i < lines.length && lines[i].trim().includes('|')) {
+          tblLines.push(lines[i].trim());
+          i++;
+        }
+        const rows = tblLines
+          .map((r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
+          .filter((cells) => !cells.every((c) => /^:?-{2,}:?$/.test(c)));
+        if (rows.length) {
+          const head = `<thead><tr>${rows[0].map((c) => `<th>${formatInline(c, pageFootnotes)}</th>`).join('')}</tr></thead>`;
+          const body = `<tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${formatInline(c, pageFootnotes)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+          out.push(`<table>${head}${body}</table>`);
+        }
+        continue;
+      }
+
+      // Unordered list
+      if (/^[-•*]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^[-•*]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${formatInline(lines[i].trim().replace(/^[-•*]\s+/, ''), pageFootnotes)}</li>`);
+          i++;
+        }
+        out.push(`<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      // Ordered list
+      if (/^\d+\.\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          items.push(`<li>${formatInline(lines[i].trim().replace(/^\d+\.\s+/, ''), pageFootnotes)}</li>`);
+          i++;
+        }
+        out.push(`<ol>${items.join('')}</ol>`);
+        continue;
+      }
+
+      // Standalone Arabic Quranic / Hadith line
+      if (/^[﴿«]/.test(line) && /[\u0600-\u06FF]/.test(line)) {
+        out.push(`<blockquote><span class="ar-inline-block" dir="rtl">${escHtml(line)}</span></blockquote>`);
+        i++;
+        continue;
+      }
+
+      // Standard paragraph (join consecutive plain lines until blank/block)
+      const pLines = [line];
+      i++;
+      while (
+        i < lines.length &&
+        lines[i].trim() !== '' &&
+        !/^(#{1,4}\s|>|[-•*]\s|\d+\.\s|---|@@MERMAID_|\*\*.*[\u0600-\u06FF].*\*\*$)/.test(lines[i].trim())
+      ) {
+        pLines.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p>${formatInline(pLines.join(' '), pageFootnotes)}</p>`);
+    }
+
+    return out.join('\n');
+  }
+
+  function renderArabicMd(md, showTasykil) {
+    if (!md) return '<p style="direction:ltr;text-align:left;color:var(--text-muted);font-family:inherit;font-size:0.9rem;">Matan Arab halaman ini tidak tersedia.</p>';
+    let txt = showTasykil ? md : md.replace(ARABIC_DIACRITICS, '');
+    // Safety cleanup of any leftover HTML/box artifacts
+    txt = txt.replace(/<\/?sup>/gi, '').replace(/❏\s*/g, '');
+
+    function fmtArInline(s) {
+      let out = escHtml(s);
+      out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      // Strip any stray italic markers around Arabic (Arabic script stays upright for crisp tashkil)
+      out = out.replace(/(?<!\*)\*(?!\*)([^*]+?)\*(?!\*)/g, '$1');
+      return out;
+    }
+
+    const lines = txt.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && l !== '---');
+    const html = [];
+    let inFootnotes = false;
+
+    for (const l of lines) {
+      if (/^#{1,4}\s+/.test(l)) {
+        const heading = l.replace(/^#{1,4}\s+/, '').trim();
+        if (heading.includes('الهوامش') || heading.includes('الهَوَامِش')) {
+          inFootnotes = true;
+          html.push(`<div class="ar-fn-heading">${fmtArInline(heading)}</div>`);
+        } else {
+          inFootnotes = false;
+          html.push(`<h4>${fmtArInline(heading)}</h4>`);
+        }
+        continue;
+      }
+      if (l.startsWith('>')) {
+        const qTxt = l.replace(/^>\s*/, '').trim();
+        if (qTxt) html.push(`<div class="ar-quote-block">${fmtArInline(qTxt)}</div>`);
+        continue;
+      }
+      if (/^[•\-]\s+/.test(l)) {
+        html.push(`<p class="ar-bullet-p">${fmtArInline(l)}</p>`);
+        continue;
+      }
+      if (inFootnotes || /^\(\d+\)\s/.test(l) || /^\[\d+\]\s/.test(l)) {
+        html.push(`<p class="ar-fn-line">${fmtArInline(l)}</p>`);
+        continue;
+      }
+      html.push(`<p>${fmtArInline(l)}</p>`);
+    }
+    return html.join('');
+  }
+
+  // --- View Switching ---
+  function switchView(viewName) {
+    state.currentView = viewName;
+    document.querySelectorAll('.view-section').forEach((sec) => {
+      sec.classList.toggle('active', sec.id === `view-${viewName}`);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+    if (viewName === 'penanda') {
+      renderBookmarksView();
+      renderFootnotesIndex('');
+    }
+    if (viewName === 'carian' && !state.searchIndex) {
+      loadSearchIndex();
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // --- Render Beranda ---
+  function renderBeranda() {
+    const m = state.manifest;
+    if (!m) return;
+
+    // Chapters grid
+    const grid = document.getElementById('chaptersGrid');
+    grid.innerHTML = m.chapters
+      .map((ch) => `
+        <button type="button" class="chapter-card" data-open-chapter="${ch.id}">
+          <div class="chapter-card-top">
+            <span class="ch-num">${ch.number === '00' ? '✦ MUKADIMAH' : ch.number === '13' ? '۞ KHĀTIMAH' : 'BAB ' + ch.number}</span>
+            <span class="ch-pages">MS ${ch.pageStart} – ${ch.pageEnd}</span>
+          </div>
+          <div class="ch-ar" dir="rtl">${escHtml(ch.arabicTitle)}</div>
+          <h3 class="ch-title">${escHtml(ch.title)}</h3>
+          <p class="ch-desc">${escHtml(ch.description)}</p>
+          <div class="ch-footer">
+            <span>${ch.pagesCount} halaman • ~${ch.readingMinutes} min</span>
+            <span>${ch.footnotesCount ? ch.footnotesCount + ' nota kaki' : ch.badge}</span>
+          </div>
+        </button>
+      `)
+      .join('');
+
+    grid.querySelectorAll('[data-open-chapter]').forEach((btn) => {
+      btn.addEventListener('click', () => openChapter(btn.dataset.openChapter));
+    });
+
+    // Spotlight Quote (deterministic daily pick with shuffle button)
+    renderDailyQuote();
+    updateResumeUI();
+  }
+
+  function renderDailyQuote(forcedIdx = null) {
+    if (!state.quotes.length) return;
+    const dayIdx = forcedIdx !== null ? forcedIdx : (Math.floor(Date.now() / 86400000) % state.quotes.length);
+    const q = state.quotes[dayIdx];
+    const body = document.getElementById('dailyQuoteBody');
+    body.innerHTML = `
+      ${q.arabic ? `<div class="quote-ar" dir="rtl" style="font-size:1.18rem;margin-bottom:6px;">${escHtml(q.arabic)}</div>` : ''}
+      <p style="margin:0 0 10px;font-size:0.93rem;color:var(--text-body);">“${escHtml(q.quote)}”</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;color:var(--text-muted);">
+        <span><strong>${escHtml(q.chapter)}</strong> • MS ${q.page}</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn" id="btnNextDailyQuote" style="padding:4px 10px;font-size:0.78rem;">↻ Lain</button>
+          <button type="button" class="btn btn-primary" id="btnGotoDailyQuote" style="padding:4px 10px;font-size:0.78rem;">Buka MS ${q.page}</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('btnNextDailyQuote')?.addEventListener('click', () => {
+      renderDailyQuote((dayIdx + 1) % state.quotes.length);
+    });
+    document.getElementById('btnGotoDailyQuote')?.addEventListener('click', () => {
+      openChapter(q.cid, q.page);
+    });
+  }
+
+  function updateResumeUI() {
+    const saved = readLS(STORAGE_KEYS.LAST_READ);
+    const btnHero = document.getElementById('btnResumeHero');
+    const statusBody = document.getElementById('resumeStatusBody');
+    if (!saved || !state.manifest) return;
+    try {
+      const { cid, page } = JSON.parse(saved);
+      const ch = state.manifest.chapters.find((c) => c.id === cid);
+      if (!ch) return;
+      if (btnHero) {
+        btnHero.hidden = false;
+        btnHero.textContent = `▶ Sambung (${ch.title.split(':')[0]} • MS ${page})`;
+        btnHero.onclick = () => openChapter(cid, page);
+      }
+      if (statusBody) {
+        statusBody.innerHTML = `
+          <p style="margin:0 0 10px;font-size:0.9rem;color:var(--text-body);">
+            Bacaan terakhir anda: <strong>${escHtml(ch.title)}</strong> (Halaman Buku <strong>MS ${page}</strong>).
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-primary" id="btnResumeCard">▶ Sambung MS ${page}</button>
+            <button type="button" class="btn" id="btnQuickBookmarks2">★ Penanda (${state.bookmarks.length})</button>
+          </div>
+        `;
+        document.getElementById('btnResumeCard')?.addEventListener('click', () => openChapter(cid, page));
+        document.getElementById('btnQuickBookmarks2')?.addEventListener('click', () => switchView('penanda'));
+      }
+    } catch {}
+  }
+
+  // --- Reader Engine ---
+  async function loadChapterData(cid) {
+    if (state.chapterCache.has(cid)) return state.chapterCache.get(cid);
+    const res = await fetch(`./data/chapters/${cid}.json`);
+    if (!res.ok) throw new Error('Gagal memuatkan bab');
+    const data = await res.json();
+    state.chapterCache.set(cid, data);
+    return data;
+  }
+
+  function getChapterSections(ch) {
+    if (ch && Array.isArray(ch.sections) && ch.sections.length > 0) {
+      return ch.sections;
+    }
+    if (!ch || !ch.pages || !ch.pages.length) return [];
+    return [{
+      id: 0,
+      title: ch.title,
+      pageStart: ch.pages[0].page,
+      pageEnd: ch.pages[ch.pages.length - 1].page,
+      pagesCount: ch.pages.length,
+    }];
+  }
+
+  function findSectionIndexForPage(ch, pageNum) {
+    const sections = getChapterSections(ch);
+    const num = Number(pageNum);
+    const found = sections.findIndex((s) => num >= s.pageStart && num <= s.pageEnd);
+    return found >= 0 ? found : 0;
+  }
+
+  function switchSidebarTab(tabName) {
+    state.sidebarTab = tabName === 'chapters' ? 'chapters' : 'subtopics';
+    const subWrap = document.getElementById('sidebarSubtopicsWrap');
+    const chWrap = document.getElementById('sidebarChaptersWrap');
+    if (subWrap) subWrap.hidden = state.sidebarTab !== 'subtopics';
+    if (chWrap) chWrap.hidden = state.sidebarTab !== 'chapters';
+    document.querySelectorAll('.sidebar-tab-btn[data-side-tab]').forEach((b) => {
+      const isAct = b.dataset.sideTab === state.sidebarTab;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+  }
+
+  function selectSubtopicSection(ch, secIdx, scrollToTop = true) {
+    const sections = getChapterSections(ch);
+    if (!sections.length) return;
+    const clamped = Math.max(0, Math.min(sections.length - 1, Number(secIdx) || 0));
+    state.currentSectionIdx = clamped;
+    state.focusMode = 'subtopic';
+    writeLS(STORAGE_KEYS.FOCUS_MODE, 'subtopic');
+
+    renderSidebar(ch.id, ch);
+    renderSubtopicFocusBar(ch);
+    renderChapterPages(ch);
+    renderChapterPager(ch);
+
+    const activeSec = sections[clamped];
+    writeLS(STORAGE_KEYS.LAST_READ, JSON.stringify({ cid: ch.id, page: activeSec.pageStart }));
+    updateResumeUI();
+
+    if (scrollToTop) {
+      const focusBar = document.getElementById('subtopicFocusBar');
+      if (focusBar && !focusBar.hidden) {
+        const topY = focusBar.getBoundingClientRect().top + window.scrollY - 132;
+        window.scrollTo({ top: Math.max(0, topY), behavior: 'instant' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+  }
+
+  function renderSidebar(activeCid, chapterData) {
+    const sections = getChapterSections(chapterData);
+
+    // Update tab label with subtopic count
+    const tabSubBtn = document.getElementById('btnSideTabSubtopics');
+    if (tabSubBtn) {
+      tabSubBtn.textContent = `📑 Subtajuk (${sections.length})`;
+    }
+    const subHeading = document.getElementById('sidebarSubtopicsHeading');
+    if (subHeading) {
+      subHeading.textContent = `Subtajuk • ${chapterData.title.split(':')[0]}`;
+    }
+
+    // Subtopics FIRST (at the top of sidebar!)
+    const subDiv = document.getElementById('sidebarSubtopics');
+    if (subDiv) {
+      subDiv.innerHTML = sections
+        .map((sec, idx) => {
+          const isAct = state.focusMode === 'subtopic' && idx === state.currentSectionIdx;
+          const msRange = sec.pageStart === sec.pageEnd ? `MS ${sec.pageStart}` : `MS ${sec.pageStart}–${sec.pageEnd}`;
+          return `
+            <button type="button" class="subtopic-link ${isAct ? 'active' : ''}" data-sec-idx="${idx}" ${isAct ? 'aria-current="true"' : ''}>
+              <span class="subtopic-num">${String(idx + 1).padStart(2, '0')}</span>
+              <span>
+                <span>${escHtml(sec.title)}</span>
+                <span class="subtopic-meta">${msRange} • ${sec.pagesCount} halaman</span>
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+      subDiv.querySelectorAll('[data-sec-idx]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('readerSidebar')?.classList.remove('mobile-open');
+          selectSubtopicSection(chapterData, Number(b.dataset.secIdx), true);
+        });
+      });
+    }
+
+    // 14 Chapters list (accessible via the 14 Bab tab)
+    const ul = document.getElementById('sidebarChapters');
+    if (ul) {
+      ul.innerHTML = state.manifest.chapters
+        .map((c) => `
+          <li>
+            <button type="button" class="sidebar-item ${c.id === activeCid ? 'active' : ''}" data-side-ch="${c.id}">
+              <span>${escHtml(c.title)}</span>
+              <span style="font-size:0.74rem;opacity:0.75;flex-shrink:0;">MS ${c.pageStart}</span>
+            </button>
+          </li>
+        `)
+        .join('');
+      ul.querySelectorAll('[data-side-ch]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('readerSidebar')?.classList.remove('mobile-open');
+          switchSidebarTab('subtopics');
+          openChapter(b.dataset.sideCh);
+        });
+      });
+    }
+
+    switchSidebarTab(state.sidebarTab);
+  }
+
+  function renderSubtopicFocusBar(ch) {
+    const bar = document.getElementById('subtopicFocusBar');
+    if (!bar) return;
+    const sections = getChapterSections(ch);
+    if (!sections.length) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+
+    const isFocused = state.focusMode === 'subtopic';
+    const secIdx = Math.max(0, Math.min(sections.length - 1, state.currentSectionIdx));
+    const sec = sections[secIdx];
+    const msRange = sec.pageStart === sec.pageEnd ? `MS ${sec.pageStart}` : `MS ${sec.pageStart} – ${sec.pageEnd}`;
+
+    bar.innerHTML = `
+      <div class="focus-bar-top">
+        <span class="focus-bar-badge">
+          ${isFocused
+            ? `🎯 Fokus Subtajuk ${secIdx + 1} / ${sections.length} • ${msRange} (${sec.pagesCount} halaman)`
+            : `📜 Paparan Semua Halaman Bab • MS ${ch.pageStart} – ${ch.pageEnd} (${ch.pagesCount} halaman)`}
+        </span>
+        <div class="mode-switch" role="group" aria-label="Mod Paparan Halaman">
+          <button type="button" class="mode-btn ${isFocused ? 'active' : ''}" data-focus-mode="subtopic">🎯 Fokus Subtajuk</button>
+          <button type="button" class="mode-btn ${!isFocused ? 'active' : ''}" data-focus-mode="all">📜 Semua (${ch.pagesCount} MS)</button>
+        </div>
+      </div>
+      ${isFocused ? `<h2 class="focus-bar-title">${escHtml(sec.title)}</h2>` : ''}
+      <div class="focus-bar-controls">
+        <label for="subtopicQuickSelect" class="sr-only">Pilih subtajuk bab ini</label>
+        <select id="subtopicQuickSelect" class="focus-select">
+          ${sections.map((s, i) => {
+            const rng = s.pageStart === s.pageEnd ? `MS ${s.pageStart}` : `MS ${s.pageStart}–${s.pageEnd}`;
+            return `<option value="${i}" ${i === secIdx ? 'selected' : ''}>${String(i + 1).padStart(2, '0')}. ${escHtml(s.title)} (${rng})</option>`;
+          }).join('')}
+        </select>
+        ${isFocused && sections.length > 1 ? `
+          <div class="focus-nav-btns">
+            <button type="button" class="btn" id="btnFocusPrev" ${secIdx <= 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>‹ Sebelum</button>
+            <button type="button" class="btn btn-primary" id="btnFocusNext" ${secIdx >= sections.length - 1 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Seterusnya ›</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    bar.querySelectorAll('[data-focus-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.focusMode;
+        if (nextMode === state.focusMode) return;
+        state.focusMode = nextMode;
+        writeLS(STORAGE_KEYS.FOCUS_MODE, nextMode);
+        renderSidebar(ch.id, ch);
+        renderSubtopicFocusBar(ch);
+        renderChapterPages(ch);
+        renderChapterPager(ch);
+        showToast(nextMode === 'subtopic' ? 'Mod Fokus Subtajuk diaktifkan (skrol ringkas)' : `Memaparkan semua ${ch.pagesCount} halaman bab`);
+      });
+    });
+
+    const sel = document.getElementById('subtopicQuickSelect');
+    sel?.addEventListener('change', (e) => {
+      selectSubtopicSection(ch, Number(e.target.value), true);
+    });
+
+    document.getElementById('btnFocusPrev')?.addEventListener('click', () => {
+      if (secIdx > 0) selectSubtopicSection(ch, secIdx - 1, true);
+    });
+    document.getElementById('btnFocusNext')?.addEventListener('click', () => {
+      if (secIdx < sections.length - 1) selectSubtopicSection(ch, secIdx + 1, true);
+    });
+  }
+
+  async function openChapter(cid, targetPage = null) {
+    state.currentChapterId = cid;
+    switchView('pembaca');
+
+    const container = document.getElementById('readerPagesContainer');
+    container.innerHTML = '<div class="page-card"><div class="page-body">Memuatkan kandungan bab...</div></div>';
+
+    try {
+      const ch = await loadChapterData(cid);
+      const sections = getChapterSections(ch);
+      state.currentSectionIdx = targetPage ? findSectionIndexForPage(ch, targetPage) : 0;
+      state.sidebarTab = 'subtopics';
+
+      renderSidebar(cid, ch);
+
+      // Chapter Header
+      const headerEl = document.getElementById('readerChapterHeader');
+      headerEl.innerHTML = `
+        <div class="ch-ar-lg" dir="rtl">${escHtml(ch.arabicTitle)}</div>
+        <h1>${escHtml(ch.title)}</h1>
+        <div class="chapter-header-meta">
+          <span>📄 Halaman Buku: MS ${ch.pageStart} – ${ch.pageEnd} (${ch.pagesCount} MS)</span>
+          <span>📑 ${sections.length} Subtajuk Fokus</span>
+          <span>⏱ ~${ch.readingMinutes} minit bacaan</span>
+          <span>📝 ${ch.wordCount.toLocaleString('ms-MY')} perkataan</span>
+        </div>
+      `;
+
+      // Summary button visibility
+      const btnSum = document.getElementById('btnChapterSummary');
+      if (btnSum) {
+        btnSum.hidden = !ch.summaryMd;
+        btnSum.onclick = () => openDialog(`Ringkasan Ilmiah — ${ch.title}`, `<div class="malay-col">${renderMarkdown(ch.summaryMd)}</div>`);
+      }
+
+      renderSubtopicFocusBar(ch);
+      renderChapterPages(ch);
+      renderChapterPager(ch);
+
+      const pageToSave = targetPage || ch.pageStart;
+      writeLS(STORAGE_KEYS.LAST_READ, JSON.stringify({ cid, page: pageToSave }));
+      updateResumeUI();
+
+      if (targetPage) {
+        setTimeout(() => scrollToPageCard(targetPage), 60);
+      }
+    } catch (err) {
+      container.innerHTML = `<div class="page-card"><div class="page-body">Maaf, gagal memuatkan bab ini. Sila cuba lagi. (${escHtml(err.message)})</div></div>`;
+    }
+  }
+
+  const CHAPTER_CRESTS = {
+    ch00: { openPage: 7,   msBadge: 'MUKADIMAH',     msNum: '✦',  arOrdinal: 'مُقَدِّمَةُ الْكِتَابِ', arNum: '✦',  msShort: 'Mukadimah' },
+    ch01: { openPage: 13,  msBadge: 'BAB 01',        msNum: '01', arOrdinal: 'الْبَابُ الْأَوَّلُ',     arNum: '١',  msShort: 'Mengamati Fenomena Tarbiah' },
+    ch02: { openPage: 25,  msBadge: 'BAB 02',        msNum: '02', arOrdinal: 'الْبَابُ الثَّانِي',      arNum: '٢',  msShort: 'Prinsip-Prinsip Komprehensif Tarbiah' },
+    ch03: { openPage: 53,  msBadge: 'BAB 03',        msNum: '03', arOrdinal: 'الْبَابُ الثَّالِثُ',     arNum: '٣',  msShort: 'Entiti Akhlak' },
+    ch04: { openPage: 81,  msBadge: 'BAB 04',        msNum: '04', arOrdinal: 'الْبَابُ الرَّابِعُ',     arNum: '٤',  msShort: 'Pencantuman Semula Serpihan' },
+    ch05: { openPage: 119, msBadge: 'BAB 05',        msNum: '05', arOrdinal: 'الْبَابُ الْخَامِسُ',     arNum: '٥',  msShort: 'Prestasi Intelek Ketamadunan' },
+    ch06: { openPage: 141, msBadge: 'BAB 06',        msNum: '06', arOrdinal: 'الْبَابُ السَّادِسُ',     arNum: '٦',  msShort: 'Manuver & Keanjalan Tarbiah' },
+    ch07: { openPage: 165, msBadge: 'BAB 07',        msNum: '07', arOrdinal: 'الْبَابُ السَّابِعُ',     arNum: '٧',  msShort: 'Bersama Kita Memikul Kesukaran' },
+    ch08: { openPage: 187, msBadge: 'BAB 08',        msNum: '08', arOrdinal: 'الْبَابُ الثَّامِنُ',     arNum: '٨',  msShort: 'Metodologi Prestasi Kepeloporan' },
+    ch09: { openPage: 197, msBadge: 'BAB 09',        msNum: '09', arOrdinal: 'الْبَابُ التَّاسِعُ',     arNum: '٩',  msShort: 'Penyesuaian dengan Era Pengkhususan' },
+    ch10: { openPage: 217, msBadge: 'BAB 10',        msNum: '10', arOrdinal: 'الْبَابُ الْعَاشِرُ',     arNum: '١٠', msShort: 'Tugasan Fizik Dakwah' },
+    ch11: { openPage: 297, msBadge: 'BAB 11',        msNum: '11', arOrdinal: 'الْبَابُ الْحَادِيَ عَشَرَ', arNum: '١١', msShort: 'Tarbiah Berpandukan Sugesti Industri' },
+    ch12: { openPage: 338, msBadge: 'BAB 12',        msNum: '12', arOrdinal: 'الْبَابُ الثَّانِيَ عَشَرَ', arNum: '١٢', msShort: 'Mencapai Kemuncak' },
+    ch13: { openPage: 371, msBadge: 'PENUTUP KITAB', msNum: '۞',  arOrdinal: 'خَاتِمَةُ الْكِتَابِ',   arNum: '۞',  msShort: 'Penutup Kitab (Khātimah)' },
+  };
+
+  function stripLeadingChapterTitleMs(md, cid) {
+    if (!md) return '';
+    const lines = md.split(/\r?\n/);
+    let i = 0;
+    while (i < lines.length && !lines[i].trim()) i++;
+    if (i < lines.length) {
+      const first = lines[i].trim();
+      // Strip redundant top chapter title lines like "## BAB 4: ...", "## 7. BERSAMA..."
+      if (/^#{1,3}\s+(?:BAB\s+\d+|7\.\s+BERSAMA)/i.test(first)) {
+        i++;
+        while (i < lines.length && !lines[i].trim()) i++;
+        // Also strip immediate transliterated subtitle line like "*(Manhajiyyah...)*" or "### *(Muhimmah...)*"
+        if (i < lines.length && /^(?:#{1,4}\s+)?\*\([^)]+\)\*$/.test(lines[i].trim())) {
+          i++;
+        }
+      }
+    }
+    return lines.slice(i).join('\n').trim();
+  }
+
+  function stripLeadingChapterTitleAr(md, cid) {
+    if (!md) return '';
+    const lines = md.split(/\r?\n/);
+    let i = 0;
+    const isChapterStub = (raw) => {
+      const s = raw.replace(ARABIC_DIACRITICS, '').replace(/[*#_\s:.\-()]+/g, ' ').trim();
+      if (!s) return true;
+      // Standalone number (1..12)
+      if (/^\d{1,2}$/.test(s)) return true;
+      // Bab 1 special opener "مع أولى"
+      if (cid === 'ch01' && s === 'مع أولى') return true;
+      // Standard chapter title lines across ch00..ch13
+      const titleStems = [
+        'مقدمة', 'الظاهرة التربوية', 'جوامع التربية', 'الكتلة الأخلاقية',
+        'تركيب الشظايا', 'الأداء المعرفي الحضاري', 'المناورة التربوية',
+        'معا نعاني', 'معاً نعاني', 'منهجية الأداء الريادي',
+        'منهجية التجانس مع عصر التخصص', 'مهمة الفيزياء الدعوية',
+        'منهج التربية بإيحاءات الصناعة', 'بلوغ الذروة', 'خاتمة',
+      ];
+      const noNum = s.replace(/^(?:الباب\s+\S+\s+)?(?:\d{1,2}\s+)?/, '').replace(/\s+\d{1,2}$/, '').trim();
+      return titleStems.includes(noNum);
+    };
+    let consumed = 0;
+    while (i < lines.length && consumed < 4) {
+      const trimmed = lines[i].trim();
+      if (!trimmed) { i++; continue; }
+      if (isChapterStub(trimmed)) {
+        i++;
+        consumed++;
+      } else {
+        break;
+      }
+    }
+    return lines.slice(i).join('\n').trim();
+  }
+
+  function renderChapterOpenerCrest(ch, lang, showTasykil) {
+    const info = CHAPTER_CRESTS[ch.id];
+    if (!info) return '';
+    if (lang === 'arab') {
+      const ord = showTasykil ? info.arOrdinal : info.arOrdinal.replace(ARABIC_DIACRITICS, '');
+      const ttl = showTasykil ? ch.arabicTitle : ch.arabicTitle.replace(ARABIC_DIACRITICS, '');
+      const showEyebrow = ch.id !== 'ch00' && ch.id !== 'ch13';
+      return `
+        <div class="ch-opener-crest is-arabic" dir="rtl">
+          <div class="ch-crest-medallion" aria-hidden="true"><span class="ch-crest-num">${escHtml(info.arNum)}</span></div>
+          ${showEyebrow ? `<div class="ch-crest-eyebrow">${escHtml(ord)}</div>` : ''}
+          <h2 class="ch-crest-title">${escHtml(ttl)}</h2>
+          <div class="ch-crest-divider" aria-hidden="true">❖</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="ch-opener-crest is-malay">
+        <div class="ch-crest-medallion" aria-hidden="true"><span class="ch-crest-num">${escHtml(info.msNum)}</span></div>
+        <div class="ch-crest-eyebrow">${escHtml(info.msBadge)}</div>
+        <h2 class="ch-crest-title">${escHtml(info.msShort)}</h2>
+        <div class="ch-crest-divider" aria-hidden="true">❖</div>
+      </div>
+    `;
+  }
+
+  function renderChapterPages(ch) {
+    const container = document.getElementById('readerPagesContainer');
+    const mode = state.readMode;
+    const tasykilBtn = document.getElementById('btnToggleTasykil');
+    if (tasykilBtn) tasykilBtn.hidden = mode === 'melayu';
+
+    const bookmarkedSet = new Set(state.bookmarks.map((b) => `${b.cid}:${b.page}`));
+
+    // Limit rendered pages to the active Subtajuk when in Focus Mode (minimizes long vertical scroll!)
+    let visiblePages = ch.pages;
+    if (state.focusMode === 'subtopic') {
+      const sections = getChapterSections(ch);
+      const sec = sections[Math.max(0, Math.min(sections.length - 1, state.currentSectionIdx))];
+      if (sec) {
+        visiblePages = ch.pages.filter((p) => p.page >= sec.pageStart && p.page <= sec.pageEnd);
+      }
+    }
+
+    container.innerHTML = visiblePages
+      .map((p, idx) => {
+        // Modern Web Guidance (defer-rendering-heavy-content): strictly apply below the fold (idx >= 2)
+        const deferClass = idx >= 2 ? ' page-card-deferred' : '';
+        const isMarked = bookmarkedSet.has(`${ch.id}:${p.page}`);
+
+        const crestInfo = CHAPTER_CRESTS[ch.id];
+        const isOpenerPage = crestInfo && p.page === crestInfo.openPage;
+        const msMdToRender = isOpenerPage ? stripLeadingChapterTitleMs(p.malayMd, ch.id) : p.malayMd;
+        const arMdToRender = isOpenerPage ? stripLeadingChapterTitleAr(p.arabicMd, ch.id) : p.arabicMd;
+        const msCrestHtml = isOpenerPage ? renderChapterOpenerCrest(ch, 'melayu', state.showTasykil) : '';
+        const arCrestHtml = isOpenerPage ? renderChapterOpenerCrest(ch, 'arab', state.showTasykil) : '';
+
+        let bodyContent = '';
+        if (mode === 'melayu') {
+          bodyContent = `<div class="malay-col">${msCrestHtml}${renderMarkdown(msMdToRender, p.footnotes)}</div>`;
+        } else if (mode === 'arab') {
+          bodyContent = `<div class="arabic-col" dir="rtl"><div class="arabic-col-label">Matan Arab Asal • MS ${p.page}</div>${arCrestHtml}${renderArabicMd(arMdToRender, state.showTasykil)}</div>`;
+        } else {
+          bodyContent = `
+            <div class="malay-col">${msCrestHtml}${renderMarkdown(msMdToRender, p.footnotes)}</div>
+            <div class="arabic-col" dir="rtl"><div class="arabic-col-label">Matan Arab Asal • MS ${p.page}</div>${arCrestHtml}${renderArabicMd(arMdToRender, state.showTasykil)}</div>
+          `;
+        }
+
+        const fnBoxHtml = p.footnotes && p.footnotes.length && mode !== 'arab'
+          ? `<div class="fn-box"><div class="fn-box-title">Nota Kaki Halaman ${p.page}</div>${p.footnotes.map((fn) => `<div class="fn-item"><strong>[${escHtml(fn.ref)}]</strong> ${formatInline(fn.text)}</div>`).join('')}</div>`
+          : '';
+
+        return `
+          <article class="page-card${deferClass}" id="page-ms-${p.page}" data-page-num="${p.page}">
+            <div class="page-card-header">
+              <span class="page-badge">📄 Halaman Buku: MS ${p.page}</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn ${isMarked ? 'active' : ''}" data-bm-page="${p.page}" style="padding:4px 11px;font-size:0.78rem;">
+                  ${isMarked ? '★ Ditanda' : '☆ Tanda'}
+                </button>
+              </div>
+            </div>
+            <div class="page-body ${mode === 'dwibahasa' ? 'bilingual-grid' : ''}">
+              ${bodyContent}
+            </div>
+            ${fnBoxHtml ? `<div style="padding:0 24px 18px;">${fnBoxHtml}</div>` : ''}
+          </article>
+        `;
+      })
+      .join('');
+
+    // Wire bookmark buttons
+    container.querySelectorAll('[data-bm-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pg = Number(btn.dataset.bmPage);
+        toggleBookmark(ch.id, ch.title, pg);
+        const nowMarked = state.bookmarks.some((b) => b.cid === ch.id && b.page === pg);
+        btn.classList.toggle('active', nowMarked);
+        btn.textContent = nowMarked ? '★ Ditanda' : '☆ Tanda';
+      });
+    });
+
+    // Wire inline footnote modal clicks
+    container.querySelectorAll('.fn-ref').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.page-card');
+        const pgNum = Number(card?.dataset.pageNum);
+        const pageObj = ch.pages.find((x) => x.page === pgNum);
+        const fn = pageObj?.footnotes?.find((x) => String(x.ref) === btn.dataset.fnRef);
+        if (fn) {
+          openDialog(`Nota Kaki [${fn.ref}] — MS ${pgNum}`, `<div class="malay-col"><p>${formatInline(fn.text)}</p></div>`);
+        }
+      });
+    });
+  }
+
+  function renderChapterPager(ch) {
+    const cid = ch.id;
+    const chIdx = state.manifest.chapters.findIndex((c) => c.id === cid);
+    const prevCh = chIdx > 0 ? state.manifest.chapters[chIdx - 1] : null;
+    const nextCh = chIdx < state.manifest.chapters.length - 1 ? state.manifest.chapters[chIdx + 1] : null;
+    const pager = document.getElementById('chapterPager');
+    if (!pager) return;
+
+    const sections = getChapterSections(ch);
+    if (state.focusMode === 'subtopic' && sections.length > 1) {
+      const secIdx = Math.max(0, Math.min(sections.length - 1, state.currentSectionIdx));
+      const prevSec = secIdx > 0 ? sections[secIdx - 1] : null;
+      const nextSec = secIdx < sections.length - 1 ? sections[secIdx + 1] : null;
+      const curSec = sections[secIdx];
+      const trimTitle = (s) => (s.length > 42 ? s.slice(0, 40) + '…' : s);
+
+      pager.innerHTML = `
+        ${prevSec
+          ? `<button type="button" class="btn" id="btnPrevSec">← Subtajuk ${secIdx}: ${escHtml(trimTitle(prevSec.title))}</button>`
+          : (prevCh ? `<button type="button" class="btn" id="btnPrevCh">← ${escHtml(prevCh.title)}</button>` : '<span></span>')}
+        <span class="pager-center-pill">Subtajuk ${secIdx + 1} / ${sections.length} • MS ${curSec.pageStart}–${curSec.pageEnd}</span>
+        ${nextSec
+          ? `<button type="button" class="btn btn-primary" id="btnNextSec">Subtajuk ${secIdx + 2}: ${escHtml(trimTitle(nextSec.title))} →</button>`
+          : (nextCh ? `<button type="button" class="btn btn-primary" id="btnNextCh">${escHtml(nextCh.title)} →</button>` : '<span></span>')}
+      `;
+
+      document.getElementById('btnPrevSec')?.addEventListener('click', () => selectSubtopicSection(ch, secIdx - 1, true));
+      document.getElementById('btnNextSec')?.addEventListener('click', () => selectSubtopicSection(ch, secIdx + 1, true));
+      document.getElementById('btnPrevCh')?.addEventListener('click', () => openChapter(prevCh.id));
+      document.getElementById('btnNextCh')?.addEventListener('click', () => openChapter(nextCh.id));
+      return;
+    }
+
+    pager.innerHTML = `
+      ${prevCh ? `<button type="button" class="btn" id="btnPrevCh">← ${escHtml(prevCh.title)}</button>` : '<span></span>'}
+      ${nextCh ? `<button type="button" class="btn btn-primary" id="btnNextCh">${escHtml(nextCh.title)} →</button>` : '<span></span>'}
+    `;
+    document.getElementById('btnPrevCh')?.addEventListener('click', () => openChapter(prevCh.id));
+    document.getElementById('btnNextCh')?.addEventListener('click', () => openChapter(nextCh.id));
+  }
+
+  function scrollToPageCard(pageNum) {
+    const el = document.getElementById(`page-ms-${pageNum}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      el.style.outline = '2px solid var(--brand-accent)';
+      setTimeout(() => { el.style.outline = ''; }, 2000);
+      writeLS(STORAGE_KEYS.LAST_READ, JSON.stringify({ cid: state.currentChapterId, page: pageNum }));
+      updateResumeUI();
+    }
+  }
+
+  function jumpToBookPage(pageNum) {
+    const num = Number(pageNum);
+    if (!num || num < 7 || num > 374) {
+      showToast('Sila masukkan nombor halaman antara 7 hingga 374');
+      return;
+    }
+    const chMeta = state.manifest.chapters.find((c) => num >= c.pageStart && num <= c.pageEnd);
+    if (!chMeta) {
+      showToast(`Halaman ${num} ialah halaman pemisah kosong`);
+      return;
+    }
+    if (chMeta.id === state.currentChapterId && state.currentView === 'pembaca') {
+      const ch = state.chapterCache.get(chMeta.id);
+      if (ch && state.focusMode === 'subtopic') {
+        const targetSecIdx = findSectionIndexForPage(ch, num);
+        if (targetSecIdx !== state.currentSectionIdx) {
+          selectSubtopicSection(ch, targetSecIdx, false);
+        }
+      }
+      setTimeout(() => scrollToPageCard(num), 30);
+    } else {
+      openChapter(chMeta.id, num);
+    }
+  }
+
+  // --- Bookmarks ---
+  function loadBookmarks() {
+    try {
+      state.bookmarks = JSON.parse(readLS(STORAGE_KEYS.BOOKMARKS, '[]')) || [];
+    } catch {
+      state.bookmarks = [];
+    }
+  }
+
+  function toggleBookmark(cid, chapterTitle, page) {
+    const idx = state.bookmarks.findIndex((b) => b.cid === cid && b.page === page);
+    if (idx >= 0) {
+      state.bookmarks.splice(idx, 1);
+      showToast(`Penanda MS ${page} dibuang`);
+    } else {
+      state.bookmarks.unshift({ cid, chapterTitle, page, savedAt: Date.now() });
+      showToast(`Halaman MS ${page} ditanda (★)`);
+    }
+    writeLS(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+    updateResumeUI();
+  }
+
+  function renderBookmarksView() {
+    const wrap = document.getElementById('bookmarksList');
+    if (!state.bookmarks.length) {
+      wrap.innerHTML = `<div class="spotlight-card"><p style="margin:0;color:var(--text-muted);">Belum ada halaman yang ditanda. Tekan butang <strong>☆ Tanda</strong> pada mana-mana halaman di dalam Pembaca Kitab untuk menyimpannya di sini.</p></div>`;
+      return;
+    }
+    wrap.innerHTML = state.bookmarks
+      .map((b) => `
+        <div class="search-result-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div data-open-bm="${b.cid}:${b.page}" style="flex:1;">
+            <strong style="color:var(--brand-primary);">★ MS ${b.page}</strong> — ${escHtml(b.chapterTitle)}
+          </div>
+          <button type="button" class="btn" data-del-bm="${b.cid}:${b.page}" style="padding:4px 10px;font-size:0.78rem;">Buang</button>
+        </div>
+      `)
+      .join('');
+    wrap.querySelectorAll('[data-open-bm]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [cid, p] = el.dataset.openBm.split(':');
+        openChapter(cid, Number(p));
+      });
+    });
+    wrap.querySelectorAll('[data-del-bm]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [cid, p] = el.dataset.delBm.split(':');
+        toggleBookmark(cid, '', Number(p));
+        renderBookmarksView();
+      });
+    });
+  }
+
+  // --- Footnotes Master Index ---
+  function renderFootnotesIndex(query) {
+    const q = (query || '').trim().toLowerCase();
+    const filtered = q
+      ? state.footnotes.filter((f) => f.text.toLowerCase().includes(q) || f.chapterTitle.toLowerCase().includes(q) || String(f.page).includes(q))
+      : state.footnotes;
+
+    const lbl = document.getElementById('footnotesCountLabel');
+    if (lbl) lbl.textContent = `${filtered.length} daripada ${state.footnotes.length} nota kaki`;
+
+    const list = document.getElementById('footnotesIndexList');
+    if (!filtered.length) {
+      list.innerHTML = `<p style="color:var(--text-muted);">Tiada nota kaki sepadan dengan carian.</p>`;
+      return;
+    }
+    list.innerHTML = filtered
+      .map((f) => `
+        <div class="search-result-card" data-fn-jump="${f.chapterId}:${f.page}">
+          <div style="font-size:0.8rem;color:var(--brand-accent);font-weight:700;margin-bottom:4px;">
+            [${escHtml(f.ref)}] ${escHtml(f.chapterTitle)} • MS ${f.page}
+          </div>
+          <div style="font-size:0.9rem;color:var(--text-body);">${formatInline(f.text)}</div>
+        </div>
+      `)
+      .join('');
+
+    list.querySelectorAll('[data-fn-jump]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [cid, p] = el.dataset.fnJump.split(':');
+        openChapter(cid, Number(p));
+      });
+    });
+  }
+
+  // --- Quotes View ---
+  function renderQuotesView() {
+    const themes = ['Semua', ...new Set(state.quotes.map((q) => q.theme))];
+    const chipsEl = document.getElementById('quoteThemeChips');
+    chipsEl.innerHTML = themes
+      .map((t) => `<button type="button" class="chip ${t === state.activeQuoteTheme ? 'active' : ''}" data-qtheme="${escHtml(t)}">${escHtml(t)}</button>`)
+      .join('');
+    chipsEl.querySelectorAll('[data-qtheme]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.activeQuoteTheme = b.dataset.qtheme;
+        renderQuotesView();
+      });
+    });
+
+    const qStr = (document.getElementById('quoteSearchInput')?.value || '').trim().toLowerCase();
+    const items = state.quotes.filter((q) => {
+      const okTheme = state.activeQuoteTheme === 'Semua' || q.theme === state.activeQuoteTheme;
+      const okText = !qStr || q.quote.toLowerCase().includes(qStr) || q.theme.toLowerCase().includes(qStr) || q.chapter.toLowerCase().includes(qStr);
+      return okTheme && okText;
+    });
+
+    const cnt = document.getElementById('quotesCountLabel');
+    if (cnt) cnt.textContent = `${items.length} mutiara hikmah`;
+
+    const grid = document.getElementById('quotesGrid');
+    grid.innerHTML = items
+      .map((q) => `
+        <article class="quote-card">
+          <span class="quote-theme">${escHtml(q.theme)}</span>
+          ${q.arabic ? `<div class="quote-ar" dir="rtl">${escHtml(q.arabic)}</div>` : ''}
+          <p class="quote-ms">“${escHtml(q.quote)}”</p>
+          <div class="quote-foot">
+            <span>${escHtml(q.chapter)} • MS ${q.page}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn" data-copy-q="${q.id}" style="padding:4px 10px;font-size:0.76rem;">Salin</button>
+              <button type="button" class="btn btn-primary" data-jump-q="${q.cid}:${q.page}" style="padding:4px 10px;font-size:0.76rem;">MS ${q.page}</button>
+            </div>
+          </div>
+        </article>
+      `)
+      .join('');
+
+    grid.querySelectorAll('[data-copy-q]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const qObj = state.quotes.find((x) => x.id === Number(b.dataset.copyQ));
+        if (!qObj) return;
+        const shareTxt = `${qObj.arabic ? qObj.arabic + '\n\n' : ''}“${qObj.quote}”\n— Asy-Syeikh Muhammad Ahmad al-Rasyid (Manhajiyyah al-Tarbiyyah al-Da‘wiyyah, ${qObj.chapter}, MS ${qObj.page})`;
+        navigator.clipboard?.writeText(shareTxt).then(() => showToast('Mutiara hikmah disalin!')).catch(() => showToast('Gagal menyalin'));
+      });
+    });
+
+    grid.querySelectorAll('[data-jump-q]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const [cid, p] = b.dataset.jumpQ.split(':');
+        openChapter(cid, Number(p));
+      });
+    });
+  }
+
+  // --- Ringkasan 14 Bahagian & 12 Infografik Aliran ---
+  function renderInfografikView() {
+    if (!state.infografikData) return;
+    const { infographics, chaptersSummary } = state.infografikData;
+    const q = (document.getElementById('infoSearchInput')?.value || '').trim().toLowerCase();
+
+    // Toggle panels
+    document.getElementById('infoModulesPanel').hidden = state.activeInfoSubtab !== 'modules';
+    document.getElementById('infoRingkasanPanel').hidden = state.activeInfoSubtab !== 'ringkasan';
+
+    // Category chips
+    const cats = [
+      { id: 'all', label: `Semua Modul (${infographics.length})` },
+      { id: 'asas', label: 'Mukadimah & Peta' },
+      { id: 'akhlak', label: 'Bab 3: 10 Akhlak' },
+      { id: 'integrasi', label: 'Bab 4: ‘Usyāriyyāt' },
+      { id: 'intelek', label: 'Bab 5: 5 Intelek' },
+      { id: 'fizik', label: 'Bab 10: 10 Hukum & 8 Kreativiti' },
+      { id: 'industri', label: 'Bab 11: Industri' },
+      { id: 'kemuncak', label: 'Bab 12: 4 Babak & Segi Tiga' },
+      { id: 'penutup', label: 'Penutup: 3 Lingkaran' },
+    ];
+    const chipsEl = document.getElementById('infoCatChips');
+    chipsEl.innerHTML = cats
+      .map((c) => `<button type="button" class="chip ${c.id === state.activeInfoCat ? 'active' : ''}" data-icat="${c.id}">${escHtml(c.label)}</button>`)
+      .join('');
+    chipsEl.querySelectorAll('[data-icat]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.activeInfoCat = b.dataset.icat;
+        renderInfografikView();
+      });
+    });
+
+    // Render 12 Infographic Modules
+    const filteredMods = infographics.filter((m) => {
+      const okCat = state.activeInfoCat === 'all' || m.cat === state.activeInfoCat;
+      const hay = `${m.title} ${m.intro} ${m.ref} ${m.items.map((x) => x.title + ' ' + x.desc).join(' ')}`.toLowerCase();
+      return okCat && (!q || hay.includes(q));
+    });
+
+    const modsWrap = document.getElementById('infoModulesList');
+    modsWrap.innerHTML = filteredMods.length
+      ? filteredMods.map((mod) => `
+          <section class="info-module">
+            <div class="info-mod-head">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="info-num">${escHtml(mod.num)}</span>
+                <div>
+                  <h2>${escHtml(mod.title)}</h2>
+                  <div class="info-ar" dir="rtl">${escHtml(mod.arabic)}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="info-ref">${escHtml(mod.ref)}</span>
+                <button type="button" class="btn btn-primary" data-info-jump="${mod.cid}:${mod.page}" style="padding:4px 11px;font-size:0.78rem;">Buka MS ${mod.page}</button>
+              </div>
+            </div>
+            <p class="info-intro">${escHtml(mod.intro)}</p>
+            <div class="info-grid ${escHtml(mod.layout)}">
+              ${mod.items.map((it) => `
+                <div class="info-item">
+                  <div class="info-item-tag">${escHtml(it.tag)}</div>
+                  <div class="info-item-title">${escHtml(it.title)}</div>
+                  <p class="info-item-desc">${escHtml(it.desc)}</p>
+                </div>
+              `).join('')}
+            </div>
+            ${mod.callout ? `<div class="info-callout"><strong>💡 Rumusan Strategik:</strong> ${escHtml(mod.callout)}</div>` : ''}
+          </section>
+        `).join('')
+      : '<p style="color:var(--text-muted);">Tiada modul infografik sepadan dengan carian.</p>';
+
+    modsWrap.querySelectorAll('[data-info-jump]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const [cid, p] = b.dataset.infoJump.split(':');
+        openChapter(cid, Number(p));
+      });
+    });
+
+    // Render Ringkasan 14 Bahagian & Subtajuk
+    const filteredSum = chaptersSummary.filter((ch) => {
+      if (!q) return true;
+      const hay = `${ch.title} ${ch.arabicTitle} ${ch.coreThesis} ${ch.keyPoints.join(' ')} ${ch.subtopics.map((s) => s.title).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    const ringWrap = document.getElementById('ringkasanList');
+    ringWrap.innerHTML = filteredSum.length
+      ? filteredSum.map((ch) => `
+          <article class="ringkasan-card">
+            <div class="info-mod-head">
+              <div>
+                <span class="ch-num" style="margin-bottom:6px;">${ch.number === '00' ? 'MUKADIMAH' : ch.number === '13' ? 'PENUTUP' : 'BAB ' + Number(ch.number)} • MS ${ch.pageStart} – ${ch.pageEnd}</span>
+                <h2 style="margin:4px 0 2px;">${escHtml(ch.title)}</h2>
+                <div class="info-ar" dir="rtl">${escHtml(ch.arabicTitle)}</div>
+              </div>
+              <button type="button" class="btn btn-primary" data-ring-open="${ch.id}:${ch.pageStart}">Baca Bab Ini →</button>
+            </div>
+            <p style="margin:8px 0 10px;color:var(--text-body);font-size:0.94rem;"><strong>Tesis Teras:</strong> ${escHtml(ch.coreThesis)}</p>
+            ${ch.keyPoints.length ? `<ul style="margin:0 0 10px;padding-left:1.25em;font-size:0.88rem;color:var(--text-body);">${ch.keyPoints.map((kp) => `<li style="margin-bottom:4px;">${escHtml(kp)}</li>`).join('')}</ul>` : ''}
+            ${ch.subtopics.length ? `
+              <div style="font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-top:10px;">Subtajuk Utama (${ch.subtopics.length}) — Klik untuk lompat terus:</div>
+              <div class="ringkasan-sub-list">
+                ${ch.subtopics.map((st) => `<button type="button" class="subtopic-pill-btn" data-ring-open="${ch.id}:${st.page}"><span>${escHtml(st.title)}</span><strong style="color:var(--brand-accent);">MS ${st.page}</strong></button>`).join('')}
+              </div>
+            ` : ''}
+          </article>
+        `).join('')
+      : '<p style="color:var(--text-muted);">Tiada ringkasan bab sepadan dengan carian.</p>';
+
+    ringWrap.querySelectorAll('[data-ring-open]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const [cid, p] = b.dataset.ringOpen.split(':');
+        openChapter(cid, Number(p));
+      });
+    });
+  }
+
+  // --- Modul Khas: Sumbangan kepada Ummah Fadhilah, Kuasa Nasional & PBI ---
+  function renderGagasanPbiView() {
+    const d = state.gagasanPbi;
+    const root = document.getElementById('pbiContentRoot');
+    if (!d || !root) return;
+
+    root.innerHTML = `
+      <div class="chapter-header-card" style="margin-bottom:20px;">
+        <div class="ch-ar-lg" dir="rtl">${escHtml(d.arabicTitle)}</div>
+        <h1>${escHtml(d.title)}</h1>
+        <p style="margin:4px 0 0;color:#dbeafe;font-size:0.95rem;">${escHtml(d.subtitle)}</p>
+      </div>
+
+      <!-- TAHAP 1: TETRALOGI -->
+      <section class="pbi-stage">
+        <div class="pbi-stage-tag">🌱 Tahap 1: Tetralogi Asas Siri Iḥyā’ Fiqh al-Da‘wah (Pembinaan Dalaman Saf)</div>
+        <div class="info-grid grid-4">
+          ${d.position.tetralogi.map((t) => `
+            <div class="info-item">
+              <div class="info-ar" dir="rtl" style="font-size:1.25rem;margin-bottom:2px;">${escHtml(t.ar)}</div>
+              <div class="info-item-title">${escHtml(t.name)}</div>
+              <div class="info-item-tag">${escHtml(t.role)}</div>
+              <p class="info-item-desc">${escHtml(t.desc)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <div class="pbi-bridge-arrow">▼ Menyalurkan Fikrah, Rohani &amp; Strategi ke Kilang Pembinaan Kader Peradaban ▼</div>
+
+      <!-- TAHAP 2: MANHAJIYYAH -->
+      <section class="pbi-hero-bridge">
+        <div class="hero-badge">👑 Tahap 2: Kitab Ketujuh — Enjin Kejuruteraan Insan Peradaban</div>
+        <div class="hero-arabic" dir="rtl" style="font-size:1.65rem;">${escHtml(d.position.bridge.ar)}</div>
+        <h2 style="font-family:'Outfit',sans-serif;margin:4px 0 6px;font-size:1.35rem;">${escHtml(d.position.bridge.name)} — ${escHtml(d.position.bridge.role)}</h2>
+        <p style="margin:0;color:#d6e2f5;font-size:0.94rem;line-height:1.68;">${escHtml(d.position.bridge.desc)}</p>
+      </section>
+
+      <div class="pbi-bridge-arrow">▼ Melahirkan Tiga Puncak Strategik Gerakan Islam Kontemporari ▼</div>
+
+      <!-- TAHAP 3: 3 PUNCAK (UF, KN, PBI) -->
+      <div class="pbi-pillars-grid">
+        ${d.pillars.map((pl) => `
+          <article class="pbi-pillar-card code-${escHtml(pl.code)}">
+            <div class="info-ar" dir="rtl" style="font-size:1.3rem;">${escHtml(pl.ar)}</div>
+            <h2 style="font-family:'Outfit',sans-serif;font-size:1.18rem;margin:2px 0 4px;">${escHtml(pl.title)}</h2>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--brand-accent);margin-bottom:14px;">${escHtml(pl.badge)}</div>
+            ${pl.points.map((pt) => `
+              <div class="pbi-point-item">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+                  <strong style="font-size:0.88rem;color:var(--brand-primary);">${escHtml(pt.head)}</strong>
+                  <button type="button" class="btn btn-primary" data-pbi-jump="${pt.cid}:${pt.page}" style="padding:2px 9px;font-size:0.72rem;flex-shrink:0;">MS ${pt.page}</button>
+                </div>
+                <p style="margin:0;font-size:0.84rem;color:var(--text-body);line-height:1.55;">${escHtml(pt.desc)}</p>
+              </div>
+            `).join('')}
+          </article>
+        `).join('')}
+      </div>
+
+      <!-- MATRIKS PEMETAAN BAB 1-12 -->
+      <section class="pbi-stage">
+        <div class="pbi-stage-tag">🗺️ Matriks Pemetaan Lengkap Bab 1–12 kepada UF, Kuasa Nasional &amp; PBI (Klik baris untuk membaca)</div>
+        <div style="overflow-x:auto;">
+          <table class="pbi-matrix-table">
+            <thead>
+              <tr>
+                <th>Bahagian Kitab</th>
+                <th>Teras Doktrin Tarbawi</th>
+                <th>Sasaran</th>
+                <th>Impak Strategik</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${d.matrix.map((row) => `
+                <tr data-pbi-jump="${row.cid}:${row.page}">
+                  <td><strong>${escHtml(row.part)}</strong></td>
+                  <td>${escHtml(row.doctrine)}</td>
+                  <td><span class="ch-num">${escHtml(row.target)}</span></td>
+                  <td>${escHtml(row.impact)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+
+    root.querySelectorAll('[data-pbi-jump]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [cid, p] = el.dataset.pbiJump.split(':');
+        openChapter(cid, Number(p));
+      });
+    });
+  }
+
+  // --- Full-Book Offline Search ---
+  async function loadSearchIndex() {
+    if (state.searchIndex) return state.searchIndex;
+    const res = await fetch('./data/search_index.json');
+    state.searchIndex = await res.json();
+    return state.searchIndex;
+  }
+
+  async function runGlobalSearch() {
+    const input = document.getElementById('globalSearchInput');
+    const status = document.getElementById('searchStatus');
+    const list = document.getElementById('searchResultsList');
+    const rawQ = (input?.value || '').trim();
+    if (rawQ.length < 2) {
+      status.textContent = 'Sila taip sekurang-kurangnya 2 aksara untuk mencari.';
+      list.innerHTML = '';
+      return;
+    }
+
+    status.textContent = 'Mencari merentasi 368 halaman...';
+    const idx = await loadSearchIndex();
+    const qLower = rawQ.toLowerCase();
+    const matches = [];
+
+    for (const item of idx) {
+      const pos = item.txt.toLowerCase().indexOf(qLower);
+      if (pos !== -1 || item.ch.toLowerCase().includes(qLower) || String(item.p) === rawQ) {
+        const start = Math.max(0, pos - 90);
+        const end = Math.min(item.txt.length, (pos >= 0 ? pos : 0) + 170);
+        let snippet = (start > 0 ? '…' : '') + item.txt.slice(start, end) + (end < item.txt.length ? '…' : '');
+        const safeRe = new RegExp(`(${rawQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        snippet = escHtml(snippet).replace(safeRe, '<mark>$1</mark>');
+        matches.push({ item, snippet });
+      }
+    }
+
+    status.textContent = `Ditemui ${matches.length} halaman sepadan bagi "${rawQ}"${matches.length > 60 ? ' (memaparkan 60 teratas)' : ''}.`;
+    list.innerHTML = matches
+      .slice(0, 60)
+      .map(({ item, snippet }) => `
+        <div class="search-result-card" data-s-jump="${item.cid}:${item.p}">
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:0.82rem;">
+            <strong style="color:var(--brand-primary);">${escHtml(item.ch)}</strong>
+            <span style="color:var(--brand-accent);font-weight:700;">MS ${item.p}</span>
+          </div>
+          ${item.sub ? `<div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;">${escHtml(item.sub)}</div>` : ''}
+          <div style="font-size:0.88rem;color:var(--text-body);line-height:1.6;">${snippet}</div>
+        </div>
+      `)
+      .join('');
+
+    list.querySelectorAll('[data-s-jump]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [cid, p] = el.dataset.sJump.split(':');
+        openChapter(cid, Number(p));
+      });
+    });
+  }
+
+  // --- Font Scale ---
+  function applyFontScale(scale) {
+    state.fontScale = Math.min(1.45, Math.max(0.85, Number(scale) || 1.0));
+    document.documentElement.style.setProperty('--reader-font-size', `${(1.08 * state.fontScale).toFixed(2)}rem`);
+    document.documentElement.style.setProperty('--arabic-font-size', `${(1.48 * state.fontScale).toFixed(2)}rem`);
+    writeLS(STORAGE_KEYS.FONT_SCALE, String(state.fontScale));
+  }
+
+  // --- PWA Install & Service Worker ---
+  function initPwa() {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const installBtn = document.getElementById('btnInstallPwa');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      if (installBtn) installBtn.hidden = false;
+    });
+
+    installBtn?.addEventListener('click', async () => {
+      if (!state.deferredInstallPrompt) return;
+      state.deferredInstallPrompt.prompt();
+      await state.deferredInstallPrompt.userChoice;
+      state.deferredInstallPrompt = null;
+      installBtn.hidden = true;
+    });
+  }
+
+  // --- Wire UI Events ---
+  function bindEvents() {
+    document.getElementById('brandHomeLink')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchView('beranda');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.view;
+        if (v === 'pembaca' && !state.chapterCache.has(state.currentChapterId)) {
+          openChapter(state.currentChapterId);
+        } else {
+          switchView(v);
+        }
+      });
+    });
+
+    document.getElementById('btnStartReading')?.addEventListener('click', () => openChapter('ch00'));
+    document.getElementById('btnOpenSearchHero')?.addEventListener('click', () => {
+      switchView('carian');
+      document.getElementById('globalSearchInput')?.focus();
+    });
+    document.getElementById('btnQuickJumpLast')?.addEventListener('click', () => openChapter('ch13', 371));
+    document.getElementById('btnQuickBookmarks')?.addEventListener('click', () => switchView('penanda'));
+
+    function openCoverPhilosophyDialog() {
+      openDialog(
+        '🎨 Falsafah Kulit & Epigraf Kitab',
+        `
+          <div class="phil-covers-row">
+            <div class="phil-cover-card">
+              <img src="./images/cover_manhajiah.jpg" alt="Kulit Hadapan Kitab">
+              <div class="phil-cover-cap">Kulit Hadapan — Lukisan Simbolik Pendakwah</div>
+            </div>
+            <div class="phil-cover-card">
+              <img src="./images/kulit_belakang_manhajiah.jpg" alt="Kulit Belakang Kitab">
+              <div class="phil-cover-cap">Kulit Belakang — Epigraf &amp; Lambang Mihrab</div>
+            </div>
+          </div>
+
+          <div class="phil-epigraph-box">
+            <div class="phil-epigraph-ar" dir="rtl">«سَيْفٌ ... وَمِحْرَابٌ ... وَدَمْعَةُ عَابِدٍ»</div>
+            <p class="phil-epigraph-ms">“Sebilah pedang ... sebuah mihrab ... dan titisan air mata seorang hamba yang beribadah.”</p>
+            <div class="phil-triad">
+              <div class="phil-triad-item">
+                <div class="phil-triad-ar" dir="rtl">سَيْفٌ</div>
+                <strong>Ketegasan Prinsip:</strong> Keberanian di medan perjuangan dan kekuatan membela kebenaran (<em>fursān bil-nahār</em>).
+              </div>
+              <div class="phil-triad-item">
+                <div class="phil-triad-ar" dir="rtl">مِحْرَابٌ</div>
+                <strong>Pusat Tarbiah Rohani:</strong> Solat, munajat, dan ikatan teguh perjuangan dakwah dengan langit.
+              </div>
+              <div class="phil-triad-item">
+                <div class="phil-triad-ar" dir="rtl">دَمْعَةُ عَابِدٍ</div>
+                <strong>Kelembutan Hati:</strong> Keikhlasan (<em>tajarrud</em>), rasa gerun kepada Allah, dan rahmat kepada umat (<em>ruhbān bil-layl</em>).
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin:0 0 8px;font-family:'Outfit',sans-serif;font-size:1rem;color:var(--brand-primary);">Tafsiran Rasmi Kulit Hadapan oleh Pengarang (MS 11)</h3>
+          <blockquote style="margin:0 0 12px;padding:10px 14px;border-left:3.5px solid var(--brand-accent);background:var(--bg-surface-alt);border-radius:0 10px 10px 0;font-size:0.88rem;line-height:1.65;">
+            <em>“Pada lukisan kulit buku terdapat lambang seorang pendakwah yang sarat diwarnai oleh butiran tarbiah, keluhuran akhlak, dan keluasan ilmu; dia tetap berdiri tegak dengan megah sekalipun dikepung pelbagai rintangan, merenung penuh harapan di tengah kepekatan zaman kegelapan, tatkala jalan perjuangan telah terserlah terang benderang di hadapannya.”</em>
+          </blockquote>
+
+          <div class="phil-symbol-list">
+            <div class="phil-symbol-row">
+              <span class="phil-swatch" style="background:linear-gradient(135deg,#2563eb,#10b981);"></span>
+              <div><strong>Susuk Abstrak Berwarna-warni (Kanan Atas):</strong> Lambang <em>pendakwah</em> yang dibentuk oleh kepelbagaian tarbiah, keluhuran akhlak, seni, dan ilmu — berdiri tegak dengan megah.</div>
+            </div>
+            <div class="phil-symbol-row">
+              <span class="phil-swatch" style="background:#855f32;"></span>
+              <div><strong>Jeriji Coklat Bersilang (Bawah Kiri):</strong> Lambang <em>kepungan rintangan, ujian, dan sekatan</em> medan dakwah — namun si pendakwah berada tinggi mengatasi jeriji itu.</div>
+            </div>
+            <div class="phil-symbol-row">
+              <span class="phil-swatch" style="background:#111827;"></span>
+              <div><strong>Latar Hitam Pekat (Sekeliling):</strong> Lambang <em>kepekatan zaman kegelapan</em>, kezaliman, dan kemelut umat.</div>
+            </div>
+            <div class="phil-symbol-row">
+              <span class="phil-swatch" style="background:#f97316;"></span>
+              <div><strong>Petak Jingga Bercahaya (Kiri Atas):</strong> Lambang <em>jendela harapan dan ufuk fajar kebangkitan</em> yang ditenung penuh keyakinan oleh pendakwah.</div>
+            </div>
+            <div class="phil-symbol-row">
+              <span class="phil-swatch" style="background:#2563eb;"></span>
+              <div><strong>Jalur Biru Cerah Melintang:</strong> Lambang <em>jalan perjuangan dan manhaj tarbiah yang terang benderang</em> merentas kegelapan zaman.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="btn btn-primary" id="btnJumpPhilMs11">📖 Baca Catatan Asal di MS 11</button>
+          </div>
+        `
+      );
+      document.getElementById('btnJumpPhilMs11')?.addEventListener('click', () => {
+        document.getElementById('appDialog')?.close();
+        openChapter('ch00', 11);
+      });
+    }
+
+    document.getElementById('btnCoverPhilosophy')?.addEventListener('click', openCoverPhilosophyDialog);
+    document.getElementById('btnCoverPhilosophyImg')?.addEventListener('click', openCoverPhilosophyDialog);
+
+    document.getElementById('btnToggleSidebar')?.addEventListener('click', () => {
+      document.getElementById('readerSidebar')?.classList.toggle('mobile-open');
+    });
+
+    // Sidebar tabs: Subtajuk Bab Ini (top default) vs 14 Bab
+    document.querySelectorAll('.sidebar-tab-btn[data-side-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchSidebarTab(btn.dataset.sideTab));
+    });
+
+    // Reader language mode switch (scoped strictly to [data-mode])
+    document.querySelectorAll('.mode-btn[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.readMode = btn.dataset.mode;
+        writeLS(STORAGE_KEYS.READ_MODE, state.readMode);
+        document.querySelectorAll('.mode-btn[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === state.readMode));
+        const ch = state.chapterCache.get(state.currentChapterId);
+        if (ch) renderChapterPages(ch);
+      });
+    });
+
+    // Infografik / Ringkasan sub-tab switch
+    document.querySelectorAll('.mode-btn[data-infotab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeInfoSubtab = btn.dataset.infotab;
+        document.querySelectorAll('.mode-btn[data-infotab]').forEach((b) => b.classList.toggle('active', b.dataset.infotab === state.activeInfoSubtab));
+        renderInfografikView();
+      });
+    });
+
+    document.getElementById('infoSearchInput')?.addEventListener('input', () => renderInfografikView());
+
+    // Tasykil toggle
+    document.getElementById('btnToggleTasykil')?.addEventListener('click', (e) => {
+      state.showTasykil = !state.showTasykil;
+      writeLS(STORAGE_KEYS.TASYKIL, state.showTasykil ? '1' : '0');
+      e.currentTarget.classList.toggle('active', state.showTasykil);
+      e.currentTarget.textContent = state.showTasykil ? 'Baris: HIDUP' : 'Baris: SEMBUNYI';
+      const ch = state.chapterCache.get(state.currentChapterId);
+      if (ch) renderChapterPages(ch);
+    });
+
+    document.getElementById('btnFontMinus')?.addEventListener('click', () => applyFontScale(state.fontScale - 0.1));
+    document.getElementById('btnFontPlus')?.addEventListener('click', () => applyFontScale(state.fontScale + 0.1));
+
+    document.getElementById('jumpPageForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('jumpPageInput')?.value;
+      jumpToBookPage(val);
+    });
+
+    document.getElementById('quoteSearchInput')?.addEventListener('input', () => renderQuotesView());
+    document.getElementById('footnoteSearchInput')?.addEventListener('input', (e) => renderFootnotesIndex(e.target.value));
+
+    document.getElementById('btnRunSearch')?.addEventListener('click', runGlobalSearch);
+    document.getElementById('globalSearchInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runGlobalSearch();
+    });
+
+    document.getElementById('btnClearBookmarks')?.addEventListener('click', () => {
+      if (!state.bookmarks.length) return;
+      state.bookmarks = [];
+      writeLS(STORAGE_KEYS.BOOKMARKS, '[]');
+      renderBookmarksView();
+      updateResumeUI();
+      showToast('Semua penanda halaman telah dikosongkan');
+    });
+
+    document.getElementById('btnInfoDialog')?.addEventListener('click', () => {
+      openDialog(
+        'Maklumat Naskhah Digital',
+        `
+          <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;">
+            <img src="./images/cover_manhajiah.jpg" alt="Kulit Kitab" style="width:110px;border-radius:8px;border:1px solid var(--border-strong);">
+            <div style="flex:1;min-width:200px;">
+              <p style="margin:0 0 6px;"><strong>Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</strong><br><em>(Metodologi Pendidikan Dakwah)</em></p>
+              <p style="margin:0 0 6px;font-size:0.9rem;color:var(--text-muted);">Karya: Asy-Syeikh Muhammad Ahmad al-Rasyid <em>rahimahullah</em><br>Siri: <em>Iḥyā’ Fiqh al-Da‘wah</em> — Kitab Ketujuh</p>
+              <p style="margin:0 0 8px;font-family:'Amiri',serif;font-size:1.18rem;font-weight:700;color:var(--brand-accent);"><span dir="rtl">«سَيْفٌ ... وَمِحْرَابٌ ... وَدَمْعَةُ عَابِدٍ»</span></p>
+              <p style="margin:0 0 6px;font-size:0.86rem;color:var(--text-muted);">Liputan: Mukadimah, Bab 1–12 &amp; Penutup (MS 7 – MS 374 • 88 Subtajuk Fokus)</p>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-body);">Penyusun Web-PWA: <strong style="color:var(--brand-primary);">@Nagieb.SY</strong></p>
+            </div>
+          </div>
+          <ul style="padding-left:1.2em;font-size:0.9rem;color:var(--text-body);margin:0 0 14px;">
+            <li>Menyokong mod bacaan <strong>Melayu</strong>, <strong>Dwibahasa (Melayu + Arab Bertashkil Penuh)</strong>, dan <strong>Arab Sahaja</strong>.</li>
+            <li>Mod <strong>Fokus Subtajuk</strong> memaparkan hanya 1–6 halaman bagi setiap subtajuk untuk bacaan selesa tanpa skrol panjang.</li>
+            <li>Semua bab, 150 mutiara hikmah, 12 infografik, carian penuh, dan penanda berfungsi <strong>100% luar talian (Offline PWA)</strong>.</li>
+          </ul>
+          <button type="button" class="btn btn-amber" id="btnInfoToCoverPhil">🎨 Lihat Falsafah Kulit &amp; Epigraf Kitab</button>
+        `
+      );
+      document.getElementById('btnInfoToCoverPhil')?.addEventListener('click', openCoverPhilosophyDialog);
+    });
+
+    // Back-to-top button
+    const fab = document.getElementById('btnBackToTop');
+    window.addEventListener('scroll', () => {
+      fab?.classList.toggle('visible', window.scrollY > 420);
+    }, { passive: true });
+    fab?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // --- Bootstrap ---
+  async function init() {
+    initThemeToggle();
+    initDialogFallback();
+    initPwa();
+    loadBookmarks();
+
+    // Restore user preferences
+    applyFontScale(parseFloat(readLS(STORAGE_KEYS.FONT_SCALE, '1.0')));
+    const savedMode = readLS(STORAGE_KEYS.READ_MODE, 'melayu');
+    if (['melayu', 'dwibahasa', 'arab'].includes(savedMode)) {
+      state.readMode = savedMode;
+      document.querySelectorAll('.mode-btn[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === savedMode));
+    }
+    state.showTasykil = readLS(STORAGE_KEYS.TASYKIL, '1') !== '0';
+    const savedFocus = readLS(STORAGE_KEYS.FOCUS_MODE, 'subtopic');
+    state.focusMode = savedFocus === 'all' ? 'all' : 'subtopic';
+
+    bindEvents();
+
+    try {
+      const [mRes, qRes, fRes, iRes, pRes] = await Promise.all([
+        fetch('./data/chapters.json'),
+        fetch('./data/quotes_hikmah.json'),
+        fetch('./data/footnotes.json'),
+        fetch('./data/infografik_manhajiah.json'),
+        fetch('./data/gagasan_pbi.json'),
+      ]);
+      state.manifest = await mRes.json();
+      state.quotes = await qRes.json();
+      state.footnotes = await fRes.json();
+      state.infografikData = await iRes.json();
+      state.gagasanPbi = await pRes.json();
+
+      renderBeranda();
+      renderQuotesView();
+      renderInfografikView();
+      renderGagasanPbiView();
+    } catch (err) {
+      showToast('Gagal memuatkan data kitab — pastikan dilancarkan melalui pelayan HTTP.');
+      console.error(err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
