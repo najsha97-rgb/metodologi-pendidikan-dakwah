@@ -132,10 +132,12 @@
             <button type="button" class="mode-btn" data-mode="arab">Arab</button>
           </div>
           <button type="button" class="btn active" id="btnToggleTasykil" hidden title="Hidupkan atau sembunyikan baris tashkil Arab">Baris: HIDUP</button>
+          <button type="button" class="btn" id="btnSpeakSubtopic" title="Dengar bacaan teks Arab subtajuk ini">🔊 Dengar Arab</button>
         </div>
         <div class="toolbar-group">
           <button type="button" class="btn btn-icon" id="btnFontMinus" title="Kecilkan tulisan">A-</button>
           <button type="button" class="btn btn-icon" id="btnFontPlus" title="Besarkan tulisan">A+</button>
+          <button type="button" class="btn btn-icon" id="btnPrintReader" title="Cetak halaman bacaan semasa">🖨️</button>
           <button type="button" class="btn" id="btnChapterSummary" hidden>📋 Ringkasan Bab</button>
           <form id="jumpPageForm" style="display:inline-flex;gap:4px;align-items:center;">
             <label for="jumpPageInput" class="sr-only">Lompat ke halaman buku</label>
@@ -164,6 +166,7 @@
         <div class="reader-content-area">
           <div class="chapter-header-card" id="readerChapterHeader"></div>
           <div class="subtopic-focus-bar" id="subtopicFocusBar" hidden></div>
+          <div id="arVoiceBar" class="ar-voice-bar" hidden></div>
           <div id="readerPagesContainer"></div>
           <div class="chapter-pager" id="chapterPager"></div>
         </div>

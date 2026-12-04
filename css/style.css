@@ -1667,9 +1667,64 @@ dialog::backdrop {
 }
 
 @media print {
-  .topbar, .nav-tabs, .fab-top, .toast { display: none !important; }
-  body { background: #ffffff; color: #000000; }
-  .info-module { break-inside: avoid; box-shadow: none; }
+  .topbar, .nav-tabs, .reader-toolbar, .reader-sidebar, .subtopic-focus-bar, .ar-voice-bar, .chapter-pager, .app-footer, .fab-top, .toast, dialog { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .reader-layout { display: block !important; }
+  .page-card, .info-module { break-inside: avoid; box-shadow: none !important; }
+}
+
+.ar-voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.ar-voice-bar select {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.8rem;
+  max-width: 240px;
+}
+
+.btn.active-toggle {
+  border-color: var(--brand-accent);
+  background: var(--brand-accent-soft);
+  color: var(--brand-accent);
+  font-weight: 700;
+}
+
+.quran-verse {
+  color: #065f46;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 1px 6px;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .quran-verse {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .quran-verse {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.16);
+  }
 }
 
 

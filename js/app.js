@@ -14,6 +14,8 @@
     READ_MODE: 'manhajiah_read_mode',
     TASYKIL: 'manhajiah_tasykil',
     FOCUS_MODE: 'manhajiah_focus_mode',
+    AR_VOICE: 'manhajiah_ar_voice',
+    TTS_RATE: 'manhajiah_tts_rate',
   };
 
   const state = {
@@ -37,6 +39,10 @@
     activeInfoCat: 'all',
     activeInfoSubtab: 'modules',
     deferredInstallPrompt: null,
+    arVoice: '',
+    ttsRate: 0.95,
+    ttsSessionId: 0,
+    speakingScope: null, // { type: 'subtopic' | 'page' | 'quote', id }
   };
 
   // --- Safe Storage Helpers ---
@@ -54,6 +60,191 @@
       if (val === null) localStorage.removeItem(key);
       else localStorage.setItem(key, val);
     } catch {}
+  }
+
+  function normalizeSearchText(text) {
+    return String(text || '')
+      .replace(ARABIC_DIACRITICS, '')
+      .replace(/\u0640/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/[āĀ]/g, 'a')
+      .replace(/[īĪ]/g, 'i')
+      .replace(/[ūŪ]/g, 'u')
+      .replace(/[ṣṢ]/g, 's')
+      .replace(/[ḍḌ]/g, 'd')
+      .replace(/[ṭṬ]/g, 't')
+      .replace(/[ẓẒ]/g, 'z')
+      .replace(/[ḥḤ]/g, 'h')
+      .replace(/[‘’'ʻ`]/g, '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function getArabicVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    return window.speechSynthesis.getVoices().filter((v) => {
+      const lang = (v.lang || '').toLowerCase().replace('_', '-');
+      const name = (v.name || '').toLowerCase();
+      return lang.startsWith('ar') || /arabic|hamed|zariyah|shakir|naayf|tariq|salma/.test(name);
+    });
+  }
+
+  function pickArabicVoice() {
+    const list = getArabicVoices();
+    if (!list.length) return null;
+    if (state.arVoice) {
+      const match = list.find((v) => v.name === state.arVoice);
+      if (match) return match;
+    }
+    return list.find((v) => /hamed/i.test(v.name) && /natural|online/i.test(v.name))
+      || list.find((v) => /hamed|naayf|tariq|shakir/i.test(v.name))
+      || list.find((v) => (v.lang || '').toLowerCase().replace('_', '-') === 'ar-sa')
+      || list[0];
+  }
+
+  function syncSpeakButtons() {
+    const sc = state.speakingScope;
+    const subBtn = document.getElementById('btnSpeakSubtopic');
+    if (subBtn) {
+      const on = Boolean(sc && sc.type === 'subtopic');
+      subBtn.textContent = on ? '⏹ Henti Bacaan' : '🔊 Dengar Arab';
+      subBtn.classList.toggle('active-toggle', on);
+    }
+    document.querySelectorAll('[data-speak-page]').forEach((b) => {
+      const on = Boolean(sc && sc.type === 'page' && Number(b.dataset.speakPage) === sc.id);
+      b.textContent = on ? '⏹ Henti' : '🔊 Arab';
+      b.classList.toggle('active-toggle', on);
+    });
+    document.querySelectorAll('[data-speak-q]').forEach((b) => {
+      const on = Boolean(sc && sc.type === 'quote' && Number(b.dataset.speakQ) === sc.id);
+      b.textContent = on ? '⏹ Henti' : '🔊 Dengar';
+      b.classList.toggle('active-toggle', on);
+    });
+  }
+
+  function stopArabicSpeech() {
+    state.ttsSessionId++;
+    state.speakingScope = null;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    syncSpeakButtons();
+  }
+
+  function splitSpeechChunks(text) {
+    const clean = String(text || '')
+      .replace(/[#*`>_~\[\]()﴿﴾«»•❏]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!clean) return [];
+    const parts = clean.split(/(?<=[.!?؟،:;])\s+/);
+    const out = [];
+    for (const p of parts) {
+      if (p.length <= 210) {
+        out.push(p);
+      } else {
+        let buf = '';
+        for (const w of p.split(' ')) {
+          if ((buf + ' ' + w).length > 200) {
+            if (buf) out.push(buf.trim());
+            buf = w;
+          } else {
+            buf = buf ? `${buf} ${w}` : w;
+          }
+        }
+        if (buf) out.push(buf.trim());
+      }
+    }
+    return out;
+  }
+
+  function stripArMarkdownForTts(md) {
+    return String(md || '')
+      .split(/\r?\n/)
+      .filter((l) => !/^(?:#{1,4}\s*الهَو?َامِش|\(\d+\)\s|\[\d+\]\s)/.test(l.trim()))
+      .join('\n');
+  }
+
+  function speakArabicTexts(texts, scope) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Pelayar ini tidak menyokong bacaan suara Arab.');
+      return;
+    }
+    const voice = pickArabicVoice();
+    if (!voice) {
+      showToast('Suara Arab (ar-SA) belum ditemui. Buka di Microsoft Edge atau aktifkan pek bahasa Arab.');
+      return;
+    }
+    stopArabicSpeech();
+    const chunks = texts.flatMap(splitSpeechChunks);
+    if (!chunks.length) {
+      showToast('Tiada teks Arab untuk dibacakan di sini.');
+      return;
+    }
+    const myId = ++state.ttsSessionId;
+    state.speakingScope = scope;
+    syncSpeakButtons();
+
+    let idx = 0;
+    const next = () => {
+      if (myId !== state.ttsSessionId || idx >= chunks.length) {
+        if (myId === state.ttsSessionId) {
+          state.speakingScope = null;
+          syncSpeakButtons();
+        }
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(chunks[idx++]);
+      u.voice = voice;
+      u.lang = voice.lang || 'ar-SA';
+      u.rate = state.ttsRate;
+      u.onend = next;
+      u.onerror = () => { if (myId === state.ttsSessionId) stopArabicSpeech(); };
+      window.speechSynthesis.speak(u);
+    };
+    next();
+  }
+
+  function renderVoiceBar() {
+    const bar = document.getElementById('arVoiceBar');
+    if (!bar) return;
+    if (!('speechSynthesis' in window)) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    const voices = getArabicVoices();
+    const chosen = pickArabicVoice();
+    if (!voices.length) {
+      bar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Buka di <strong>Microsoft Edge</strong> atau pasang pek bahasa <em>Arabic (Saudi Arabia)</em> untuk suara <strong>Microsoft Hamed / Zariyah</strong>.</span>';
+      return;
+    }
+    const vOpts = voices.map((v) => {
+      const label = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
+      const sel = chosen && v.name === chosen.name ? 'selected' : '';
+      return `<option value="${escHtml(v.name)}" ${sel}>${escHtml(label)} (${escHtml(v.lang)})</option>`;
+    }).join('');
+    const rOpts = [0.85, 0.95, 1.1].map((r) =>
+      `<option value="${r}" ${state.ttsRate === r ? 'selected' : ''}>${r === 0.85 ? 'Perlahan' : r === 0.95 ? 'Biasa' : 'Pantas'} (${r}x)</option>`
+    ).join('');
+    bar.innerHTML = `
+      <span>🎙️ <strong>Suara Arab:</strong></span>
+      <select id="selArVoice" aria-label="Pilih suara Arab">${vOpts}</select>
+      <select id="selArRate" aria-label="Kelajuan bacaan">${rOpts}</select>
+    `;
+    document.getElementById('selArVoice')?.addEventListener('change', (e) => {
+      state.arVoice = e.target.value;
+      writeLS(STORAGE_KEYS.AR_VOICE, state.arVoice);
+    });
+    document.getElementById('selArRate')?.addEventListener('change', (e) => {
+      state.ttsRate = Number(e.target.value) || 0.95;
+      writeLS(STORAGE_KEYS.TTS_RATE, String(state.ttsRate));
+    });
   }
 
   // --- Toast Helper ---
@@ -360,6 +551,8 @@
       out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
       // Strip any stray italic markers around Arabic (Arabic script stays upright for crisp tashkil)
       out = out.replace(/(?<!\*)\*(?!\*)([^*]+?)\*(?!\*)/g, '$1');
+      // Highlight Quranic verses in emerald/gold
+      out = out.replace(/(﴿[^﴾]+﴾)/g, '<span class="quran-verse">$1</span>');
       return out;
     }
 
@@ -399,6 +592,7 @@
 
   // --- View Switching ---
   function switchView(viewName) {
+    stopArabicSpeech();
     state.currentView = viewName;
     document.querySelectorAll('.view-section').forEach((sec) => {
       sec.classList.toggle('active', sec.id === `view-${viewName}`);
@@ -914,6 +1108,7 @@
             <div class="page-card-header">
               <span class="page-badge">📄 Halaman Buku: MS ${p.page}</span>
               <div style="display:flex;gap:6px;">
+                ${p.arabicMd ? `<button type="button" class="btn" data-speak-page="${p.page}" style="padding:4px 11px;font-size:0.78rem;" title="Dengar bacaan teks Arab halaman ini">🔊 Arab</button>` : ''}
                 <button type="button" class="btn ${isMarked ? 'active' : ''}" data-bm-page="${p.page}" style="padding:4px 11px;font-size:0.78rem;">
                   ${isMarked ? '★ Ditanda' : '☆ Tanda'}
                 </button>
@@ -936,6 +1131,21 @@
         const nowMarked = state.bookmarks.some((b) => b.cid === ch.id && b.page === pg);
         btn.classList.toggle('active', nowMarked);
         btn.textContent = nowMarked ? '★ Ditanda' : '☆ Tanda';
+      });
+    });
+
+    // Wire per-page Arabic TTS buttons
+    container.querySelectorAll('[data-speak-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pg = Number(btn.dataset.speakPage);
+        if (state.speakingScope?.type === 'page' && state.speakingScope.id === pg) {
+          stopArabicSpeech();
+          return;
+        }
+        const pgObj = ch.pages.find((x) => x.page === pg);
+        if (pgObj?.arabicMd) {
+          speakArabicTexts([stripArMarkdownForTts(pgObj.arabicMd)], { type: 'page', id: pg });
+        }
       });
     });
 
@@ -1085,9 +1295,9 @@
 
   // --- Footnotes Master Index ---
   function renderFootnotesIndex(query) {
-    const q = (query || '').trim().toLowerCase();
+    const q = normalizeSearchText(query);
     const filtered = q
-      ? state.footnotes.filter((f) => f.text.toLowerCase().includes(q) || f.chapterTitle.toLowerCase().includes(q) || String(f.page).includes(q))
+      ? state.footnotes.filter((f) => normalizeSearchText(`${f.text} ${f.chapterTitle} ${f.page}`).includes(q))
       : state.footnotes;
 
     const lbl = document.getElementById('footnotesCountLabel');
@@ -1131,10 +1341,10 @@
       });
     });
 
-    const qStr = (document.getElementById('quoteSearchInput')?.value || '').trim().toLowerCase();
+    const qStr = normalizeSearchText(document.getElementById('quoteSearchInput')?.value || '');
     const items = state.quotes.filter((q) => {
       const okTheme = state.activeQuoteTheme === 'Semua' || q.theme === state.activeQuoteTheme;
-      const okText = !qStr || q.quote.toLowerCase().includes(qStr) || q.theme.toLowerCase().includes(qStr) || q.chapter.toLowerCase().includes(qStr);
+      const okText = !qStr || normalizeSearchText(`${q.quote} ${q.arabic || ''} ${q.theme} ${q.chapter}`).includes(qStr);
       return okTheme && okText;
     });
 
@@ -1146,11 +1356,12 @@
       .map((q) => `
         <article class="quote-card">
           <span class="quote-theme">${escHtml(q.theme)}</span>
-          ${q.arabic ? `<div class="quote-ar" dir="rtl">${escHtml(q.arabic)}</div>` : ''}
+          ${q.arabic ? `<div class="quote-ar" dir="rtl">${escHtml(q.arabic).replace(/(﴿[^﴾]+﴾)/g, '<span class="quran-verse">$1</span>')}</div>` : ''}
           <p class="quote-ms">“${escHtml(q.quote)}”</p>
           <div class="quote-foot">
             <span>${escHtml(q.chapter)} • MS ${q.page}</span>
-            <div style="display:flex;gap:6px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${q.arabic ? `<button type="button" class="btn" data-speak-q="${q.id}" style="padding:4px 10px;font-size:0.76rem;">🔊 Dengar</button>` : ''}
               <button type="button" class="btn" data-copy-q="${q.id}" style="padding:4px 10px;font-size:0.76rem;">Salin</button>
               <button type="button" class="btn btn-primary" data-jump-q="${q.cid}:${q.page}" style="padding:4px 10px;font-size:0.76rem;">MS ${q.page}</button>
             </div>
@@ -1158,6 +1369,18 @@
         </article>
       `)
       .join('');
+
+    grid.querySelectorAll('[data-speak-q]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const qid = Number(b.dataset.speakQ);
+        if (state.speakingScope?.type === 'quote' && state.speakingScope.id === qid) {
+          stopArabicSpeech();
+          return;
+        }
+        const qObj = state.quotes.find((x) => x.id === qid);
+        if (qObj?.arabic) speakArabicTexts([qObj.arabic], { type: 'quote', id: qid });
+      });
+    });
 
     grid.querySelectorAll('[data-copy-q]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -1409,19 +1632,32 @@
       return;
     }
 
-    status.textContent = 'Mencari merentasi 368 halaman...';
+    status.textContent = 'Mencari merentasi 368 halaman (Melayu & Arab)...';
     const idx = await loadSearchIndex();
     const qLower = rawQ.toLowerCase();
+    const qNorm = normalizeSearchText(rawQ);
     const matches = [];
 
     for (const item of idx) {
-      const pos = item.txt.toLowerCase().indexOf(qLower);
-      if (pos !== -1 || item.ch.toLowerCase().includes(qLower) || String(item.p) === rawQ) {
-        const start = Math.max(0, pos - 90);
-        const end = Math.min(item.txt.length, (pos >= 0 ? pos : 0) + 170);
-        let snippet = (start > 0 ? '…' : '') + item.txt.slice(start, end) + (end < item.txt.length ? '…' : '');
-        const safeRe = new RegExp(`(${rawQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-        snippet = escHtml(snippet).replace(safeRe, '<mark>$1</mark>');
+      const posMs = item.txt.toLowerCase().indexOf(qLower);
+      const arRaw = item.ar || '';
+      const normArHit = arRaw && qNorm.length >= 2 && normalizeSearchText(arRaw).includes(qNorm);
+      if (posMs !== -1 || normArHit || item.ch.toLowerCase().includes(qLower) || String(item.p) === rawQ) {
+        let snippet;
+        if (posMs !== -1) {
+          const start = Math.max(0, posMs - 90);
+          const end = Math.min(item.txt.length, posMs + 170);
+          const rawSnip = (start > 0 ? '…' : '') + item.txt.slice(start, end) + (end < item.txt.length ? '…' : '');
+          const safeRe = new RegExp(`(${rawQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+          snippet = escHtml(rawSnip).replace(safeRe, '<mark>$1</mark>');
+        } else if (normArHit) {
+          const cleanAr = arRaw.replace(ARABIC_DIACRITICS, '');
+          const aPos = normalizeSearchText(cleanAr).indexOf(qNorm);
+          const aStart = Math.max(0, aPos - 60);
+          snippet = `<span dir="rtl" style="display:block;font-family:'Amiri',serif;font-size:1.12rem;">…${escHtml(cleanAr.slice(aStart, aStart + 180))}…</span>`;
+        } else {
+          snippet = escHtml(item.txt.slice(0, 160) + '…');
+        }
         matches.push({ item, snippet });
       }
     }
@@ -1622,6 +1858,40 @@
       if (ch) renderChapterPages(ch);
     });
 
+    // Subtopic Arabic TTS & Print button
+    document.getElementById('btnSpeakSubtopic')?.addEventListener('click', () => {
+      if (state.speakingScope?.type === 'subtopic') {
+        stopArabicSpeech();
+        return;
+      }
+      const ch = state.chapterCache.get(state.currentChapterId);
+      if (!ch) return;
+      const sections = getChapterSections(ch);
+      let pages = ch.pages;
+      if (state.focusMode === 'subtopic') {
+        const sec = sections[Math.max(0, Math.min(sections.length - 1, state.currentSectionIdx))];
+        if (sec) pages = ch.pages.filter((p) => p.page >= sec.pageStart && p.page <= sec.pageEnd);
+      }
+      const arTexts = pages.map((p) => stripArMarkdownForTts(p.arabicMd || '')).filter(Boolean);
+      speakArabicTexts(arTexts, { type: 'subtopic', id: state.currentSectionIdx });
+    });
+
+    document.getElementById('btnPrintReader')?.addEventListener('click', () => window.print());
+
+    // Keyboard navigation in Reader view
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || state.currentView !== 'pembaca') return;
+      const tag = document.activeElement?.tagName || '';
+      if (['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(tag)) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (e.key === 'ArrowLeft') document.getElementById('btnPrevSec')?.click() || document.getElementById('btnPrevCh')?.click();
+      else if (e.key === 'ArrowRight') document.getElementById('btnNextSec')?.click() || document.getElementById('btnNextCh')?.click();
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.addEventListener('voiceschanged', renderVoiceBar);
+    }
+
     document.getElementById('btnFontMinus')?.addEventListener('click', () => applyFontScale(state.fontScale - 0.1));
     document.getElementById('btnFontPlus')?.addEventListener('click', () => applyFontScale(state.fontScale + 0.1));
 
@@ -1696,10 +1966,13 @@
       document.querySelectorAll('.mode-btn[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === savedMode));
     }
     state.showTasykil = readLS(STORAGE_KEYS.TASYKIL, '1') !== '0';
+    state.arVoice = readLS(STORAGE_KEYS.AR_VOICE, '') || '';
+    state.ttsRate = Number(readLS(STORAGE_KEYS.TTS_RATE, '0.95')) || 0.95;
     const savedFocus = readLS(STORAGE_KEYS.FOCUS_MODE, 'subtopic');
     state.focusMode = savedFocus === 'all' ? 'all' : 'subtopic';
 
     bindEvents();
+    renderVoiceBar();
 
     try {
       const [mRes, qRes, fRes, iRes, pRes] = await Promise.all([

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manhajiah-pwa-v1.9.1';
+const CACHE_NAME = 'manhajiah-pwa-v2.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
