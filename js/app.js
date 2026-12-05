@@ -121,6 +121,21 @@
     return list[0];
   }
 
+  let currentArabicUtterance = null;
+  const quotePlaylist = {
+    active: false,
+    ids: [],
+    index: 0,
+    timer: null,
+  };
+
+  function clearPlaylistTimer() {
+    if (quotePlaylist.timer) {
+      clearTimeout(quotePlaylist.timer);
+      quotePlaylist.timer = null;
+    }
+  }
+
   function syncSpeakButtons() {
     const sc = state.speakingScope;
     const subBtn = document.getElementById('btnSpeakSubtopic');
@@ -129,21 +144,38 @@
       subBtn.textContent = on ? '⏹ Henti Bacaan' : '🔊 Dengar Arab';
       subBtn.classList.toggle('active-toggle', on);
     }
+    const dailyBtn = document.getElementById('btnSpeakDailyQuote');
+    if (dailyBtn) {
+      const qid = Number(dailyBtn.dataset.dailyQid);
+      const on = Boolean(sc && sc.type === 'daily-quote' && sc.id === qid);
+      dailyBtn.textContent = on ? '⏹ Henti' : '🔊 Arab';
+      dailyBtn.classList.toggle('active-toggle', on);
+    }
     document.querySelectorAll('[data-speak-page]').forEach((b) => {
       const on = Boolean(sc && sc.type === 'page' && Number(b.dataset.speakPage) === sc.id);
       b.textContent = on ? '⏹ Henti' : '🔊 Arab';
       b.classList.toggle('active-toggle', on);
     });
     document.querySelectorAll('[data-speak-q]').forEach((b) => {
-      const on = Boolean(sc && sc.type === 'quote' && Number(b.dataset.speakQ) === sc.id);
+      const qid = Number(b.dataset.speakQ);
+      const on = Boolean(sc && sc.type === 'quote' && sc.id === qid);
       b.textContent = on ? '⏹ Henti' : '🔊 Dengar';
       b.classList.toggle('active-toggle', on);
     });
+    document.querySelectorAll('.quote-card[data-quote-id]').forEach((card) => {
+      const qid = Number(card.dataset.quoteId);
+      const on = Boolean(sc && sc.type === 'quote' && sc.id === qid);
+      card.classList.toggle('is-speaking', on);
+    });
+    updateQuotesPlaylistStatus();
   }
 
   function stopArabicSpeech() {
+    clearPlaylistTimer();
+    quotePlaylist.active = false;
     state.ttsSessionId++;
     state.speakingScope = null;
+    currentArabicUtterance = null;
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch {}
     }
@@ -215,7 +247,7 @@
       .join('\n');
   }
 
-  function speakArabicTexts(texts, scope) {
+  function speakArabicTexts(texts, scope, onComplete = null) {
     if (!('speechSynthesis' in window)) {
       showToast('Pelayar ini tidak menyokong bacaan suara Arab.');
       return;
@@ -225,56 +257,142 @@
       showToast('Suara Arab (ar-SA) belum ditemui. Buka di Microsoft Edge atau aktifkan pek bahasa Arab.');
       return;
     }
-    stopArabicSpeech();
+    const synth = window.speechSynthesis;
+    const wasBusy = synth.speaking || synth.pending;
+    clearPlaylistTimer();
+    if (!quotePlaylist.active || scope?.type !== 'quote') {
+      quotePlaylist.active = false;
+    }
+    state.ttsSessionId++;
+    try { synth.cancel(); } catch {}
+    try { if (synth.paused) synth.resume(); } catch {}
+
     const isOnlineNeural = /online|natural/i.test(voice.name || '');
     const chunks = texts.flatMap((t) => splitSpeechChunks(t, isOnlineNeural));
     if (!chunks.length) {
+      state.speakingScope = null;
+      syncSpeakButtons();
       showToast('Tiada teks Arab untuk dibacakan di sini.');
       return;
     }
-    const myId = ++state.ttsSessionId;
+    const myId = state.ttsSessionId;
     state.speakingScope = scope;
     syncSpeakButtons();
 
     let idx = 0;
     const next = () => {
       if (myId !== state.ttsSessionId || idx >= chunks.length) {
+        currentArabicUtterance = null;
         if (myId === state.ttsSessionId) {
           state.speakingScope = null;
           syncSpeakButtons();
+          if (typeof onComplete === 'function') onComplete();
         }
         return;
       }
       const chunkText = chunks[idx++];
       const u = new SpeechSynthesisUtterance(chunkText);
+      currentArabicUtterance = u;
       u.voice = voice;
       u.lang = voice.lang || 'ar-SA';
       u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
       u.onend = next;
       u.onerror = (e) => {
+        if (currentArabicUtterance === u) currentArabicUtterance = null;
         if (myId !== state.ttsSessionId) return;
         if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
         stopArabicSpeech();
       };
-      window.speechSynthesis.speak(u);
+      try { if (synth.paused) synth.resume(); } catch {}
+      synth.speak(u);
     };
-    next();
+    if (wasBusy) {
+      setTimeout(next, 60);
+    } else {
+      next();
+    }
   }
 
-  function renderVoiceBar() {
-    const bar = document.getElementById('arVoiceBar');
-    if (!bar) return;
-    if (!('speechSynthesis' in window)) {
-      bar.hidden = true;
+  function getFilteredArabicQuoteIds() {
+    const ids = [];
+    document.querySelectorAll('.quote-card[data-quote-id][data-has-ar="1"]').forEach((el) => {
+      ids.push(Number(el.dataset.quoteId));
+    });
+    if (ids.length) return ids;
+    return state.quotes.filter((q) => q.arabic).map((q) => q.id);
+  }
+
+  function updateQuotesPlaylistStatus() {
+    const playBtn = document.getElementById('btnPlayAllQuotes');
+    const prevBtn = document.getElementById('btnPrevQuoteAudio');
+    const nextBtn = document.getElementById('btnNextQuoteAudio');
+    const statusEl = document.getElementById('quotePlayStatus');
+    const total = getFilteredArabicQuoteIds().length;
+    if (playBtn) {
+      playBtn.textContent = quotePlaylist.active ? '⏹ Henti Bacaan' : `▶ Dengar Semua (${total})`;
+      playBtn.classList.toggle('active-toggle', quotePlaylist.active);
+    }
+    if (prevBtn) prevBtn.disabled = !total;
+    if (nextBtn) nextBtn.disabled = !total;
+    if (statusEl) {
+      if (quotePlaylist.active && quotePlaylist.ids.length) {
+        const curQid = quotePlaylist.ids[quotePlaylist.index];
+        statusEl.textContent = `Sedang membaca #${quotePlaylist.index + 1}/${quotePlaylist.ids.length} (Mutiara #${curQid})`;
+      } else if (state.speakingScope?.type === 'quote') {
+        statusEl.textContent = `Sedang membaca Mutiara #${state.speakingScope.id}`;
+      } else {
+        statusEl.textContent = `${total} mutiara bertasykil sedia dibaca`;
+      }
+    }
+  }
+
+  function playQuoteAtPlaylistIndex(idx) {
+    if (!quotePlaylist.ids.length) return;
+    const bounded = Math.max(0, Math.min(idx, quotePlaylist.ids.length - 1));
+    quotePlaylist.index = bounded;
+    const qid = quotePlaylist.ids[bounded];
+    const qObj = state.quotes.find((x) => x.id === qid);
+    if (!qObj || !qObj.arabic) {
+      if (bounded + 1 < quotePlaylist.ids.length) {
+        playQuoteAtPlaylistIndex(bounded + 1);
+      } else {
+        stopArabicSpeech();
+      }
       return;
     }
-    bar.hidden = false;
-    const voices = getArabicVoices();
-    const chosen = pickArabicVoice();
-    if (!voices.length) {
-      bar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Buka di <strong>Microsoft Edge</strong> atau pasang pek bahasa <em>Arabic (Saudi Arabia)</em> untuk suara <strong>Microsoft Hamed / Zariyah</strong>.</span>';
+    const card = document.querySelector(`.quote-card[data-quote-id="${qid}"]`);
+    if (card) {
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
+    }
+    speakArabicTexts([qObj.arabic], { type: 'quote', id: qid }, () => {
+      if (!quotePlaylist.active) return;
+      const nextIdx = quotePlaylist.index + 1;
+      if (nextIdx >= quotePlaylist.ids.length) {
+        quotePlaylist.active = false;
+        syncSpeakButtons();
+        showToast('Selesai membacakan semua mutiara hikmah pilihan.');
+        return;
+      }
+      clearPlaylistTimer();
+      quotePlaylist.timer = setTimeout(() => {
+        if (quotePlaylist.active) playQuoteAtPlaylistIndex(nextIdx);
+      }, 650);
+    });
+  }
+
+  function startQuotesPlaylist(startFromQid = null) {
+    const ids = getFilteredArabicQuoteIds();
+    if (!ids.length) {
+      showToast('Tiada teks Arab mutiara hikmah ditemui.');
       return;
     }
+    quotePlaylist.ids = ids;
+    const startIdx = startFromQid !== null ? Math.max(0, ids.indexOf(startFromQid)) : 0;
+    quotePlaylist.active = true;
+    playQuoteAtPlaylistIndex(startIdx);
+  }
+
+  function buildVoiceAndRateSelectHtml(voices, chosen, prefix) {
     const vOpts = voices.map((v) => {
       const label = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
       const sel = chosen && v.name === chosen.name ? 'selected' : '';
@@ -283,19 +401,95 @@
     const rOpts = [0.85, 0.95, 1.1].map((r) =>
       `<option value="${r}" ${state.ttsRate === r ? 'selected' : ''}>${r === 0.85 ? 'Perlahan' : r === 0.95 ? 'Biasa' : 'Pantas'} (${r}x)</option>`
     ).join('');
-    bar.innerHTML = `
+    return `
       <span>🎙️ <strong>Suara Arab:</strong></span>
-      <select id="selArVoice" aria-label="Pilih suara Arab">${vOpts}</select>
-      <select id="selArRate" aria-label="Kelajuan bacaan">${rOpts}</select>
+      <select id="${prefix}Voice" aria-label="Pilih suara Arab">${vOpts}</select>
+      <select id="${prefix}Rate" aria-label="Kelajuan bacaan">${rOpts}</select>
     `;
-    document.getElementById('selArVoice')?.addEventListener('change', (e) => {
+  }
+
+  function wireVoiceSelectPair(prefix) {
+    document.getElementById(`${prefix}Voice`)?.addEventListener('change', (e) => {
       state.arVoice = e.target.value;
       writeLS(STORAGE_KEYS.AR_VOICE, state.arVoice);
+      const other = prefix === 'selAr' ? 'selQuotes' : 'selAr';
+      const oEl = document.getElementById(`${other}Voice`);
+      if (oEl) oEl.value = state.arVoice;
     });
-    document.getElementById('selArRate')?.addEventListener('change', (e) => {
+    document.getElementById(`${prefix}Rate`)?.addEventListener('change', (e) => {
       state.ttsRate = Number(e.target.value) || 0.95;
       writeLS(STORAGE_KEYS.TTS_RATE, String(state.ttsRate));
+      const other = prefix === 'selAr' ? 'selQuotes' : 'selAr';
+      const oEl = document.getElementById(`${other}Rate`);
+      if (oEl) oEl.value = String(state.ttsRate);
     });
+  }
+
+  function renderVoiceBar() {
+    const readerBar = document.getElementById('arVoiceBar');
+    const quotesBar = document.getElementById('quotesVoiceBar');
+    const supported = 'speechSynthesis' in window;
+    const voices = supported ? getArabicVoices() : [];
+    const chosen = supported ? pickArabicVoice() : null;
+
+    if (readerBar) {
+      if (!supported) {
+        readerBar.hidden = true;
+      } else {
+        readerBar.hidden = false;
+        if (!voices.length) {
+          readerBar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Buka di <strong>Microsoft Edge</strong> atau pasang pek bahasa <em>Arabic (Saudi Arabia)</em> untuk suara <strong>Microsoft Hamed / Zariyah</strong>.</span>';
+        } else {
+          readerBar.innerHTML = buildVoiceAndRateSelectHtml(voices, chosen, 'selAr');
+          wireVoiceSelectPair('selAr');
+        }
+      }
+    }
+
+    if (quotesBar) {
+      if (!supported) {
+        quotesBar.hidden = true;
+      } else {
+        quotesBar.hidden = false;
+        const playlistHtml = `
+          <div class="voice-playlist-controls">
+            <button type="button" class="btn" id="btnPrevQuoteAudio" title="Mutiara sebelumnya" style="padding:4px 9px;font-size:0.78rem;">⏮</button>
+            <button type="button" class="btn btn-primary" id="btnPlayAllQuotes" style="padding:4px 12px;font-size:0.78rem;">▶ Dengar Semua</button>
+            <button type="button" class="btn" id="btnNextQuoteAudio" title="Mutiara seterusnya" style="padding:4px 9px;font-size:0.78rem;">⏭</button>
+          </div>
+          <span class="quote-audio-status" id="quotePlayStatus"></span>
+        `;
+        const voiceHtml = voices.length
+          ? buildVoiceAndRateSelectHtml(voices, chosen, 'selQuotes')
+          : '<span>ℹ️ Tip: Buka di Microsoft Edge / aktifkan suara Arab untuk bacaan berterusan.</span>';
+        quotesBar.innerHTML = `${playlistHtml} ${voiceHtml}`;
+        if (voices.length) wireVoiceSelectPair('selQuotes');
+        document.getElementById('btnPlayAllQuotes')?.addEventListener('click', () => {
+          if (quotePlaylist.active || state.speakingScope?.type === 'quote') {
+            stopArabicSpeech();
+          } else {
+            startQuotesPlaylist();
+          }
+        });
+        document.getElementById('btnPrevQuoteAudio')?.addEventListener('click', () => {
+          const ids = getFilteredArabicQuoteIds();
+          if (!ids.length) return;
+          quotePlaylist.ids = ids;
+          const prevIdx = quotePlaylist.active ? Math.max(0, quotePlaylist.index - 1) : 0;
+          quotePlaylist.active = true;
+          playQuoteAtPlaylistIndex(prevIdx);
+        });
+        document.getElementById('btnNextQuoteAudio')?.addEventListener('click', () => {
+          const ids = getFilteredArabicQuoteIds();
+          if (!ids.length) return;
+          quotePlaylist.ids = ids;
+          const nextIdx = quotePlaylist.active ? Math.min(ids.length - 1, quotePlaylist.index + 1) : 0;
+          quotePlaylist.active = true;
+          playQuoteAtPlaylistIndex(nextIdx);
+        });
+        updateQuotesPlaylistStatus();
+      }
+    }
   }
 
   // --- Toast Helper ---
@@ -705,13 +899,22 @@
       <p style="margin:0 0 10px;font-size:0.93rem;color:var(--text-body);">“${escHtml(q.quote)}”</p>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;color:var(--text-muted);">
         <span><strong>${escHtml(q.chapter)}</strong> • MS ${q.page}</span>
-        <div style="display:flex;gap:6px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${q.arabic ? `<button type="button" class="btn" id="btnSpeakDailyQuote" data-daily-qid="${q.id}" style="padding:4px 10px;font-size:0.78rem;">🔊 Arab</button>` : ''}
           <button type="button" class="btn" id="btnNextDailyQuote" style="padding:4px 10px;font-size:0.78rem;">↻ Lain</button>
           <button type="button" class="btn btn-primary" id="btnGotoDailyQuote" style="padding:4px 10px;font-size:0.78rem;">Buka MS ${q.page}</button>
         </div>
       </div>
     `;
+    document.getElementById('btnSpeakDailyQuote')?.addEventListener('click', () => {
+      if (state.speakingScope?.type === 'daily-quote' && state.speakingScope.id === q.id) {
+        stopArabicSpeech();
+        return;
+      }
+      if (q.arabic) speakArabicTexts([q.arabic], { type: 'daily-quote', id: q.id });
+    });
     document.getElementById('btnNextDailyQuote')?.addEventListener('click', () => {
+      stopArabicSpeech();
       renderDailyQuote((dayIdx + 1) % state.quotes.length);
     });
     document.getElementById('btnGotoDailyQuote')?.addEventListener('click', () => {
@@ -1405,12 +1608,12 @@
     const grid = document.getElementById('quotesGrid');
     grid.innerHTML = items
       .map((q) => `
-        <article class="quote-card">
+        <article class="quote-card" data-quote-id="${q.id}" data-has-ar="${q.arabic ? '1' : '0'}">
           <span class="quote-theme">${escHtml(q.theme)}</span>
           ${q.arabic ? `<div class="quote-ar" dir="rtl">${escHtml(q.arabic).replace(/(﴿[^﴾]+﴾)/g, '<span class="quran-verse">$1</span>')}</div>` : ''}
           <p class="quote-ms">“${escHtml(q.quote)}”</p>
           <div class="quote-foot">
-            <span>${escHtml(q.chapter)} • MS ${q.page}</span>
+            <span>#${q.id} • ${escHtml(q.chapter)} • MS ${q.page}</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               ${q.arabic ? `<button type="button" class="btn" data-speak-q="${q.id}" style="padding:4px 10px;font-size:0.76rem;">🔊 Dengar</button>` : ''}
               <button type="button" class="btn" data-copy-q="${q.id}" style="padding:4px 10px;font-size:0.76rem;">Salin</button>
@@ -1428,10 +1631,12 @@
           stopArabicSpeech();
           return;
         }
+        quotePlaylist.active = false;
         const qObj = state.quotes.find((x) => x.id === qid);
         if (qObj?.arabic) speakArabicTexts([qObj.arabic], { type: 'quote', id: qid });
       });
     });
+    syncSpeakButtons();
 
     grid.querySelectorAll('[data-copy-q]').forEach((b) => {
       b.addEventListener('click', () => {

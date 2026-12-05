@@ -1203,6 +1203,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quote-card.is-speaking {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 2px var(--brand-accent-soft), var(--shadow-md);
 }
 
 .quote-theme {
@@ -1696,7 +1702,21 @@ dialog::backdrop {
   color: var(--text-main);
   font: inherit;
   font-size: 0.8rem;
-  max-width: 240px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ar-voice-bar .voice-playlist-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ar-voice-bar .quote-audio-status {
+  font-size: 0.78rem;
+  color: var(--brand-primary);
+  font-weight: 600;
 }
 
 .btn.active-toggle {
