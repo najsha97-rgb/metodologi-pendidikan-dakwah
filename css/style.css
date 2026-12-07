@@ -2111,3 +2111,42 @@ input, textarea, select, [contenteditable="true"] {
 .footer-sep {
   opacity: 0.5;
 }
+
+/* ===== USUL-STYLE LIGHT/DARK BACKDROP ===== */
+html {
+  background: var(--bg-page);
+}
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent !important;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('../images/hero-bg.jpg') center top / cover no-repeat;
+  opacity: 0.54;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body::before {
+  background-image: url('../images/hero-bg-dark.jpg');
+  opacity: 0.68;
+  filter: saturate(1.04) brightness(0.96);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body::before {
+    background-image: url('../images/hero-bg-dark.jpg');
+    opacity: 0.68;
+    filter: saturate(1.04) brightness(0.96);
+  }
+}
+.page-card, .info-module, .reader-sidebar {
+  background: color-mix(in srgb, var(--bg-surface) 93%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+@media print {
+  body::before { display: none !important; }
+}

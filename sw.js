@@ -1,9 +1,11 @@
-const CACHE_NAME = 'manhajiah-pwa-v2.0.3';
+const CACHE_NAME = 'manhajiah-pwa-v2.0.4';
 const CORE_ASSETS = [
   './',
   './index.html',
   './infografik.html',
   './manifest.json',
+  './images/hero-bg.jpg',
+  './images/hero-bg-dark.jpg',
   './css/style.css',
   './js/app.js',
   './images/cover_manhajiah.jpg',
