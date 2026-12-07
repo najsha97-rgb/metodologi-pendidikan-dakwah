@@ -1327,27 +1327,44 @@ dialog::backdrop {
 /* Toast Notification */
 .toast {
   position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%) translateY(120px);
+  bottom: 24px;
+  right: 24px;
+  transform: translateY(120px);
   opacity: 0;
   visibility: hidden;
-  background: #0c2d57;
+  max-width: min(92vw, 560px);
+  background: #111827;
   color: #ffffff;
-  padding: 10px 20px;
-  border-radius: 999px;
+  border: 1.5px solid #e5a93c;
+  padding: 12px 18px;
+  border-radius: 10px;
   font-size: 0.88rem;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  z-index: 90;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 300;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease;
   pointer-events: none;
 }
+@media (max-width: 620px) {
+  .toast { white-space: normal; }
+}
 
 .toast.show {
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   opacity: 1;
   visibility: visible;
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
 }
 
 /* Back-to-top FAB */
