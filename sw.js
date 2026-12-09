@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manhajiah-pwa-v2.0.5';
+const CACHE_NAME = 'manhajiah-pwa-v2.0.7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,8 @@ const CORE_ASSETS = [
   './data/footnotes.json',
   './data/search_index.json',
   './data/infografik_manhajiah.json',
-  './data/gagasan_pbi.json'
+  './data/gagasan_pbi.json',
+  './js/baqarah-player.js?v=1',
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,6 +38,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.headers.has('range') || /\.mp3(\?|$)/i.test(event.request.url)) return;
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;

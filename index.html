@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/style.css?v=2.0.6_nav_home">
 
   <!-- Google Fonts: Amiri (Arabic), Outfit (Headings), Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,6 +262,9 @@
 
   <footer class="app-footer">
     <div class="app-footer-inner">
+      <div class="footer-home-wrap">
+        <button type="button" class="btn btn-home-footer js-home-btn" id="footerHomeBtn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+      </div>
       <div class="footer-epigraph" dir="rtl">«سَيْفٌ ... وَمِحْرَابٌ ... وَدَمْعَةُ عَابِدٍ»</div>
       <div class="footer-credit">
         <span><em>Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</em> • Siri Iḥyā’ Fiqh al-Da‘wah (Kitab Ketujuh)</span>
@@ -285,6 +288,7 @@
   <button type="button" class="fab-top" id="btnBackToTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/app.js"></script>
+  <script src="./js/app.js?v=2.0.6_nav_home"></script>
+  <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>

@@ -1015,8 +1015,10 @@
 
     if (scrollToTop) {
       const focusBar = document.getElementById('subtopicFocusBar');
+      const stickyBar = document.querySelector('.nav-tabs') || document.querySelector('.topbar');
+      const stickyH = stickyBar ? Math.max(0, stickyBar.getBoundingClientRect().bottom) : 118;
       if (focusBar && !focusBar.hidden) {
-        const topY = focusBar.getBoundingClientRect().top + window.scrollY - 132;
+        const topY = focusBar.getBoundingClientRect().top + window.scrollY - stickyH - 12;
         window.scrollTo({ top: Math.max(0, topY), behavior: 'instant' });
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1438,6 +1440,7 @@
           ? `<button type="button" class="btn" id="btnPrevSec">← Subtajuk ${secIdx}: ${escHtml(trimTitle(prevSec.title))}</button>`
           : (prevCh ? `<button type="button" class="btn" id="btnPrevCh">← ${escHtml(prevCh.title)}</button>` : '<span></span>')}
         <span class="pager-center-pill">Subtajuk ${secIdx + 1} / ${sections.length} • MS ${curSec.pageStart}–${curSec.pageEnd}</span>
+        <button type="button" class="btn btn-home-footer" id="btnPagerHome" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
         ${nextSec
           ? `<button type="button" class="btn btn-primary" id="btnNextSec">Subtajuk ${secIdx + 2}: ${escHtml(trimTitle(nextSec.title))} →</button>`
           : (nextCh ? `<button type="button" class="btn btn-primary" id="btnNextCh">${escHtml(nextCh.title)} →</button>` : '<span></span>')}
@@ -1447,21 +1450,27 @@
       document.getElementById('btnNextSec')?.addEventListener('click', () => selectSubtopicSection(ch, secIdx + 1, true));
       document.getElementById('btnPrevCh')?.addEventListener('click', () => openChapter(prevCh.id));
       document.getElementById('btnNextCh')?.addEventListener('click', () => openChapter(nextCh.id));
+      document.getElementById('btnPagerHome')?.addEventListener('click', () => switchView('beranda'));
       return;
     }
 
     pager.innerHTML = `
       ${prevCh ? `<button type="button" class="btn" id="btnPrevCh">← ${escHtml(prevCh.title)}</button>` : '<span></span>'}
+      <button type="button" class="btn btn-home-footer" id="btnPagerHome" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
       ${nextCh ? `<button type="button" class="btn btn-primary" id="btnNextCh">${escHtml(nextCh.title)} →</button>` : '<span></span>'}
     `;
     document.getElementById('btnPrevCh')?.addEventListener('click', () => openChapter(prevCh.id));
     document.getElementById('btnNextCh')?.addEventListener('click', () => openChapter(nextCh.id));
+    document.getElementById('btnPagerHome')?.addEventListener('click', () => switchView('beranda'));
   }
 
   function scrollToPageCard(pageNum) {
     const el = document.getElementById(`page-ms-${pageNum}`);
     if (el) {
-      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const stickyBar = document.querySelector('.nav-tabs') || document.querySelector('.topbar');
+      const stickyH = stickyBar ? Math.max(0, stickyBar.getBoundingClientRect().bottom) : 118;
+      const topY = el.getBoundingClientRect().top + window.scrollY - stickyH - 12;
+      window.scrollTo({ top: Math.max(0, topY), behavior: 'instant' });
       el.style.outline = '2px solid var(--brand-accent)';
       setTimeout(() => { el.style.outline = ''; }, 2000);
       writeLS(STORAGE_KEYS.LAST_READ, JSON.stringify({ cid: state.currentChapterId, page: pageNum }));
@@ -1976,6 +1985,12 @@
     document.getElementById('brandHomeLink')?.addEventListener('click', (e) => {
       e.preventDefault();
       switchView('beranda');
+    });
+    document.querySelectorAll('.js-home-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchView('beranda');
+      });
     });
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
