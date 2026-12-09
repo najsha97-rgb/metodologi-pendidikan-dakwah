@@ -14,20 +14,20 @@
     color-scheme: light;
   }
 
-  /* Dynamic Light/Dark Design Tokens */
-  --bg-page: light-dark(#f6f4ee, #070e1d);
-  --bg-surface: light-dark(#ffffff, #0e1930);
-  --bg-surface-alt: light-dark(#eef3fa, #142444);
-  --bg-surface-warm: light-dark(#fdf6e9, #1d1b18);
-  --bg-glass: light-dark(rgba(255, 255, 255, 0.92), rgba(9, 18, 36, 0.92));
+  /* Dynamic Light/Dark Design Tokens - High-Contrast Rich Ink */
+  --bg-page: light-dark(#f6f4ee, #030814);
+  --bg-surface: light-dark(#ffffff, #091326);
+  --bg-surface-alt: light-dark(#eef3fa, #0f1d38);
+  --bg-surface-warm: light-dark(#fdf6e9, #181611);
+  --bg-glass: light-dark(rgba(255, 255, 255, 0.96), rgba(6, 13, 28, 0.95));
 
-  --text-main: light-dark(#131d2e, #ecf1f9);
-  --text-body: light-dark(#243247, #d6e0f0);
-  --text-muted: light-dark(#56657c, #90a4c2);
+  --text-main: light-dark(#030712, #ffffff);
+  --text-body: light-dark(#091830, #f1f5f9);
+  --text-muted: light-dark(#172947, #dbeafe);
 
-  --brand-primary: light-dark(#164e8c, #4d97eb);
-  --brand-deep: light-dark(#0c2d57, #1d5fa7);
-  --brand-accent: light-dark(#743303, #f59e0b);
+  --brand-primary: light-dark(#0a2e5c, #60a5fa);
+  --brand-deep: light-dark(#061d3d, #1e3a8a);
+  --brand-accent: light-dark(#4a1c04, #fef08a);
   --brand-accent-soft: light-dark(rgba(116, 51, 3, 0.12), rgba(245, 158, 11, 0.16));
   --brand-blue-soft: light-dark(rgba(22, 78, 140, 0.09), rgba(77, 151, 235, 0.15));
 
@@ -189,26 +189,26 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--brand-deep), var(--brand-primary));
+  background: linear-gradient(135deg, light-dark(#061d3d, #1e3a8a), light-dark(#0a2e5c, #1d4ed8));
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 4px 14px rgba(22, 78, 140, 0.28);
+  box-shadow: 0 4px 14px rgba(10, 46, 92, 0.32);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--brand-primary), #2563eb);
+  background: linear-gradient(135deg, light-dark(#04152e, #1e40af), light-dark(#082347, #1d4ed8));
   color: #ffffff;
   border-color: transparent;
 }
 
 .btn-amber {
-  background: linear-gradient(135deg, #9a4805, #b45309);
+  background: linear-gradient(135deg, #4a1c04, #7c2d12);
   color: #ffffff;
   border-color: transparent;
 }
 
 .btn-amber:hover {
-  background: linear-gradient(135deg, #7c3803, #9a4805);
+  background: linear-gradient(135deg, #3b1502, #5c2208);
   color: #ffffff;
   border-color: transparent;
 }
@@ -269,9 +269,9 @@ body {
 }
 
 .tab-btn.active {
-  background: var(--brand-primary);
+  background: light-dark(#0a2e5c, #1d4ed8);
   color: #ffffff;
-  box-shadow: 0 3px 12px rgba(22, 78, 140, 0.25);
+  box-shadow: 0 3px 12px rgba(22, 78, 140, 0.28);
 }
 
 /* Main Container & Views */
@@ -347,7 +347,7 @@ body {
   font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 2.15rem;
   font-weight: 700;
-  color: #fbbf24;
+  color: #fef08a;
   line-height: 1.35;
   margin: 0 0 4px;
 }
@@ -385,7 +385,7 @@ body {
 }
 
 .stat-pill strong {
-  color: #fbbf24;
+  color: #fef08a;
 }
 
 .hero-actions {
@@ -1860,7 +1860,7 @@ input, textarea, select, [contenteditable="true"] {
   inset: 4px;
   border-radius: 9px;
   transform: rotate(45deg);
-  background: linear-gradient(135deg, var(--brand-primary), #1e4d8c);
+  background: linear-gradient(135deg, #0a2e5c, #1e4d8c);
   border: 2px solid var(--brand-accent);
   box-shadow: 0 6px 16px rgba(12, 45, 87, 0.28), 0 0 0 4px rgba(217, 155, 38, 0.14);
 }
@@ -1872,7 +1872,10 @@ input, textarea, select, [contenteditable="true"] {
   font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: #fff7e0;
+  background: #0a2e5c;
+  color: #fef08a;
+  padding: 4px 6px;
+  border-radius: 6px;
   line-height: 1;
 }
 
