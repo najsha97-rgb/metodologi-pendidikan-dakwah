@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manhajiah-pwa-v2.0.9';
+const CACHE_NAME = 'manhajiah-pwa-v2.1.0-quiz5jenis';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,8 +6,8 @@ const CORE_ASSETS = [
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css',
-  './js/app.js',
+  './css/style.css?v=2.1.0_quiz5jenis',
+  './js/app.js?v=2.1.0_quiz5jenis',
   './images/cover_manhajiah.jpg',
   './images/kulit_belakang_manhajiah.jpg',
   './icons/icon-192.png',
@@ -18,6 +18,7 @@ const CORE_ASSETS = [
   './data/search_index.json',
   './data/infografik_manhajiah.json',
   './data/gagasan_pbi.json',
+  './data/quiz_manhajiah.json',
   './js/baqarah-player.js?v=1',
 ];
 

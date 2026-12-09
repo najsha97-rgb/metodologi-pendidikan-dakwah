@@ -1,0 +1,1763 @@
+{
+  "groups": [
+    {
+      "id": "g1",
+      "chIds": [
+        "ch00",
+        "ch01"
+      ],
+      "short": "Mukadimah & Bab 1",
+      "title": "Mukadimah & Bab 1: Mengamati Fenomena Tarbiah"
+    },
+    {
+      "id": "g2",
+      "chIds": [
+        "ch02"
+      ],
+      "short": "Bab 2: Jawāmi‘ Tarbiah",
+      "title": "Bab 2: Prinsip-Prinsip Komprehensif Tarbiah"
+    },
+    {
+      "id": "g3",
+      "chIds": [
+        "ch03"
+      ],
+      "short": "Bab 3: Entiti Akhlak",
+      "title": "Bab 3: Entiti Akhlak (Al-Kutlah al-Akhlāqiyyah)"
+    },
+    {
+      "id": "g4",
+      "chIds": [
+        "ch04"
+      ],
+      "short": "Bab 4: Cantuman Serpihan",
+      "title": "Bab 4: Pencantuman Semula Serpihan (Tarkīb al-Syaẓāyā)"
+    },
+    {
+      "id": "g5",
+      "chIds": [
+        "ch05",
+        "ch06"
+      ],
+      "short": "Bab 5 & 6: Intelek & Manuver",
+      "title": "Bab 5 (Prestasi Intelek) & Bab 6 (Manuver Tarbiah)"
+    },
+    {
+      "id": "g6",
+      "chIds": [
+        "ch07",
+        "ch08",
+        "ch09"
+      ],
+      "short": "Bab 7, 8 & 9",
+      "title": "Bab 7 (Memikul Kesukaran), Bab 8 (Kepeloporan) & Bab 9 (Pengkhususan)"
+    },
+    {
+      "id": "g7",
+      "chIds": [
+        "ch10"
+      ],
+      "short": "Bab 10: Fizik Dakwah",
+      "title": "Bab 10: Tugasan Fizik Dakwah (Sains & Kuantum)"
+    },
+    {
+      "id": "g8",
+      "chIds": [
+        "ch11",
+        "ch12",
+        "ch13"
+      ],
+      "short": "Bab 11, 12 & Penutup",
+      "title": "Bab 11 (Sugesti Industri), Bab 12 (Kemuncak) & Khātimah"
+    }
+  ],
+  "questions": [
+    {
+      "groupId": "g1",
+      "type": "single",
+      "topic": "Mukadimah — Kisah Masjid Husain Basya",
+      "q": "Apakah dua hukum asas tarbiah yang dirumuskan Syeikh Muhammad Ahmad al-Rasyid daripada kenangan usrah senyap di Masjid Husain Basya serta kisah azan Bilal Haji Ahmad (al-Haidarkhanah)?",
+      "opts": [
+        "Kekuatan dana luar dan kemasyhuran media",
+        "Kuasa keikhlasan da'ie (tajarrud tanpa upah duniawi) dan keberkatan sejarah wadah dakwah yang berakar umbi serta bersanad",
+        "Menukar tempat usrah setiap hari tanpa perancangan",
+        "Pengasingan penuh daripada pelajar universiti"
+      ],
+      "ans": 1,
+      "exp": "Dua pengertian awal Mukadimah menegaskan kekuatan ikhlas/tajarrud (Haji Ahmad) serta keberkatan sanad sejarah wadah dakwah."
+    },
+    {
+      "groupId": "g1",
+      "type": "single",
+      "topic": "Mukadimah — Wasiat Umar al-Tilmisani",
+      "q": "Apakah pesan utama berkaitan wasiat al-Mursyid Umar al-Tilmisani dalam Mukadimah mengenai percikan ijtihad dan sempadan pemikiran jemaah?",
+      "opts": [
+        "Menutup terus ruang ijtihad baharu demi menjaga keselesaan",
+        "Menggalakkan percikan pemikiran ijtihad («relau ujian emas») bagi mengembangkan metodologi tarbiah sambil menjaga sempadan dan akhlak jemaah",
+        "Menggantikan terus al-Quran dan Sunnah dengan pengalaman peribadi",
+        "Mengkritik jemaah secara terbuka tanpa adab"
+      ],
+      "ans": 1,
+      "exp": "Ijtihad yang berani lagi beradab mematangkan metodologi tarbiah tanpa melanggar garis dasar jama‘i."
+    },
+    {
+      "groupId": "g1",
+      "type": "single",
+      "topic": "Bab 1 — Dua Saluran Jiwa",
+      "q": "Dalam Bab 1 (Mengamati Fenomena Tarbiah), melalui dua saluran manakah jiwa dan alam bawah sedar manusia paling banyak dibentuk?",
+      "opts": [
+        "Harta warisan dan pangkat keturunan",
+        "Pendengaran (al-sam‘) dan penglihatan (al-baṣar) yang dihayati melalui qudwah amali berbanding kata-kata lisan semata-mata",
+        "Debat falsafah abstrak sahaja",
+        "Sekatan fizikal tanpa teladan akhlak"
+      ],
+      "ans": 1,
+      "exp": "Bab 1 merumuskan psikologi pengaruh bawah sedar melalui al-sam‘ dan al-baṣar, dengan qudwah amali jauh mengatasi ucapan kering."
+    },
+    {
+      "groupId": "g1",
+      "type": "single",
+      "topic": "Bab 1 — Fenomena Percampuran Acuan",
+      "q": "Apakah yang dimaksudkan dengan «Percampuran Acuan Tarbiah» (Ikhtilāṭ al-Tarbiyyāt) yang dianalisis dalam Bab 1?",
+      "opts": [
+        "Mengajar subjek sains bersama sejarah Islam di sekolah",
+        "Bercampurnya pengaruh didikan Islam dengan didikan sekular, keluarga atau media luar dalam jiwa mad‘u sehingga perancangan haraki wajib patuh kepada realiti dan kesabaran merawatnya",
+        "Menghalang anak muda membaca lebih daripada satu buku",
+        "Mencampurkan bahasa Arab dengan bahasa asing dalam ucapan"
+      ],
+      "ans": 1,
+      "exp": "Murabbi mesti menyedari setiap kader datang dengan acuan campuran pelbagai persekitaran sebelum menyertai tarbiah haraki."
+    },
+    {
+      "groupId": "g1",
+      "type": "multi",
+      "topic": "Teras Mukadimah & Inisiatif Bab 1",
+      "q": "Pilih pernyataan yang BETUL mengenai kandungan Mukadimah dan Bab 1 Manhajiyyah al-Tarbiyyah al-Da‘wiyyah:",
+      "opts": [
+        "Epigraf kitab menghimpunkan tiga unsur pembinaan jiwa: «Sayfun ... wa Miḥrābun ... wa Dam‘atu ‘Ābidin»",
+        "Hidayah ialah kurniaan kekuasaan Ilahi yang mendidik hati di balik ikhtiar murabbi yang lentur lagi bijaksana",
+        "Bab 1 mencadangkan inisiatif strategik industri media dan tarbiah moden untuk menyaingi pengaruh negatif al-sam‘ dan al-baṣar",
+        "Kata-kata nasihat lisan tanpa teladan diri terbukti lebih kuat mengubah jiwa manusia berbanding qudwah amali"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Epigraf kitab, tabir hidayah Ilahi serta keutamaan qudwah dan inovasi media tarbiah moden ditegaskan dalam Mukadimah & Bab 1."
+    },
+    {
+      "groupId": "g1",
+      "type": "multi",
+      "topic": "Faktor Kekuatan & Kelemahan Pengaruh Tarbiah",
+      "q": "Tandakan faktor-faktor kejayaan tarbiah yang ditekankan dalam Bab 1:",
+      "opts": [
+        "Kelenturan murabbi menyesuaikan gaya tanpa mengorbankan prinsip dasar",
+        "Kesatuan mesej antara pendengaran yang baik (al-sam‘) dengan tontonan teladan soleh (al-baṣar)",
+        "Kepatuhan perancangan haraki kepada hakikat serta sunnah proses tarbiah insan",
+        "Mengabaikan terus faktor fitrah dan takdir Ilahi dalam mendidik mad‘u"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Tarbiah yang berjaya menghormati fitrah insan, takdir hidayah, kelenturan murabbi dan kepatuhan pelan haraki."
+    },
+    {
+      "groupId": "g1",
+      "type": "match",
+      "topic": "Padanan Konsep Mukadimah & Bab 1",
+      "q": "Padankan elemen daripada Mukadimah & Bab 1 (Kolum A) dengan maksudnya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Haji Ahmad (al-Haidarkhanah)",
+          "b": "Teladan keikhlasan azan dan khidmat tanpa mengharap upah duniawi"
+        },
+        {
+          "a": "Masjid Husain Basya",
+          "b": "Wadah awal halaqah usrah Universiti Baghdad yang penuh keberkatan"
+        },
+        {
+          "a": "Al-Sam‘ wa al-Baṣar",
+          "b": "Dua saluran utama membentuk pengaruh jiwa dan bawah sedar"
+        },
+        {
+          "a": "Ikhtilāṭ al-Tarbiyyāt",
+          "b": "Percampuran pelbagai acuan didikan persekitaran dalam diri kader"
+        }
+      ],
+      "exp": "Keempat-empat elemen ini meletakkan asas kesedaran rohani dan sosiologi pendidikan kitab ketujuh."
+    },
+    {
+      "groupId": "g1",
+      "type": "tf",
+      "topic": "Hidayah & Ikhlas Murabbi",
+      "q": "Menurut Bab 1, kejayaan mengubah hati seseorang mad‘u bergantung sepenuhnya kepada kepetahan hujah lisan murabbi, sekalipun tiada doa, keikhlasan dan ketundukan kepada kekuasaan Allah.",
+      "ans": false,
+      "exp": "Salah! Hidayah hakiki berada di sebalik tabir kekuasaan Ilahi; ikhtiar manusia dan hujah mesti disertai ikhlas, qudwah, serta tawakal."
+    },
+    {
+      "groupId": "g1",
+      "type": "fill",
+      "topic": "Lengkapkan Epigraf & Kisah Awal",
+      "q": "Lengkapkan unsur epigraf dan kesimpulan Mukadimah:",
+      "parts": [
+        "Epigraf utama kitab ini berbunyi «[0] ... wa Miḥrābun ... wa Dam‘atu ‘Ābidin». Dalam Mukadimah pula, pengarang menegaskan bahawa metodologi tarbiah berkembang melalui percikan pemikiran [1] yang diuji di relau pengalaman."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "Sayfun (Pedang)",
+            "Dīnārun (Dinar)",
+            "Qalamun (Pena)"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "ijtihad",
+            "taklid buta",
+            "kebencian"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "«Sayfun wa Miḥrābun wa Dam‘atu ‘Ābidin» melambangkan gabungan ketegasan jihad, ibadah mihrab dan keinsafan jiwa."
+    },
+    {
+      "groupId": "g1",
+      "type": "fill",
+      "topic": "Lengkapkan Mekanisme Tarbiah Bab 1",
+      "q": "Isikan tempat kosong bagi mekanisme pembentukan jiwa dalam Bab 1:",
+      "parts": [
+        "Tarbiah yang berkesan memanfaatkan saluran pendengaran (al-sam‘) dan [0] (al-baṣar), sambil mengutamakan keteladanan perbuatan ([1]) berbanding ucapan semata-mata."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "penglihatan",
+            "khayalan",
+            "hukuman keras"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "qudwah amali",
+            "debat politik",
+            "hiburan semata"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Gabungan al-sam‘ dan al-baṣar memuncak apabila disaksikan melalui qudwah amali."
+    },
+    {
+      "groupId": "g2",
+      "type": "single",
+      "topic": "Institusi Usrah & Prestasi Komprehensif (Bab 2)",
+      "q": "Dalam Bab 2 (Jawāmi‘ al-Tarbiyyah), apakah kedudukan institusi usrah dalam sistem tarbiah haraki?",
+      "opts": [
+        "Sekadar kelab perjumpaan sosial tanpa sukatan dan matlamat",
+        "Sel teras mikro pembentukan peribadi seimbang merangkumi penyucian jiwa, ibadah, ilmu, disiplin, produktiviti dan ukhuwah",
+        "Pengganti penuh kepada masjid dan keluarga",
+        "Tempat perbincangan isu politik harian semata-mata"
+      ],
+      "ans": 1,
+      "exp": "Bab 2 meletakkan usrah dan naqib sebagai sel teras yang melatih 10 dimensi prestasi komprehensif manusia."
+    },
+    {
+      "groupId": "g2",
+      "type": "single",
+      "topic": "Mendidik Mereka Yang Terbiar & Yang Telah Khatam",
+      "q": "Apakah amaran khas dalam subtajuk Bab 2 («Mendidik Mereka yang Terbiar Tanpa Disedari... dan Sentiasa Memelihara Mereka yang Telah Khatam»)?",
+      "opts": [
+        "Pelajar yang tamat silibus usrah tidak lagi memerlukan sebarang penjagaan",
+        "Jemaah sering tercicir memantau ahli baru yang terpinggir tanpa disedari serta alpa memelihara kader senior selepas tamat peringkat awal",
+        "Hanya ahli junior sahaja yang perlu menghadiri program iman",
+        "Kader senior berhak berhenti membaca al-Quran"
+      ],
+      "ans": 1,
+      "exp": "Kadar keciciran berlaku apabila jemaah membiarkan ahli yang sepi di tepi atau melepaskan penjagaan tarbiah kader yang sudah senior."
+    },
+    {
+      "groupId": "g2",
+      "type": "single",
+      "topic": "Sumbangan Kesyumulan vs Sempitnya Skop",
+      "q": "Mengapakah Bab 2 menegaskan pentingnya «Lima Dimensi Bersepadu bagi Prestasi Usrah» serta keselarasan mesej dakwah yang satu?",
+      "opts": [
+        "Supaya setiap usrah membincangkan perkara berlainan tanpa hala tuju",
+        "Supaya naqib dan ahli mempunyai piawai bersepadu membina seluruh aspek insan serta bercakap dalam bahasa fikrah yang sekata di segenap wilayah",
+        "Untuk memanjangkan tempoh perjumpaan hingga lewat tengah malam",
+        "Agar ahli mengurung diri daripada masyarakat luar"
+      ],
+      "ans": 1,
+      "exp": "Keselarasan mesej dan kesyumulan dimensi menjaga jemaah daripada melahirkan individu pincang (hanya berilmu tetapi lemah ibadah atau amal)."
+    },
+    {
+      "groupId": "g2",
+      "type": "single",
+      "topic": "Empat Martabat Jihād al-Nafs (Bab 2)",
+      "q": "Mengapakah Bab 2 meletakkan Jihād al-Nafs bertingkat (empat martabat) sebagai asas ketahanan dakwah menghadapi kerosakan moden?",
+      "opts": [
+        "Kerana nafsu hanya perlu dilawan ketika peperangan bersenjata",
+        "Kerana sebelum menewaskan penentang luar, kader wajib berjihad menuntut ilmu, beramal, berdakwah dan bersabar atas ujiannya",
+        "Kerana meninggalkan masyarakat ialah jalan terbaik melawan nafsu",
+        "Kerana nafsu tidak mempunyai kaitan dengan disiplin kerja jemaah"
+      ],
+      "ans": 1,
+      "exp": "Mengikut manhaj Ibnu al-Qayyim yang dikutip dalam tradisi tarbiah, empat martabat Jihād al-Nafs ialah hidayah ilmu, amal, dakwah, dan sabar."
+    },
+    {
+      "groupId": "g2",
+      "type": "multi",
+      "topic": "Ciri Program Tarbiah Komprehensif (Bab 2)",
+      "q": "Pilih ciri-ciri utama «Jawāmi‘ al-Tarbiyyah» yang digariskan dalam Bab 2:",
+      "opts": [
+        "Keseimbangan penyucian jiwa, ibadah, kefahaman syarak, produktiviti dan daya tahan menghadapi tipu daya zaman",
+        "Keselarasan mesej dakwah yang satu supaya fikrah tidak bercelaru",
+        "Memelihara kader yang telah tamat silibus asas (khatam) dan mengesan ahli yang tercicir",
+        "Menjadikan tarbiah semata-mata teori kuliah tanpa program praktikal"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Bab 2 menolak tarbiah teori semata-mata, sebaliknya menggabungkan ibadah, disiplin, pemeliharaan berterusan dan keselarasan mesej."
+    },
+    {
+      "groupId": "g2",
+      "type": "multi",
+      "topic": "Peranan Naqib & Sel Usrah (Bab 2)",
+      "q": "Tandakan tanggungjawab yang mesti digalas oleh institusi usrah dan naqib dalam Bab 2:",
+      "opts": [
+        "Menyatukan dimensi akidah, akhlak, fikrah, emosi dan kemahiran amal dalam agenda mingguan",
+        "Meraikan kepelbagaian watak sambil menanam kurniaan asas dasar Islam",
+        "Membimbing peserta secara konsisten memikul empat martabat Jihād al-Nafs",
+        "Mengambil alih tanggungjawab keluarga sehingga ahli melupakan nafkah rumah tangga"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Usrah ialah sel mikro pembangunan syakhsiyah seimbang, bukan alasan mengabaikan tanggungjawab nafkah dan keluarga."
+    },
+    {
+      "groupId": "g2",
+      "type": "match",
+      "topic": "Padanan Prinsip Komprehensif Bab 2",
+      "q": "Padankan subtajuk Bab 2 (Kolum A) dengan penekanannya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Lima Dimensi Prestasi Usrah",
+          "b": "Mengimbangi rohani, akal, akhlak, sosial dan amal haraki"
+        },
+        {
+          "a": "Memelihara Yang Telah Khatam",
+          "b": "Menjaga kesinambungan tarbiah kader senior selepas fasa awal"
+        },
+        {
+          "a": "Keselarasan Mesej Dakwah",
+          "b": "Kesatuan wacana dan asas fikrah merentasi cawangan jemaah"
+        },
+        {
+          "a": "Empat Martabat Jihād al-Nafs",
+          "b": "Tangga latihan ilmu, amal, dakwah dan kesabaran menghadapi ujian"
+        }
+      ],
+      "exp": "Empat prinsip ini membentuk kerangka menyeluruh (jawāmi‘) bagi institusi usrah."
+    },
+    {
+      "groupId": "g2",
+      "type": "tf",
+      "topic": "Tarbiah Sebagai Program Pembentukan Nyata",
+      "q": "Bab 2 menegaskan bahawa tarbiah dakwah merupakan satu program praktikal pembentukan peribadi seimbang dan produktif — bukan sekadar himpunan ceramah lisan atau hafalan teori.",
+      "ans": true,
+      "exp": "Benar! Tarbiah dinilai pada perubahan tingkah laku, keteguhan ibadah dan produktiviti amal."
+    },
+    {
+      "groupId": "g2",
+      "type": "fill",
+      "topic": "Lengkapkan Sel Teras Bab 2",
+      "q": "Lengkapkan peranan usrah dan pemeliharaan kader dalam Bab 2:",
+      "parts": [
+        "Sistem Jawāmi‘ al-Tarbiyyah bermula daripada sel mikro iaitu [0] yang dipimpin naqib berwibawa, sambil sentiasa memantau ahli yang terbiar tanpa disedari serta memelihara kader yang telah [1] silibus awal."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "institusi usrah",
+            "dewan parlimen",
+            "kelab sukan"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "khatam",
+            "berundur",
+            "bercuti"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Usrah membina kader secara teras dan pemeliharaan berterusan menghalang keciciran."
+    },
+    {
+      "groupId": "g2",
+      "type": "fill",
+      "topic": "Lengkapkan Jihād al-Nafs Bab 2",
+      "q": "Isikan tempat kosong bagi wacana dan Jihād al-Nafs dalam Bab 2:",
+      "parts": [
+        "Kesatuan gerakan diperkukuh melalui keselarasan [0] yang satu di samping membangunkan daya tahan peribadi melalui empat martabat [1] al-Nafs."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "mesej dakwah",
+            "fesyen pakaian",
+            "pendapat peribadi"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "Jihād",
+            "Taqlīd",
+            "Futūr"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Keselarasan mesej dan empat martabat Jihād al-Nafs menjadi perisai menghadapi cabaran moden."
+    },
+    {
+      "groupId": "g3",
+      "type": "single",
+      "topic": "Entiti Akhlak (Al-Kutlah al-Akhlāqiyyah)",
+      "q": "Mengapakah Bab 3 dinamakan «Entiti Akhlak» (al-Kutlah al-Akhlāqiyyah) sebagai teras kepimpinan dakwah?",
+      "opts": [
+        "Kerana kemenangan dakwah hanya ditentukan oleh kelantangan ucapan politik dan jumlah pengikut ramai",
+        "Kerana kemenangan hakiki tertegak atas kewujudan satu kelompok qudwah yang utuh integriti akhlaknya, tinggi himmahnya, serta mantap menjaga amanah",
+        "Kerana akhlak boleh diketepikan demi mencapai taktik jangka pendek",
+        "Kerana pemimpin hanya dinilai berdasarkan kelulusan akademik semata-mata"
+      ],
+      "ans": 1,
+      "exp": "Kelompok qudwah berakhlak menjadi magnet masyarakat dan benteng keutuhan jemaah daripada keruntuhan dalaman."
+    },
+    {
+      "groupId": "g3",
+      "type": "single",
+      "topic": "Kewajipan Al-Murābaṭah di Tanah Air",
+      "q": "Apakah maksud seruan «al-Murābaṭah» (berteguh di tanah air dan medan amal) dalam Bab 3?",
+      "opts": [
+        "Berpindah beramai-ramai ke negara kaya tanpa mempedulikan umat tempatan",
+        "Kekal bertahan, berkhidmat dan mengawal benteng dakwah di medan serta tanah air walaupun berdepan suasana sukar",
+        "Meninggalkan tugas usrah untuk melancong sepanjang tahun",
+        "Menyerahkan segala urusan agama kepada masyarakat tanpa pimpinan"
+      ],
+      "ans": 1,
+      "exp": "Murābaṭah mendidik para qudwah berakar teguh menjaga masyarakat di tanah air masing-masing."
+    },
+    {
+      "groupId": "g3",
+      "type": "single",
+      "topic": "Sifat Ketujuh Qudwah: ‘Azīmah vs Rukhṣah",
+      "q": "Apakah pilihan prinsip yang diwajibkan ke atas golongan qudwah dalam Sifat Ketujuh Qudwah di Bab 3?",
+      "opts": [
+        "Sentiasa mencari kelonggaran termudah (rukhṣah) agar tidak penat",
+        "Berpegang kepada kesungguhan ‘azīmah dan meninggalkan rukhṣah pada diri sendiri sebagai teladan ketekunan amal kepada ahli lain",
+        "Memaksa orang awam melakukan amalan sunat yang berat tanpa rahmat",
+        "Menganggap amalan sunat tidak penting bagi pemimpin"
+      ],
+      "ans": 1,
+      "exp": "Pemimpin dan murabbi berpegang dengan ‘azīmah untuk diri sendiri sambil berlapang dada dengan rukhṣah yang diharuskan syarak bagi ahli awam."
+    },
+    {
+      "groupId": "g3",
+      "type": "single",
+      "topic": "Rukun Kesepuluh Qudwah: Al-Baqā’ Tilmīdhan",
+      "q": "Apakah pengertian Rukun Kesepuluh Qudwah («al-Baqā’ Tilmīdhan») yang ditekankan pada penghujung sifat teladan dalam Bab 3?",
+      "opts": [
+        "Berhenti membaca buku sebaik sahaja dilantik menjadi naqib atau ketua",
+        "Kekal bersikap sebagai murid yang rendah hati lagi dahagakan ilmu sepanjang hayat di hadapan ulama dan kitab turath",
+        "Menyerahkan semua keputusan organisasi kepada pelajar sekolah rendah",
+        "Menganggap pengalaman lama sudah mencukupi tanpa semakan ilmu"
+      ],
+      "ans": 1,
+      "exp": "Al-Baqā’ Tilmīdhan mengekalkan sifat rendah diri seorang pelajar sepanjang hayat agar pemimpin tidak tertipu dengan gelaran."
+    },
+    {
+      "groupId": "g3",
+      "type": "multi",
+      "topic": "Sifat-Sifat Luhur Qudwah dalam Bab 3",
+      "q": "Pilih sifat-sifat Qudwah Hasanah yang dirincikan dalam Bab 3 (Entiti Akhlak):",
+      "opts": [
+        "Menghayati tanggungjawab peribadi serta mengharap ganjaran pahala besar di sisi Allah",
+        "Kemurahan hati berkorban harta serta menggandakan amal secara itqān (teliti lagi bermutu)",
+        "Keseimbangan antara ibadah peribadi dengan menjaga maslahat umat, serta berekreasi menyegarkan diri selepas keletihan",
+        "Mengutamakan kemegahan diri dan mengungkit sumbangan di hadapan pengikut"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Bab 3 menyeimbangkan pengorbanan harta, kerja itqān, ibadah khusyuk, penjagaan maslahat umat dan rekreasi sihat selepas penat bekerja."
+    },
+    {
+      "groupId": "g3",
+      "type": "multi",
+      "topic": "Kesabaran Panjang & Rawatan Psikologi Da'ie",
+      "q": "Tandakan elemen rawatan rohani dan psikologi yang disyariatkan bagi pembina Entiti Akhlak dalam Bab 3:",
+      "opts": [
+        "Memanjangkan daya kesabaran (nafas panjang) menghadapi karenah manusia dan liku perjuangan",
+        "Merawat luka jiwa pendakwah yang teruji dengan kasih sayang ukhuwah dan muhasabah ikhlas",
+        "Berekreasi secara halal untuk memulihkan kesegaran fizikal dan minda",
+        "Menghukum serta-merta sesiapa yang tersilap tanpa bimbingan"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Kesabaran berterusan, rekreasi sihat dan terapi psikologi dakwah mengekalkan kesihatan rohani qudwah."
+    },
+    {
+      "groupId": "g3",
+      "type": "match",
+      "topic": "Padanan Rukun Qudwah Bab 3",
+      "q": "Padankan istilah rukun akhlak dalam Bab 3 (Kolum A) dengan maknanya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Al-Kutlah al-Akhlāqiyyah",
+          "b": "Kelompok teras teladan yang membina benteng integriti akhlak jemaah"
+        },
+        {
+          "a": "Al-Murābaṭah",
+          "b": "Keteguhan bertahan dan mengawal medan tarbiah di tanah air"
+        },
+        {
+          "a": "Al-‘Azīmah",
+          "b": "Mengambil tuntutan kesungguhan tinggi bagi diri qudwah"
+        },
+        {
+          "a": "Al-Baqā’ Tilmīdhan",
+          "b": "Kekal merendah diri menjadi penuntut ilmu sepanjang hayat"
+        }
+      ],
+      "exp": "Gabungan sifat-sifat ini mencegah kepimpinan daripada menjadi sombong dan kering jiwa."
+    },
+    {
+      "groupId": "g3",
+      "type": "tf",
+      "topic": "Berekreasi Menyegarkan Diri (Sifat Kelapan Qudwah)",
+      "q": "Dalam Sifat Kelapan Qudwah di Bab 3, berekreasi yang halal bagi menyegarkan diri selepas penat bekerja dianggap perbuatan sia-sia yang dilarang kepada para murabbi.",
+      "ans": false,
+      "exp": "Salah! Rekreasi mubah selepas keletihan diiktiraf secara khusus sebagai sifat lapan qudwah untuk mengelak kejenuhan rohani dan mental."
+    },
+    {
+      "groupId": "g3",
+      "type": "fill",
+      "topic": "Lengkapkan Entiti Akhlak Bab 3",
+      "q": "Lengkapkan teras pembentukan Qudwah Hasanah dalam Bab 3:",
+      "parts": [
+        "Untuk membina Entiti Akhlak (al-Kutlah al-Akhlāqiyyah), murabbi wajib melaksanakan amal secara teliti ([0]) serta berpegang teguh kepada sifat kesungguhan ([1]) dan bukannya memilih rukhṣah bagi diri sendiri."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "itqān",
+            "tergesa-gesa",
+            "sambilan"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "‘azīmah",
+            "al-futūr",
+            "kemalasan"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Itqān dalam amal dan memilih ‘azīmah untuk diri menjadi pembeza murabbi sejati."
+    },
+    {
+      "groupId": "g3",
+      "type": "fill",
+      "topic": "Lengkapkan Sikap Murid Sepanjang Hayat Bab 3",
+      "q": "Isikan tempat kosong bagi Rukun Kesepuluh dan ketabahan medan Bab 3:",
+      "parts": [
+        "Rukun kesepuluh qudwah menuntut pemimpin kekal merendah diri sebagai murid sepanjang hayat ([0]), di samping menjaga keseimbangan antara ibadah peribadi dengan maslahat [1] serta memanjangkan daya kesabaran."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "al-baqā’ tilmīdhan",
+            "guru mutlak",
+            "pemerhati luar"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "umat",
+            "harta peribadi",
+            "parti sempit"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Al-Baqā’ Tilmīdhan dan keseimbangan ibadah-maslahat umat mengawal kesucian hati pemimpin."
+    },
+    {
+      "groupId": "g4",
+      "type": "single",
+      "topic": "Tarkīb al-Syaẓāyā (Pencantuman Semula Serpihan)",
+      "q": "Apakah falsafah utama di sebalik judul Bab 4 «Pencantuman Semula Serpihan» (Tarkīb al-Syaẓāyā)?",
+      "opts": [
+        "Menyeragamkan semua ahli menjadi satu watak yang kaku dan membuang bakat berbeza",
+        "Seni pengurusan bakat yang mencantumkan pelbagai watak, kemahiran dan latar belakang pemuda sebagai batu-bata berharga membentuk dinding benteng padu (bunyānun marṣūṣ)",
+        "Membiarkan setiap kumpulan kecil berpecah mengikut minat masing-masing tanpa tanzim",
+        "Menyingkirkan pemuda yang bersemangat tinggi daripada barisan amal"
+      ],
+      "ans": 1,
+      "exp": "Kepelbagaian bakat manusia bukan kelemahan; kebijaksanaan murabbi mencantumkannya menjadi kekuatan tanzim yang saling menyempurnakan."
+    },
+    {
+      "groupId": "g4",
+      "type": "single",
+      "topic": "Teori Integrasi (Naẓariyyat al-Takāmul)",
+      "q": "Berapakah dimensi integrasi dalam «Teori Integrasi» (Naẓariyyat al-Takāmul) yang dihuraikan oleh Syeikh al-Rasyid pada awal Bab 4?",
+      "opts": [
+        "Dua dimensi sahaja: ilmu dan politik",
+        "Lima dimensi: Masa (Zamānī), Ruang (Makānī), Kemanusiaan (Basyarī), Objektif (Mawḍū‘ī), dan Sarana (Tawassulī)",
+        "Satu dimensi keseragaman bahasa",
+        "Tujuh dimensi pentadbiran pejabat"
+      ],
+      "ans": 1,
+      "exp": "Lima dimensi takāmul memastikan kesinambungan zaman silam-kini-depan, keluasan ruang, kepelbagaian manusia, matlamat jelas, dan kelengkapan sarana."
+    },
+    {
+      "groupId": "g4",
+      "type": "single",
+      "topic": "Kaedah Pertama Al-Taq‘īd al-Tarbawī",
+      "q": "Apakah teras Kaedah Pertama dalam «Sepuluh Kaedah Penetapan Kaedah Tarbawi» (‘Usyāriyyah fī al-Taq‘īd al-Tarbawī) di Bab 4?",
+      "opts": [
+        "Meniru konsep pendidikan sekular tanpa tapisan dalil",
+        "Mengutamakan pengasasan bersandarkan syarak (al-ta’ṣīl al-syar‘ī) bagi segala gerak kerja tarbiah serta mendidik pendakwah menuntut keaslian dalil",
+        "Menggantikan dalil wahyu dengan pepatah moden semata-mata",
+        "Menolak semua analisis sosiologi dan tatabahasa"
+      ],
+      "ans": 1,
+      "exp": "Al-Ta’ṣīl al-Syar‘ī memelihara akar rabbani kepada setiap kaedah moden yang dicantumkan ke dalam tarbiah."
+    },
+    {
+      "groupId": "g4",
+      "type": "single",
+      "topic": "Menangani Pemuda Bersemangat Membara",
+      "q": "Bagaimanakah pendekatan praktikal Bab 4 apabila murabbi berhadapan dengan pemuda yang terlalu bersemangat membara (ḥamāsah) tetapi kurang teratur langkahnya?",
+      "opts": [
+        "Memadamkan semangat mereka dengan kritikan tajam di khalayak ramai",
+        "Menghargai tenaga semangat itu, menyalurkannya ke medan pengkhususan produktif serta membimbing mereka dengan hikmah agar tidak bertindak melulu",
+        "Memecat mereka daripada keahlian usrah serta-merta",
+        "Membiarkan mereka bertindak di luar arahan jemaah"
+      ],
+      "ans": 1,
+      "exp": "Murabbi bertindak seperti arkitek yang menyusun tenaga api semangat agar menggerakkan jentera, bukan membakar binaan."
+    },
+    {
+      "groupId": "g4",
+      "type": "single",
+      "topic": "Analogi Sastera & Tatabahasa dalam Cantuman Potensi",
+      "q": "Mengapakah Bab 4 memetik analogi sastera dan tatabahasa Arab (seperti i‘rāb serta struktur kalimat) dalam menyusun kader dakwah?",
+      "opts": [
+        "Untuk menguji pelajar menghafal syair jahiliah sahaja",
+        "Untuk menggambarkan bagaimana setiap perkataan atau huruf hanya menjadi indah dan bermakna apabila diletakkan pada kedudukan nahu (posisi tugas) yang tepat dalam ayat",
+        "Kerana gerakan hanya menerima ahli pengajian bahasa Arab",
+        "Untuk mengelirukan aktivis daripada bidang sains"
+      ],
+      "ans": 1,
+      "exp": "Seperti setiap kata dalam jumlah mufīdah punya fungsi khusus (subjek, predikat, keterangan), setiap kader punya posisi terbaiknya."
+    },
+    {
+      "groupId": "g4",
+      "type": "multi",
+      "topic": "Lima Dimensi Naẓariyyat al-Takāmul (Bab 4)",
+      "q": "Pilih dimensi-dimensi sebenar dalam Teori Integrasi (Naẓariyyat al-Takāmul) pada Bab 4:",
+      "opts": [
+        "Dimensi Masa (al-Bu‘d al-Zamānī) & Dimensi Ruang (al-Bu‘d al-Makānī)",
+        "Dimensi Kemanusiaan (al-Bu‘d al-Basyarī) mengurus kepelbagaian watak insan",
+        "Dimensi Objektif (al-Bu‘d al-Mawḍū‘ī) & Dimensi Sarana (al-Bu‘d al-Tawassulī)",
+        "Dimensi Kepartian Sempit yang menutup pintu kerjasama sesama Muslim"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Kelima-lima dimensi itu menyatukan kesinambungan masa, keluasan tempat, kepelbagaian manusia, matlamat syumul, dan pelbagai sarana."
+    },
+    {
+      "groupId": "g4",
+      "type": "multi",
+      "topic": "Pewarisan Jama‘i & Seni Pengurusan Bakat",
+      "q": "Tandakan prinsip pengurusan kader dan bakat yang ditekankan dalam Bab 4:",
+      "opts": [
+        "Kepelbagaian kecenderungan dan latar belakang ialah aset berharga, bukan faktor kelemahan",
+        "Pewarisan jamā‘ī yang murni memastikan misi dakwah berkesinambungan merentas pelusuk bumi",
+        "Pembinaan pelan pembangunan bakat memerlukan asas syarak (al-ta’ṣīl al-syar‘ī) yang utuh",
+        "Hanya satu jenis watak pendiam sahaja layak memikul tugas kepimpinan"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Arkitek tarbawi memanfaatkan semua watak positif ke arah pembinaan dinding bunyānun marṣūṣ."
+    },
+    {
+      "groupId": "g4",
+      "type": "match",
+      "topic": "Padanan Dimensi Integrasi (Naẓariyyat al-Takāmul)",
+      "q": "Padankan istilah Arab Dimensi Integrasi Bab 4 (Kolum A) dengan fokusnya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Al-Bu‘d al-Zamānī",
+          "b": "Integrasi dalam dimensi masa (warisan silam, realiti kini, wawasan depan)"
+        },
+        {
+          "a": "Al-Bu‘d al-Makānī",
+          "b": "Integrasi dalam dimensi ruang geografi dakwah yang meluas"
+        },
+        {
+          "a": "Al-Bu‘d al-Basyarī",
+          "b": "Integrasi dimensi kemanusiaan menggabungkan pelbagai bakat watak"
+        },
+        {
+          "a": "Al-Bu‘d al-Tawassulī",
+          "b": "Integrasi pelbagai sarana dan wasilah dakwah yang saling menyokong"
+        }
+      ],
+      "exp": "Menghubungkan masa, ruang, manusia, tema dan sarana melahirkan tanzim yang matang."
+    },
+    {
+      "groupId": "g4",
+      "type": "match",
+      "topic": "Padanan Seni Cantuman Serpihan Bab 4",
+      "q": "Padankan konsep Bab 4 (Kolum A) dengan penjelasannya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Tarkīb al-Syaẓāyā",
+          "b": "Mencantumkan pelbagai bakat dan kecenderungan menjadi binaan padu"
+        },
+        {
+          "a": "Al-Ta’ṣīl al-Syar‘ī",
+          "b": "Mengembalikan segala inovasi tarbiah kepada sumber wahyu dan keaslian dalil"
+        },
+        {
+          "a": "Bunyānun Marṣūṣ",
+          "b": "Gambaran al-Quran tentang saf jemaah kukuh umpama binaan tersusun rapi"
+        },
+        {
+          "a": "Pemuda Penuh Ḥamāsah",
+          "b": "Tenaga semangat tinggi yang disalurkan dengan hikmah kepada amal produktif"
+        }
+      ],
+      "exp": "Konsep-konsep ini mencegah pembaziran potensi anak muda dalam organisasi."
+    },
+    {
+      "groupId": "g4",
+      "type": "tf",
+      "topic": "Kepelbagaian Bakat Sebagai Aset Tanzim",
+      "q": "Menurut Bab 4 (Pencantuman Semula Serpihan), perbezaan watak, minat dan latar kepakaran dalam kalangan anggota merupakan ancaman utama yang wajib dihapuskan supaya semua ahli menjadi serupa sepenuhnya.",
+      "ans": false,
+      "exp": "Salah! Syeikh al-Rasyid menegaskan perbezaan watak ialah batu-bata berharga bagi arkitek tarbawi membentuk binaan padu yang saling melengkapi."
+    },
+    {
+      "groupId": "g4",
+      "type": "fill",
+      "topic": "Lengkapkan Teori Integrasi Bab 4",
+      "q": "Lengkapkan kerangka asas Bab 4:",
+      "parts": [
+        "Melalui falsafah Pencantuman Semula Serpihan ([0]), pelbagai keupayaan kader digabung mengikut Teori Integrasi yang mencakupi lima dimensi termasuk Masa, Ruang, Kemanusiaan, Objektif dan [1]."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "Tarkīb al-Syaẓāyā",
+            "Tafakkuk",
+            "Taklid"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "Sarana (al-Tawassulī)",
+            "Pengasingan",
+            "Ketidakseimbangan"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Tarkīb al-Syaẓāyā beroperasi di bawah lima dimensi termasuk al-Bu‘d al-Tawassulī."
+    },
+    {
+      "groupId": "g4",
+      "type": "fill",
+      "topic": "Lengkapkan Asas Syarak Kaedah Tarbawi",
+      "q": "Isikan tempat kosong bagi ‘Usyāriyyah Penetapan Kaedah Tarbawi:",
+      "parts": [
+        "Dalam Sepuluh Kaedah Penetapan Kaedah Tarbawi, kaedah paling awal mewajibkan pengasasan bersandarkan syarak ([0]) dan menyusun seluruh bakat berbeza sehingga terbentuk dinding benteng yang kukuh laksana [1]."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "al-ta’ṣīl al-syar‘ī",
+            "propaganda politik",
+            "iklan komersial"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "bunyānun marṣūṣ",
+            "pasir berterbangan",
+            "pulau terasing"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Al-Ta’ṣīl al-Syar‘ī menuntun segala kaedah praktikal agar tertegak sebagai bunyānun marṣūṣ."
+    },
+    {
+      "groupId": "g5",
+      "type": "single",
+      "topic": "Bab 5 — Anjakan Paradigma Kognitif Ketamadunan",
+      "q": "Mengapakah Bab 5 (Prestasi Intelek Ketamadunan / al-Adā’ al-Ma‘rifī al-Ḥaḍārī) menyeru anjakan paradigma tarbiah?",
+      "opts": [
+        "Kerana hafalan hukum-hakam syarak sudah tidak penting lagi",
+        "Kerana krisis kepimpinan umat moden berpunca daripada kemunduran kognitif ketamadunan; dakwah tidak akan memimpin dunia tanpa menguasai epistemologi sains, sastera, seni dan geopolitik melangkaui Barat",
+        "Supaya murabbi berhenti membaca kitab ulama salaf",
+        "Untuk memisahkan budaya ilmu daripada akidah Islam"
+      ],
+      "ans": 1,
+      "exp": "Generasi salaf dahulukala memimpin dunia kerana ketinggian iman mereka berganding dengan penguasaan ilmu ketamadunan yang terbuka dan maju."
+    },
+    {
+      "groupId": "g5",
+      "type": "single",
+      "topic": "Bab 5 — Lima Prestasi Intelek & Ilham Muzium",
+      "q": "Dalam lima bidang prestasi intelek Bab 5, apakah tujuan pengarang menggalakkan pelancongan pengembaraan berfikrah dan lawatan ke muzium?",
+      "opts": [
+        "Untuk berhibur semata-mata tanpa ibrah sejarah",
+        "Untuk meneliti kesan sejarah zaman, keajaiban penciptaan alam, serta menyuburkan cita rasa seni dan estetika bagi meluaskan ufuk akal pendakwah",
+        "Untuk membazirkan harta dakwah secara bermegah-megah",
+        "Supaya meninggalkan bidang kajian al-Quran"
+      ],
+      "ans": 1,
+      "exp": "Merenung ciptaan, menelaah sejarah di muzium dan mengembara dengan mata akal melatih keluasan jiwa ketamadunan."
+    },
+    {
+      "groupId": "g5",
+      "type": "single",
+      "topic": "Bab 6 — Pemurnian Tarbiah (Tamhīṣ) & Menampung Lompang",
+      "q": "Dalam Bab 6 (Manuver & Keanjalan Tarbiah), apakah fungsi utama «Al-Tarmīm wa Saddu al-Naqṣ» (Membaiki & Menampung Lompang Metodologi)?",
+      "opts": [
+        "Membiarkan kelemahan silibus berlaku selama bertahun-tahun tanpa semakan",
+        "Mengesan dan menampung sepuluh lompang metodologi daripada aspek akademik, kesungguhan amal, pemikiran, silibus hinggalah persiapan jihad",
+        "Membuang penyokong (muwālīn) yang masih baharu",
+        "Menyeragamkan semua latihan kepada bacaan doa semata-mata"
+      ],
+      "ans": 1,
+      "exp": "Keanjalan (munāwarah) tarbiah membolehkan gerakan mengesan ruang lompang silibus dan memperkasakannya segera."
+    },
+    {
+      "groupId": "g5",
+      "type": "single",
+      "topic": "Bab 6 — Tiga Landasan Manuver Tarbiah",
+      "q": "Apakah tiga landasan manuver tarbiah yang digariskan dalam Bab 6 bagi memajukan prestasi dakwah?",
+      "opts": [
+        "Kerahsiaan mutlak, kemarahan dan pemencilan",
+        "Landasan Pertama: Pengukuhan Institusi; Landasan Kedua: Tarbiah Pembangunan Prestasi; dan Landasan Ketiga: Kaedah Pentadbiran, Kritikan Membina & Kreativiti",
+        "Tiga pilihan raya politik berturut-turut sahaja",
+        "Pengurangan ahli dan penutupan sekolah"
+      ],
+      "ans": 1,
+      "exp": "Tiga landasan ini memperkukuh struktur institusi, membina kecergasan prestasi dan membuka ruang kritikan kreatif beradab."
+    },
+    {
+      "groupId": "g5",
+      "type": "single",
+      "topic": "Bab 5 — Nasyid Kebebasan & Syakhsiah Merdeka",
+      "q": "Apakah makna «Golongan Merdeka dan Sasterawan Pencinta Keindahan» dalam Prestasi Kedua Bab 5?",
+      "opts": [
+        "Kebebasan mutlak melanggar batas hukum syarak",
+        "Ketinggian syakhsiah jiwa merdeka (tidak diperhamba ketakutan manusia atau nafsu rendah) yang menzahirkan kebenaran menerusi kehalusan bahasa, sastera dan keindahan",
+        "Golongan artis yang menjauhi masjid",
+        "Pemberontak yang menolak semua kepimpinan"
+      ],
+      "ans": 1,
+      "exp": "Kemerdekaan jiwa tauhid melahirkan pendakwah yang berani bersuara mulia serta halus citarasa budayanya."
+    },
+    {
+      "groupId": "g5",
+      "type": "multi",
+      "topic": "Lima Prestasi Intelek Bab 5",
+      "q": "Tandakan bidang-bidang prestasi intelek ketamadunan yang dirincikan dalam Bab 5:",
+      "opts": [
+        "Merenung ciptaan, sistem makhluk dan keajaiban alam semesta",
+        "Meluaskan jangkauan bahasa, memetik mutiara sastera serta meneliti sejarah zaman",
+        "Menyuburkan penghayatan seni, estetika dan mengambil ibrah daripada muzium serta pengembaraan",
+        "Membatasi bacaan kader kepada nota ringkas peribadi dan melarang membaca sejarah tamadun"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Kelima-lima prestasi Bab 5 membina minda terbuka lagi bertamadun berpandukan teladan salaf."
+    },
+    {
+      "groupId": "g5",
+      "type": "multi",
+      "topic": "Pemurnian, Penyokong & Keanjalan Bab 6",
+      "q": "Pilih prinsip yang BETUL daripada Bab 6 (Manuver & Keanjalan Tarbiah):",
+      "opts": [
+        "Menghimpun saf tidak berhenti sekadar meraih kesetiaan awal, tetapi disusuli pemurnian tarbiah (tamḥīṣ) berperingkat",
+        "Memberi perhatian kepada model penyokong (namādhij al-muwālīn) di tengah cabaran tarbiah",
+        "Memperkasa kaedah pentadbiran yang mesra kritikan membina dan menggalakkan kreativiti (ibdā‘)",
+        "Menghalang sebarang pembaharuan silibus walaupun zaman dan cabaran telah berubah"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Tamḥīṣ tarbiah, penyantunan penyokong dan pentadbiran kreatif menghidupkan daya anjal gerakan."
+    },
+    {
+      "groupId": "g5",
+      "type": "match",
+      "topic": "Padanan Prestasi Intelek Bab 5",
+      "q": "Padankan lima prestasi Bab 5 (Kolum A) dengan fokus latihannya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Prestasi 1 (Tafakur Kosmos)",
+          "b": "Merenung ciptaan dan sistem makhluk di alam semesta"
+        },
+        {
+          "a": "Prestasi 2 (Jiwa Merdeka)",
+          "b": "Menghayati ketinggian syakhsiah bebas daripada perhambaan makhluk"
+        },
+        {
+          "a": "Prestasi 3 (Bahasa & Sastera)",
+          "b": "Meluaskan jangkauan penguasaan bahasa dan mutiara sastera"
+        },
+        {
+          "a": "Prestasi 4 & 5 (Sejarah & Seni)",
+          "b": "Menelaah peristiwa zaman, ilham muzium dan estetika keindahan"
+        }
+      ],
+      "exp": "Kelima-lima latihan intelek ini membebaskan akal pendakwah daripada kesempitan sudut pandang."
+    },
+    {
+      "groupId": "g5",
+      "type": "match",
+      "topic": "Padanan Landasan Manuver Tarbiah Bab 6",
+      "q": "Padankan istilah Bab 6 (Kolum A) dengan peranannya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Tamḥīṣ al-Tarbiyyah",
+          "b": "Pemurnian dan penapisan mutu saf melebihi pengakuan setia awal"
+        },
+        {
+          "a": "Al-Tarmīm wa Saddu al-Naqṣ",
+          "b": "Menampung lompang metodologi daripada akademik hingga persediaan jihad"
+        },
+        {
+          "a": "Al-Khaṭṭ al-Mu’assasī",
+          "b": "Landasan pengukuhan struktur dan daya tahan institusi tarbiah"
+        },
+        {
+          "a": "Al-Khaṭṭ al-Idārī wal-Ibdā‘ī",
+          "b": "Landasan pentadbiran terbuka kepada kritikan membina dan kreativiti"
+        }
+      ],
+      "exp": "Keanjalan bukan bermakna longgar prinsip, sebaliknya bijak menampung lompang sambil mengukuh institusi."
+    },
+    {
+      "groupId": "g5",
+      "type": "tf",
+      "topic": "Punca Krisis Kepimpinan Umat (Bab 5)",
+      "q": "Bab 5 menyatakan bahawa krisis kepimpinan umat Islam moden sebahagian besarnya berpunca daripada kemunduran kognitif ketamadunan apabila gerak kerja tarbiah terkurung dalam retorik lisan semata-mata.",
+      "ans": true,
+      "exp": "Benar! Oleh itu, Bab 5 menuntut penguasaan sains, bahasa, sejarah, geopolitik dan estetika di samping keutuhan syarak."
+    },
+    {
+      "groupId": "g5",
+      "type": "fill",
+      "topic": "Lengkapkan Prestasi Kognitif Bab 5",
+      "q": "Lengkapkan anjakan paradigma intelek dalam Bab 5:",
+      "parts": [
+        "Untuk merawat kemunduran kognitif ketamadunan, pendakwah perlu beralih daripada sekadar retorik emosi kepada penguasaan epistemologi sains, sejarah, sastera serta penghayatan [0] yang turut diasah menerusi lawatan [1] dan pengembaraan berfikrah."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "seni dan estetika",
+            "konflik partisan",
+            "kemalasan akal"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "muzium",
+            "kedai hiburan",
+            "tempat rahsia tanpa buku"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Penguasaan sains, sejarah, estetika dan ilham muzium membuka ufuk pemikiran ketamadunan."
+    },
+    {
+      "groupId": "g5",
+      "type": "fill",
+      "topic": "Lengkapkan Manuver Tarbiah Bab 6",
+      "q": "Isikan tempat kosong berkaitan pemurnian dan keanjalan dalam Bab 6:",
+      "parts": [
+        "Gerak kerja tarbiah tidak berhenti pada pengakuan kesetiaan awal, sebaliknya menuntut pemurnian ([0]) dan usaha berterusan menampung kekurangan ([1]) melalui pengukuhan institusi serta pentadbiran kreatif."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "tamḥīṣ",
+            "futūr",
+            "talfīq"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "saddu al-naqṣ",
+            "pengasingan",
+            "pembiaran"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Tamḥīṣ dan saddu al-naqṣ menjaga kualiti saf sepanjang masa."
+    },
+    {
+      "groupId": "g6",
+      "type": "single",
+      "topic": "Bab 7 — Menolak Elitisme & «Golongan Dua Kaki»",
+      "q": "Dalam Bab 7 («Bersama Kita Memikul Kesukaran» / Ma‘an Nu‘ānī), apakah nasihat Syeikh al-Rasyid kepada murabbi yang berasa putus asa menghadapi kelesuan umum (futūr ‘āmm) dan «golongan dua kaki»? ",
+      "opts": [
+        "Terburu-buru memecat semua pengikut yang masih lemah kesungguhannya",
+        "Menolak sikap elitisme sempit dan ketergesa-gesaan menghukum, sebaliknya membina tangga keanggotaan bertahap, mengimbangi golongan sederhana dengan berpendidikan, serta menghargai amal insan biasa",
+        "Menutup terus penyertaan masyarakat awam dalam masjid",
+        "Berhenti daripada berdakwah kerana manusia sukar dibentuk"
+      ],
+      "ans": 1,
+      "exp": "Ma‘an Nu‘ānī menuntut murabbi memikul kesusahan bersama umat dengan rahmat, realistik fitrah dan tangga keanggotaan bertahap."
+    },
+    {
+      "groupId": "g6",
+      "type": "single",
+      "topic": "Bab 7 — Realiti Fitrah & Keterbukaan Medan",
+      "q": "Mengapakah Bab 7 menganjurkan «Tangga Keanggotaan Bertahap» serta menyantuni pengorbanan insan biasa?",
+      "opts": [
+        "Agar tiada pengawasan tarbiah langsung terhadap semua orang",
+        "Kerana tahap kemampuan pengorbanan dan kematangan fitrah manusia berbeza-beza; mengasingkan diri dalam kumpulan elit sempit hanya merugikan keluasan medan dakwah",
+        "Kerana hanya orang miskin dibenarkan menyumbang tenaga",
+        "Supaya tugas pimpinan diserahkan kepada orang yang belum faham asas Islam"
+      ],
+      "ans": 1,
+      "exp": "Struktur bertingkat menampung golongan umum di tangga awal dan kader teras di tangga lanjut tanpa menolak mana-mana pihak."
+    },
+    {
+      "groupId": "g6",
+      "type": "single",
+      "topic": "Bab 8 — Prinsip Bermetodologi & Fasa Bertahap",
+      "q": "Apakah dua pengajaran teras yang dipasakkan dalam Bab 8 (Metodologi Prestasi Kepeloporan / al-Adā’ al-Riyādī)?",
+      "opts": [
+        "Bergerak secara semberono mengikut angin emosi semasa",
+        "Berpegang kepada prinsip bermetodologi (al-manhajiyyah) daripada pandangan syumul serta melangkah dalam fasa bertahap (marḥaliyyah mutadarrijah) demi memanjat mimbar kepimpinan",
+        "Mencipta gelaran besar walaupun tanpa kerja di lapangan",
+        "Menolak kesedaran kekhalifahan di muka bumi"
+      ],
+      "ans": 1,
+      "exp": "Bab 8 menuntut keselarasan antara nama yang agung (Ism ‘alā Musammā), kefahaman manhaji bertahap, dan keberanian memikul tanggungjawab khalifah."
+    },
+    {
+      "groupId": "g6",
+      "type": "single",
+      "topic": "Bab 9 — «Berlalu Zaman Primitif» & Tarbiah di Pasar",
+      "q": "Apakah makna «Telah Berlalu Zaman Primitif» (Dhahaba Zaman al-Bidā’iyyah) dan «Di Tengah Kebingitan Pasar Kita Ditarbiah» dalam Bab 9?",
+      "opts": [
+        "Gerakan mesti meninggalkan kesopanan akhlak sahabat di zaman silam",
+        "Dakwah tidak lagi boleh diurus secara amatur/primitif; kader wajib melatih diri menghadapi masyarakat moden yang rumit di tengah kebingitan realiti awam melalui pengkhususan bidang (takhaṣṣuṣ) dan kepimpinan kolektif",
+        "Pendakwah mesti berhenti menuntut ilmu agama dan hanya berniaga di pasar",
+        "Kepimpinan hanya dikuasai seorang individu tanpa pengagihan peranan"
+      ],
+      "ans": 1,
+      "exp": "Bab 9 menuntut anjakan daripada pengurusan amatur kepada kepakaran profesional dan keberanian bertarbiah di medan awam yang mencabar."
+    },
+    {
+      "groupId": "g6",
+      "type": "single",
+      "topic": "Bab 9 — Teladan Para Sahabat di Zaman ‘Uthmān RA",
+      "q": "Apakah inspirasi sirah generasi awal zaman Khalifah ‘Uthmān bin ‘Affān RA yang membuka wawasan Bab 9?",
+      "opts": [
+        "Para sahabat menutup pintu kota supaya tiada orang luar datang",
+        "Kesediaan para sahabat menggalas urusan pengurusan wilayah dan cabaran hidup masyarakat kompleks dengan ketajaman fiqh dan kebersihan hati",
+        "Para sahabat mengasingkan diri daripada urusan ekonomi dan pentadbiran",
+        "Mereka melarang kepakaran bidang masing-masing"
+      ],
+      "ans": 1,
+      "exp": "Riwayat sahabat menghadapi perkembangan zaman ‘Uthmān mengilhami keupayaan pendakwah menyesuaikan metodologi tarbiah dengan era pengkhususan."
+    },
+    {
+      "groupId": "g6",
+      "type": "multi",
+      "topic": "Prinsip Kepeloporan & Pengkhususan (Bab 8 & 9)",
+      "q": "Pilih perkara-perkara yang TEPAT daripada Bab 8 (Kepeloporan) dan Bab 9 (Era Pengkhususan):",
+      "opts": [
+        "Menginsafi kedudukan mukmin sebagai khalifah di muka bumi (Naḥnu al-Khulafā’ fī al-Arḍ) yang wajib memanjat mimbar kepimpinan yang telah dibina",
+        "Membangunkan keunggulan kualitatif supaya layak memimpin masyarakat dengan kepimpinan penyayang yang memelihara cita-cita tinggi",
+        "Melaksanakan pengagihan peranan, pengkhususan kepakaran dan kepimpinan kolektif",
+        "Menyerahkan kepimpinan medan awam kepada pihak yang memusuhi Islam kerana beralasan dakwah mesti bersembunyi selamanya"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Bab 8 dan 9 menyeru kepada kematangan kualitatif, pengagihan tugas pakar, dan keberanian memimpin arus masyarakat."
+    },
+    {
+      "groupId": "g6",
+      "type": "multi",
+      "topic": "Rawatan Kelesuan & Keseimbangan Masyarakat (Bab 7)",
+      "q": "Tandakan sikap tepat murabbi dalam Bab 7 (Bersama Kita Memikul Kesukaran):",
+      "opts": [
+        "Mengimbangi antara golongan sederhana (kurang berpelajaran) dengan golongan berpendidikan tinggi",
+        "Mengelakkan kemudaratan keterasingan dengan mengekalkan keterbukaan medan dakwah",
+        "Menghargai sumbangan ikhlas insan biasa tanpa memandang rendah kemampuan mereka",
+        "Membatasi keahlian hanya kepada individu yang bebas daripada sebarang kelemahan manusiawi"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Bab 7 mengkritik elitisme melampau yang melupakan fitrah manusiawi masyarakat umum."
+    },
+    {
+      "groupId": "g6",
+      "type": "match",
+      "topic": "Padanan Tajuk Bab 7, 8 & 9",
+      "q": "Padankan slogan kunci daripada Bab 7–9 (Kolum A) dengan maksud tarbawinya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Ma‘an Nu‘ānī (Bab 7)",
+          "b": "Memikul kepayahan medan bersama pengikut dengan rahmat dan tahap bertingkat"
+        },
+        {
+          "a": "Ism ‘alā Musammā (Bab 8)",
+          "b": "Kualiti prestasi riyādah yang setanding dengan kemuliaan nama dakwah"
+        },
+        {
+          "a": "Naḥnu al-Khulafā’ (Bab 8)",
+          "b": "Kesedaran tanggungjawab memimpin serta memakmurkan bumi"
+        },
+        {
+          "a": "Dhahaba Zaman al-Bidā’iyyah (Bab 9)",
+          "b": "Meninggalkan kerja amatur menuju pengurusan pakar dan kepimpinan kolektif"
+        }
+      ],
+      "exp": "Ketiga-tiga bab ini membawa pendakwah daripada memeluk realiti umat kepada memikul kepeloporan pakar di pentas moden."
+    },
+    {
+      "groupId": "g6",
+      "type": "match",
+      "topic": "Padanan Cabaran & Penyelesaian Bab 7–9",
+      "q": "Padankan cabaran medan (Kolum A) dengan penyelesaiannya dalam Bab 7–9 (Kolum B):",
+      "pairs": [
+        {
+          "a": "Murabbi cepat putus asa melihat futūr",
+          "b": "Menolak elitisme sempit dan menghargai pengorbanan insan sederhana"
+        },
+        {
+          "a": "Mimbar dakwah dibina tetapi kosong pelapis",
+          "b": "Melatih kader berprestasi riyādah memanjat mimbar dengan ilmu"
+        },
+        {
+          "a": "Kerumitan masyarakat moden & pasaran kerja",
+          "b": "Bertarbiah di tengah pasar manusia melalui pengkhususan bidang"
+        },
+        {
+          "a": "Beban tugas tertumpu pada seorang ketua",
+          "b": "Pengagihan peranan dan pengurusan kepimpinan kolektif"
+        }
+      ],
+      "exp": "Setiap cabaran medan diselesaikan dengan penyelarasan tarbiah dan pengkhususan kolektif."
+    },
+    {
+      "groupId": "g6",
+      "type": "tf",
+      "topic": "Mengharapkan Kesempurnaan Mutlak Dari Semua Ahli",
+      "q": "Dalam Bab 7, Syeikh al-Rasyid menegaskan bahawa jemaah wajib menghimpun golongan elit yang berpendidikan tinggi sahaja dan menjauhkan diri daripada masyarakat sederhana supaya imej organisasi sentiasa bersih.",
+      "ans": false,
+      "exp": "Salah! Bab 7 secara khusus menolak elitisme sempit dan menekankan keseimbangan antara golongan sederhana dengan berpendidikan demi menyantuni fitrah ummah."
+    },
+    {
+      "groupId": "g6",
+      "type": "fill",
+      "topic": "Lengkapkan Kepeloporan & Mimbar Bab 8",
+      "q": "Lengkapkan gagasan kepeloporan dalam Bab 8:",
+      "parts": [
+        "Metodologi Prestasi Kepeloporan menuntut tarbiah bergerak dari pandangan syumul dalam fasa bertahap ([0]), melahirkan tokoh yang layak memanjat mimbar kepimpinan serta sedar akan amanah sebagai [1] di muka bumi."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "marḥaliyyah mutadarrijah",
+            "tergesa-gesa",
+            "kebetulan"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "khalifah Allah",
+            "penonton pasif",
+            "pengkritik jalanan"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Marḥaliyyah mutadarrijah dan kesedaran kekhalifahan mengawal langkah riyādah."
+    },
+    {
+      "groupId": "g6",
+      "type": "fill",
+      "topic": "Lengkapkan Era Pengkhususan Bab 9",
+      "q": "Isikan tempat kosong bagi prinsip penyesuaian zaman dalam Bab 9:",
+      "parts": [
+        "Menghadapi zaman yang rumit bermakna zaman kerja amatur atau [0] telah berlalu; keunggulan kualitatif pendakwah dibina menerusi [1] kepakaran, pengagihan peranan, dan kepimpinan penyayang yang kolektif."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "primitif (bidā’iyyah)",
+            "keikhlasan",
+            "musyawarah"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "pengkhususan (takhaṣṣuṣ)",
+            "peniruan membabi buta",
+            "pengasingan"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Zaman moden menuntut anjakan kepada takhaṣṣuṣ dan kepimpinan kolektif penyayang."
+    },
+    {
+      "groupId": "g7",
+      "type": "single",
+      "topic": "Bab 10 — Mandat Agung Tugasan Fizik Dakwah",
+      "q": "Apakah mandat besar dakwah yang diperkenalkan pada pembukaan Bab 10 («Tugasan Fizik Dakwah» / Muhimmah al-Fīziyā’ al-Da‘wiyyah)?",
+      "opts": [
+        "Menukar semua kelas agama menjadi makmal fizik semata-mata",
+        "Gerakan dakwah memikul mandat menyebarkan dan mengukuhkan akidah tauhid dalam kalangan sekelian alam dan zuriat umat Islam yang kian kabur makna imannya — memanfaatkan hujah sains moden, relativiti, dan fizik kuantum",
+        "Menggantikan dalil al-Quran dengan persamaan matematik fizik",
+        "Membantah seluruh penemuan sains moden sebagai sihir"
+      ],
+      "ans": 1,
+      "exp": "Sains moden dan fizik kuantum mematahkan kesombongan materialisme ateis lalu mengukuhkan iman tauhid kepada Pencipta."
+    },
+    {
+      "groupId": "g7",
+      "type": "single",
+      "topic": "Bab 10 — Anjakan Fizik Kuantum berbanding Materialisme",
+      "q": "Apakah «Anjakan Pemutus» (al-Naqlah al-Ḥāsimah) yang direalisasikan oleh Fizik Kuantum sehingga memberi manfaat besar kepada hujah akidah dalam Bab 10?",
+      "opts": [
+        "Fizik kuantum mengesahkan bahawa alam wujud secara kebetulan tanpa hukum",
+        "Fizik kuantum meruntuhkan faham materialisme mekanistik klasik (jirim pejal abadi), menyingkap tabiat zarah subatom penuh rahsia keajaiban ciptaan, ketepatan angka kosmos dan tanda keagungan Ilahi",
+        "Fizik kuantum menafikan keperluan akal dan pemerhatian",
+        "Fizik klasik Newton sudah menamatkan semua persoalan alam"
+      ],
+      "ans": 1,
+      "exp": "Kehalusan mekanik kuantum membuka jendela kefahaman mengenai keteraturan menakjubkan ciptaan Allah melebihi jangkaan materialis klasik."
+    },
+    {
+      "groupId": "g7",
+      "type": "single",
+      "topic": "Bab 10 — Isyarat Persidangan Solvay 1927",
+      "q": "Mengapakah Syeikh al-Rasyid memetik contoh Persidangan Solvay 1927 (Mu’tamar Solvay) dalam «Tujuh Isyarat Pedagogi Kuantum» pada Bab 10?",
+      "opts": [
+        "Kerana ahli fizik di Solvay menolak kerja berpasukan",
+        "Untuk menunjukkan impak luar biasa apabila kelompok elit pemikir terbaik («Qiyādah al-Qillah» — sekitar puluhan ilmuwan bertaraf antarabangsa) berhimpun berbincang mendalam sehingga merombak haluan sains sedunia",
+        "Untuk melarang pelajar Islam mempelajari fizik moden",
+        "Kerana persidangan itu membahas politik Eropah"
+      ],
+      "ans": 1,
+      "exp": "Persidangan Solvay 1927 menghimpunkan tokoh seperti Einstein, Bohr, Planck, Heisenberg dan Curie — membuktikan kuasa himpunan elit berkualiti."
+    },
+    {
+      "groupId": "g7",
+      "type": "single",
+      "topic": "Bab 10 — Isyarat «Matahari Tanpa Planet»",
+      "q": "Apakah kritikan atau amaran di balik tamsilan «Matahari Tanpa Planet» (Syamsun Bilā Kawākib) dalam Tujuh Isyarat Pedagogi Kuantum?",
+      "opts": [
+        "Matahari mesti memusnahkan semua planet di sekelilingnya",
+        "Kehebatan tokoh individu yang bersinar seorang diri tanpa mampu membina orbit pengikut, pasukan pelapis atau institusi pengikut yang menyebarkan cahayanya",
+        "Menyeru pemimpin agar menjauhi sebarang pengikut",
+        "Menafikan kepentingan ilmu astronomi"
+      ],
+      "ans": 1,
+      "exp": "Pemimpin yang hebat tidak cukup bersinar seorang diri («Matahari tanpa planet»), dia mesti membentuk sistem kader di orbitnya."
+    },
+    {
+      "groupId": "g7",
+      "type": "single",
+      "topic": "Bab 10 — «Dia Mendahuluiku Dua Tahun, Lalu Memiliki Dua Akal»",
+      "q": "Apakah hikmah yang terkandung dalam ungkapan Arab yang dipetik di Bab 10: «Dia Mendahuluiku Dua Tahun, Lalu Dia Memiliki Dua Akal»?",
+      "opts": [
+        "Memandang rendah pengalaman para pendahulu",
+        "Mengiktiraf nilai senioriti, pengalaman wilayah dakwah veteran (Ustādhiyyah al-Aqṭār al-Mukhaḍramah), dan kesetiaan generasi baharu terhadap warisan tokoh salaf perjuangan",
+        "Mewajibkan ahli muda menunggu seratus tahun sebelum menyumbang ide",
+        "Menganggap ilmu moden bercanggah dengan pengalaman orang tua"
+      ],
+      "ans": 1,
+      "exp": "Pengalaman lapangan selama dua tahun lebih awal mengajar kematangan strategi dan hikmah yang tidak tergantikan oleh teori semata-mata."
+    },
+    {
+      "groupId": "g7",
+      "type": "single",
+      "topic": "Bab 10 — Sejarah Metodologi Saintifik & Konfederasi Switzerland",
+      "q": "Apakah iktibar perjalanan tamadun sains (Babylon, Mesir, Yunani hingga Islam) dan Konfederasi Switzerland dalam Bab 10?",
+      "opts": [
+        "Sains hanya lahir secara tiba-tiba tanpa sumbangan tamadun Islam",
+        "Metodologi induktif eksperimen (daripada tokoh Islam hingga Bacon) dan kesatuan pelbagai wilayah/canton yang saling melengkapi menjadi kunci kelahiran inovasi bertaraf dunia",
+        "Umat Islam tidak pernah menyumbang kepada sejarah metodologi saintifik",
+        "Konfederasi politik bermakna menghapuskan identiti setiap wilayah"
+      ],
+      "ans": 1,
+      "exp": "Tamadun Islam menyumbang besar merintis kaedah uji kaji saintifik, sementara kesatuan terancang mengumpul kekuatan inovasi."
+    },
+    {
+      "groupId": "g7",
+      "type": "multi",
+      "topic": "Tujuh Isyarat Pedagogi Kuantum (Bab 10)",
+      "q": "Pilih isyarat-isyarat pedagogi kuantum yang dibentangkan dalam Bab 10 (Sab‘iyyat al-Iḥā’āt al-Kammiyyah):",
+      "opts": [
+        "Kepimpinan elit unggul berkualiti (Qiyādah al-Qillah) sebagaimana impak himpunan tokoh di Persidangan Solvay 1927",
+        "Mengelakkan fenomena «Matahari Tanpa Planet» (tokoh hebat tanpa pasukan orbit pelapis)",
+        "Sifat sejagat kreativiti sains serta menggandakan impak dakwah menerusi penguasaan teknologi moden",
+        "Menyeru penutupan universiti sains kerana sains bersifat materialistik"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Kesemua isyarat Bab 10 menyeru pendakwah menjadikan sains moden sebagai tunggangan («Di Atas Belakang Kuda Fizik») untuk mengukuhkan iman dan tamadun."
+    },
+    {
+      "groupId": "g7",
+      "type": "multi",
+      "topic": "Sepuluh Hukum Evolusi Dakwah (‘Usyāriyyah al-Taṭawwur al-Da‘wī)",
+      "q": "Tandakan hukum-hukum dalam «Sepuluh Hukum Evolusi Dakwah» pada Bab 10:",
+      "opts": [
+        "Kesinambungan langkah, sifat bertahap (tadarruj) dan perancangan berperingkat",
+        "Membina semangat kerja berpasukan (Rūḥ al-Farīq) serta pengkhususan bersepadu (al-Takhaṣṣuṣāt al-Mutakāmilah)",
+        "Pewarisan generasi, kesetiaan kepada perintis serta pengiktirafan kepimpinan wilayah veteran menuju projek ketamadunan syumul",
+        "Melompat peringkat perancangan dengan mengabaikan sejarah generasi terdahulu"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Evolusi dakwah berjalan secara tertib, berpasukan, berkhususan, menghargai generasi veteran dan bervisi tamadun menyeluruh."
+    },
+    {
+      "groupId": "g7",
+      "type": "match",
+      "topic": "Padanan Isyarat Pedagogi Kuantum (Bab 10)",
+      "q": "Padankan istilah pedagogi Bab 10 (Kolum A) dengan pengajaran harakinya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Qiyādah al-Qillah",
+          "b": "Kuasa segolongan kecil tokoh elit berkualiti mengubah arus besar"
+        },
+        {
+          "a": "Syamsun Bilā Kawākib",
+          "b": "Amaran terhadap tokoh cemerlang yang gagal membina orbit pasukan"
+        },
+        {
+          "a": "Mu’tamar Solvay 1927",
+          "b": "Model himpunan pakar teratas merubah paradigma sains dunia"
+        },
+        {
+          "a": "Al-Naqlah al-Ḥāsimah",
+          "b": "Anjakan fizik kuantum meruntuhkan faham materialisme mekanistik"
+        }
+      ],
+      "exp": "Pengarang mengolah sejarah fizik moden menjadi tamsilan berharga bagi fiqh pembinaan kader."
+    },
+    {
+      "groupId": "g7",
+      "type": "match",
+      "topic": "Padanan Hukum Evolusi Dakwah (Bab 10)",
+      "q": "Padankan prinsip Evolusi Dakwah Bab 10 (Kolum A) dengan maknanya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Rūḥ al-Farīq",
+          "b": "Semangat kerja berpasukan menggantikan gerak kerja bersendirian"
+        },
+        {
+          "a": "Al-Takhaṣṣuṣāt al-Mutakāmilah",
+          "b": "Pengkhususan kepakaran berbeza yang saling melengkapi"
+        },
+        {
+          "a": "Aqṭār Mukhaḍramah",
+          "b": "Ketokohan wilayah dakwah veteran yang matang mengharungi zaman"
+        },
+        {
+          "a": "Masyrū‘ Ḥaḍārī Syumūlī",
+          "b": "Projek pembinaan ketamadunan Islam yang menyeluruh"
+        }
+      ],
+      "exp": "Sepuluh Hukum Evolusi memastikan gerakan terus bertumbuh tanpa kehilangan akar sejarahnya."
+    },
+    {
+      "groupId": "g7",
+      "type": "tf",
+      "topic": "Sains Moden Sebagai Peneguh Akidah Tauhid",
+      "q": "Dalam Bab 10, Syeikh al-Rasyid mengisytiharkan kewajipan mendorong para pendakwah menguasai fizik kuantum dan sains moden sebagai salah satu rukun penting dalam mempromosikan keimanan dan mendidik generasi baharu.",
+      "ans": true,
+      "exp": "Benar! Menguasai fizik dan sains moden menundukkan keraguan ateis dan memperkaya hujah tauhid generasi muda terpelajar."
+    },
+    {
+      "groupId": "g7",
+      "type": "tf",
+      "topic": "Menolak Kerja Berpasukan dalam Evolusi Dakwah",
+      "q": "Menurut Hukum Evolusi Dakwah dalam Bab 10, ketokohan individu yang bekerja terpisah tanpa semangat berpasukan (Rūḥ al-Farīq) adalah lebih cekap daripada pengkhususan bersepadu.",
+      "ans": false,
+      "exp": "Salah! Hukum Kedua dan Ketiga Evolusi Dakwah secara jelas menekankan Rūḥ al-Farīq dan al-Takhaṣṣuṣāt al-Mutakāmilah."
+    },
+    {
+      "groupId": "g7",
+      "type": "fill",
+      "topic": "Lengkapkan Tujuh Isyarat Kuantum Bab 10",
+      "q": "Lengkapkan petikan gagasan Fizik Dakwah dalam Bab 10:",
+      "parts": [
+        "Menerusi anjakan pemutus Fizik [0], hujah keimanan diperkukuh menentang materialisme. Di samping itu, pendakwah diingatkan agar tidak menjadi [1] yang hebat bersinar seorang diri tanpa membentuk pasukan pelapis di orbitnya."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "Kuantum",
+            "Mitologi",
+            "Kelesuan"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "Matahari Tanpa Planet",
+            "Bulan Penuh Bintang",
+            "Pasukan Bersatu"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Fizik Kuantum dan amaran Syamsun Bilā Kawākib adalah dua tunjang Bab 10."
+    },
+    {
+      "groupId": "g7",
+      "type": "fill",
+      "topic": "Lengkapkan Evolusi & Inovasi Bab 10",
+      "q": "Isikan tempat kosong berkaitan metodologi saintifik dan evolusi Bab 10:",
+      "parts": [
+        "Gerakan dakwah membina kekuatan melalui semangat kerja berpasukan ([0]) serta menghargai kesetiaan pewarisan generasi terhadap perintis salaf; bergerak maju bagaikan [1] di belakang kuda fizik membuka gelanggang zaman."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "Rūḥ al-Farīq",
+            "Sifat Solo",
+            "Pertelagahan"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "penunggang",
+            "pengelak",
+            "pengkritik"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Rūḥ al-Farīq dan kesediaan menunggang ilmu fizik membuka gelanggang dakwah global."
+    },
+    {
+      "groupId": "g8",
+      "type": "single",
+      "topic": "Bab 11 — Cukup di Sini (Qaṭ) & «Tarbiah Sugesti Industri»",
+      "q": "Mengapakah Bab 11 («Tarbiah Berpandukan Sugesti Industri») dibuka dengan ungkapan «Qaṭ» (Cukup di Sini) dan menyeru gerakan bersekutu dengan majoriti umat dalam bidang perindustrian serta perniagaan?",
+      "opts": [
+        "Untuk menggesa ahli berhenti daripada segala ibadah sunat",
+        "Kerana kefahaman fizik dan teori semata-mata tidak memadai tanpa asas perindustrian, perdagangan, dan kemandirian ekonomi — sebagaimana sahabat awal mendirikan kuasa negara atas sokongan ekonomi halal",
+        "Kerana kilang industri bercanggah dengan sejarah para sahabat",
+        "Supaya gerakan meninggalkan politik dan pendidikan"
+      ],
+      "ans": 1,
+      "exp": "Sugesti industri menerbitkan disiplin kerja, kemandirian harta halal dan jangkitan positif kemajuan kepada majoriti umat Islam."
+    },
+    {
+      "groupId": "g8",
+      "type": "single",
+      "topic": "Bab 11 — Mazhab Salaf Terhadap Pasar & Perniagaan",
+      "q": "Apakah contoh dalil dan amalan salaf yang dikemukakan dalam Bab 11 bagi memuliakan sektor perniagaan dan perindustrian?",
+      "opts": [
+        "Larangan keras terhadap segala bentuk perniagaan di pasar",
+        "Bab mengenai pasar dalam Ṣaḥīḥ al-Bukhārī, ungkapan Umar bin al-Khaṭṭāb RA («Perniagaan itu satu pertiga pemerintahan»), ayat kesetaraan berniaga dan berjihad (al-Muzzammil: 20), serta pengorbanan harta Abu Bakr, Uthman dan Sa‘d bin ‘Ubādah RA",
+        "Anggapan bahawa pemilik industri sentiasa lebih hina daripada pekerja bergaji",
+        "Pengajaran bahawa umat miskin dilarang merancang pembangunan ekonomi"
+      ],
+      "ans": 1,
+      "exp": "Bab 11 membongkar khazanah hadis dan sirah bahawa usahawan beriman dan pemilik industri halal ialah tulang belakang kekuatan Islam."
+    },
+    {
+      "groupId": "g8",
+      "type": "single",
+      "topic": "Bab 11 — Pengajaran Ribuan Beca Dhaka vs Pemilik Industri",
+      "q": "Apakah mesej ekonomi strategik daripada perbandingan «Jurutera Bergaji vs Pemilik Industri» serta kisah «Ribuan Beca di Kota Dhaka» dalam Bab 11?",
+      "opts": [
+        "Umat Islam patut kekal sebagai pekerja makan gaji paling bawah sahaja",
+        "Bekerja sebagai buruh fizikal berulang tanpa memiliki teknologi dan pemilikan industri mengekalkan kemiskinan umat; kader berilmu mesti naik menjadi pemilik industri yang mencipta peluang dan menerajui ekonomi",
+        "Mengharamkan bidang kejuruteraan daripada masyarakat Islam",
+        "Menyerahkan semua pemilikan kilang kepada syarikat luar negara"
+      ],
+      "ans": 1,
+      "exp": "Pemilikan industri membebaskan tenaga kerja umat, mencipta pekerjaan dan mengangkat maruah ekonomi negara Islam."
+    },
+    {
+      "groupId": "g8",
+      "type": "single",
+      "topic": "Bab 12 — Dua Laluan Kepimpinan Kolektif & «Takdir Blok Positif»",
+      "q": "Dalam Bab 12 («Mencapai Kemuncak»), apakah jaminan sunnatullah mengenai kewujudan «Blok Positif dalam Jemaah»?",
+      "opts": [
+        "Ahli yang sama akan kekal selamanya tanpa berganti generasi",
+        "Takdir menjamin wujudnya blok positif setiap hari walaupun anggotanya silih berganti; tugas kepimpinan ialah menjadi titik fokus yang menghimpunkan serpihan positif tersebut serta memanfaatkan potensi bukan pendakwah",
+        "Jika seorang pemimpin berundur, jemaah pasti pupus serta-merta",
+        "Potensi luar organisasi tidak boleh dilibatkan dalam pelan tamadun"
+      ],
+      "ans": 1,
+      "exp": "Titik fokus kepimpinan menghimpunkan semua aliran sungai kepimpinan dan bakat positif manusia untuk memandu projek peradaban."
+    },
+    {
+      "groupId": "g8",
+      "type": "single",
+      "topic": "Bab 12 — «Seribu Pengaruh» & Sungai Kepimpinan",
+      "q": "Mengapakah Bab 12 memberi amaran: «Melucutkan proses pengumpulan kader daripada sungai-sungai kepimpinannya akan menghentikannya»? ",
+      "opts": [
+        "Kerana pembinaan seseorang pendakwah hanya terhasil oleh satu risalah bercetak sahaja",
+        "Kerana pembentukan peribadi pendakwah berlaku melalui proses kolektif dengan seribu pengaruh (ilmu, syura, dialog, akhlak, cinta awam dan teladan merentas generasi); memutuskan alirannya mengeringkan sumber kader",
+        "Kerana sungai kepimpinan bermaksud monopoli oleh satu keluarga",
+        "Kerana orang awam tidak wajar disayangi oleh para pemimpin"
+      ],
+      "ans": 1,
+      "exp": "Kader lahir daripada ekosistem seribu pengaruh positif yang dipupuk oleh syura, dialog dan kasih kepada masyarakat."
+    },
+    {
+      "groupId": "g8",
+      "type": "single",
+      "topic": "Bab 13 (Khātimah) — Amma Ba‘du: Realiti & Jawatankuasa Tarbiah",
+      "q": "Apakah nada keinsafan dan pesanan akhir Syeikh al-Rasyid kepada jawatankuasa-jawatankuasa tarbiah dalam Bab 13 (Penutup Kitab)?",
+      "opts": [
+        "Mendesak jawatankuasa membuang seluruh ahli yang belum sempurna pada hari ini juga",
+        "Mengakui bahawa melakar gambaran ideal di atas kertas jauh lebih mudah daripada tugas berat jawatankuasa tarbiah yang membumikan cita-cita besar itu ke alam nyata, lalu mendoakan kekuatan buat mereka dan menyeru kepada tarbiah luaran yang praktikal",
+        "Mengumumkan bahawa kitab ini memansuhkan kerja jawatankuasa tarbiah",
+        "Menyeru supaya buku ini disimpan sebagai bacaan rahsia tanpa pelaksanaan"
+      ],
+      "ans": 1,
+      "exp": "Khātimah mempamerkan ketawadukan pengarang menghargai beban amali para pelaksana lapangan sambil membentangkan langkah praktikal."
+    },
+    {
+      "groupId": "g8",
+      "type": "multi",
+      "topic": "Langkah & Dalil Sugesti Industri (Bab 11)",
+      "q": "Pilih hujah dan prinsip sahih mengenai perindustrian dan perniagaan dalam Bab 11:",
+      "opts": [
+        "‘Adwā al-Ṣinā‘ah (jangkitan positif industri) menyebarkan disiplin kerja dan kemandirian ekonomi ke dalam majoriti umat",
+        "Al-Quran menggandingkan pejuang fi sabilillah dan musafir pencari rezeki halal dalam Surah al-Muzzammil ayat 20",
+        "Keteladanan kekayaan Abu Bakr, Uthman bin ‘Affān dan keluarga Sa‘d bin ‘Ubādah RA menjadi hujah salaf dalam harta",
+        "Negara miskin dan tertindas disarankan supaya terus berputus asa daripada membina ekonomi sendiri"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Bab 11 menyanggah alasan kemiskinan dan kezaliman yang melumpuhkan semangat, sebaliknya menggesa peralihan kepada keusahawanan dan pemilikan industri."
+    },
+    {
+      "groupId": "g8",
+      "type": "multi",
+      "topic": "Syarat Pemimpin & Kepimpinan Kolektif (Bab 12)",
+      "q": "Tandakan sifat dan syarat kepimpinan kemuncak yang dirincikan dalam Bab 12:",
+      "opts": [
+        "Berbuat baik, mengamalkan syura, terbuka berdialog serta bersikap proaktif",
+        "Mencintai masyarakat awam dan mengaktifkan fungsi perancangan golongan awam",
+        "Memanfaatkan pelbagai potensi daripada kalangan bukan pendakwah dalam pelan dakwah serta menghimpun kesan merentas generasi",
+        "Memutuskan hubungan dengan golongan awam demi menjaga kesucian diri"
+      ],
+      "ans": [
+        0,
+        1,
+        2
+      ],
+      "exp": "Pemimpin kemuncak mencintai masyarakat awam, berdialog dengan syura dan menghimpun warisan kesan baik merentas generasi."
+    },
+    {
+      "groupId": "g8",
+      "type": "match",
+      "topic": "Padanan Dalil Ekonomi & Industri (Bab 11)",
+      "q": "Padankan tokoh atau nas dalam Bab 11 (Kolum A) dengan pesan ekonomi yang diwakilinya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Umar al-Khaṭṭāb RA",
+          "b": "Perniagaan merupakan satu pertiga daripada kekuatan pemerintahan"
+        },
+        {
+          "a": "Ṣaḥīḥ al-Bukhārī (Bab Pasar)",
+          "b": "Mengiktiraf pasar dan perniagaan halal sebagai medan sahabat mulia"
+        },
+        {
+          "a": "Uthman & Sa‘d bin ‘Ubādah RA",
+          "b": "Model usahawan kaya yang menyumbang besar membela dakwah Islam"
+        },
+        {
+          "a": "‘Adwā al-Ṣinā‘ah",
+          "b": "Jangkitan positif budaya disiplin industri merentas masyarakat"
+        }
+      ],
+      "exp": "Dalil al-Quran, hadis dan sirah mengesahkan peranan strategik ekonomi halal dalam tarbiah umat."
+    },
+    {
+      "groupId": "g8",
+      "type": "match",
+      "topic": "Padanan Kemuncak Kepimpinan & Penutup (Bab 12 & 13)",
+      "q": "Padankan istilah penutup Bab 12–13 (Kolum A) dengan maknanya (Kolum B):",
+      "pairs": [
+        {
+          "a": "Blok Positif (Bab 12)",
+          "b": "Kelompok kebaikan yang sentiasa dijamin takdir wujud silih berganti"
+        },
+        {
+          "a": "Proses Seribu Pengaruh",
+          "b": "Pembentukan pendakwah secara kolektif melalui pelbagai saluran hidup"
+        },
+        {
+          "a": "Jawatankuasa Tarbiah (Bab 13)",
+          "b": "Pelaksana medan yang menurunkan cita-cita ideal kepada rutin amali"
+        },
+        {
+          "a": "Tarbiah Luaran (Bab 13)",
+          "b": "Mendidik kader di tengah realiti masyarakat terbuka secara praktikal"
+        }
+      ],
+      "exp": "Menghubungkan kepimpinan kemuncak (Bab 12) dengan pelan praktikal jawatankuasa lapangan (Bab 13) menyempurnakan kitab ini."
+    },
+    {
+      "groupId": "g8",
+      "type": "tf",
+      "topic": "Pemilik Industri vs Jurutera Bergaji (Bab 11)",
+      "q": "Dalam Bab 11, pengarang menyarankan agar graduan Muslim berusaha membina pemilikan dan keusahawanan industri yang mandiri, bukan sekadar berpuas hati menjadi jurutera makan gaji sepanjang hayat.",
+      "ans": true,
+      "exp": "Benar! Pemilikan industri menghasilkan kekuasaan ekonomi halal yang membela kemerdekaan gerakan dan membuka peluang kepada ratusan keluarga Muslim."
+    },
+    {
+      "groupId": "g8",
+      "type": "tf",
+      "topic": "Menolak Potensi Golongan Bukan Pendakwah (Bab 12)",
+      "q": "Bab 12 menegaskan bahawa pelan tamadun dakwah dilarang keras memanfaatkan sebarang kemahiran atau potensi daripada individu yang belum bergelar pendakwah organisasi.",
+      "ans": false,
+      "exp": "Salah! Subtajuk Bab 12 dengan jelas menyatakan: 'Dalam Kalangan Bukan Pendakwah Terdapat Pelbagai Potensi yang Boleh Dimanfaatkan oleh Pelan Dakwah'."
+    },
+    {
+      "groupId": "g8",
+      "type": "fill",
+      "topic": "Lengkapkan Ekonomi Industri Bab 11",
+      "q": "Lengkapkan falsafah perindustrian dalam Bab 11:",
+      "parts": [
+        "Menerusi Sugesti Industri, gerakan menyebarkan [0] industri ke dalam majoriti umat berpandukan mazhab salaf — termasuk kata-kata Saidina [1] RA bahawa perniagaan ialah satu pertiga daripada kekuatan pemerintahan."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "jangkitan positif (‘adwā al-ṣinā‘ah)",
+            "boikot total",
+            "kelesuan kerja"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "Umar bin al-Khaṭṭāb",
+            "Abu Lahab",
+            "Musailamah"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Budaya industri dan perniagaan halal mendapat dukungan kuat sirah para sahabat khususnya Saidina Umar RA."
+    },
+    {
+      "groupId": "g8",
+      "type": "fill",
+      "topic": "Lengkapkan Kemuncak Kepimpinan & Khātimah",
+      "q": "Isikan tempat kosong berkaitan Bab 12 dan Bab 13:",
+      "parts": [
+        "Kepimpinan kemuncak terbentuk oleh proses kolektif dengan seribu pengaruh, berasaskan cinta kepada masyarakat awam, amalan [0] dan dialog terbuka; sementara dalam Khātimah, jawatankuasa tarbiah ditugaskan menurunkan cita-cita besar ke dalam pelan [1] dan tarbiah luaran."
+      ],
+      "blanks": [
+        {
+          "opts": [
+            "syura",
+            "autokratik",
+            "pertelagahan"
+          ],
+          "ans": 0
+        },
+        {
+          "opts": [
+            "praktikal",
+            "khayalan",
+            "tertutup"
+          ],
+          "ans": 0
+        }
+      ],
+      "exp": "Syura di puncak kepimpinan dan pelaksanaan praktikal di lapangan menutup keseluruhan Manhajiyyah al-Tarbiyyah al-Da‘wiyyah."
+    }
+  ]
+}

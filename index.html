@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=2.0.9_richcontrast">
+  <link rel="stylesheet" href="./css/style.css?v=2.1.0_quiz5jenis">
 
   <!-- Google Fonts: Amiri (Arabic), Outfit (Headings), Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +65,7 @@
       <button type="button" class="tab-btn" data-view="hikmah">✨ Mutiara Hikmah</button>
       <button type="button" class="tab-btn" data-view="carian">🔍 Carian Penuh</button>
       <button type="button" class="tab-btn" data-view="penanda">★ Penanda &amp; Nota Kaki</button>
+      <button type="button" class="tab-btn" data-view="kuiz">📝 Kuiz Pengukuhan (94)</button>
     </div>
   </nav>
 
@@ -172,6 +173,7 @@
           <div class="subtopic-focus-bar" id="subtopicFocusBar" hidden></div>
           <div id="arVoiceBar" class="ar-voice-bar" hidden></div>
           <div id="readerPagesContainer"></div>
+          <div id="readerEndQuiz"></div>
           <div class="chapter-pager" id="chapterPager"></div>
         </div>
       </div>
@@ -258,6 +260,27 @@
       </div>
       <div id="footnotesIndexList"></div>
     </section>
+
+    <!-- VIEW 6: KUIZ PENGUKUHAN 5 JENIS -->
+    <section id="view-kuiz" class="view-section">
+      <div class="chapter-header-card" style="margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div class="ch-ar-lg" dir="rtl">الِاخْتِبَارُ وَالتَّقْوِيمُ الْمَنْهَجِيُّ</div>
+            <h1 style="margin:4px 0 4px;">Kuiz Pengukuhan Manhajiyyah al-Tarbiyyah (94 Soalan · 5 Jenis)</h1>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">MCQ Tunggal · MCQ Multi Jawapan · Padanan A–B · Betul/Salah · Isi Tempat Kosong</p>
+          </div>
+          <div class="fq-head-actions">
+            <span id="quizScorePill" class="fq-score-pill">Keseluruhan: 0 / 94 (0%)</span>
+            <button type="button" class="fq-btn is-locked" id="btnQuizSchemaToggle" aria-disabled="true">🔒 Skema Jawapan</button>
+          </div>
+        </div>
+      </div>
+      <div id="quizDashboard" class="fq-dash"></div>
+      <div id="quizActiveMeta" class="fq-active-meta"></div>
+      <div id="quizSchemaBox" hidden></div>
+      <div id="quizContainer" class="fq-list"></div>
+    </section>
   </main>
 
   <footer class="app-footer">
@@ -285,10 +308,18 @@
     <div class="dialog-body" id="dialogBody"></div>
   </dialog>
 
+  <dialog id="quizLockModal" closedby="any" aria-labelledby="quizLockTitle">
+    <div class="dialog-head">
+      <h1 id="quizLockTitle">🔒 Skema Jawapan Dikunci</h1>
+      <button type="button" class="btn btn-icon" id="closeQuizLockModal" aria-label="Tutup dialog">✕</button>
+    </div>
+    <div class="dialog-body" id="quizLockModalBody"></div>
+  </dialog>
+
   <button type="button" class="fab-top" id="btnBackToTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/app.js?v=2.0.6_nav_home"></script>
+  <script src="./js/app.js?v=2.1.0_quiz5jenis"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>
