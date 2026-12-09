@@ -27,8 +27,8 @@
 
   --brand-primary: light-dark(#164e8c, #4d97eb);
   --brand-deep: light-dark(#0c2d57, #1d5fa7);
-  --brand-accent: light-dark(#c96a16, #f59e0b);
-  --brand-accent-soft: light-dark(rgba(201, 106, 22, 0.12), rgba(245, 158, 11, 0.16));
+  --brand-accent: light-dark(#743303, #f59e0b);
+  --brand-accent-soft: light-dark(rgba(116, 51, 3, 0.12), rgba(245, 158, 11, 0.16));
   --brand-blue-soft: light-dark(rgba(22, 78, 140, 0.09), rgba(77, 151, 235, 0.15));
 
   --border-subtle: light-dark(rgba(15, 39, 75, 0.12), rgba(148, 179, 224, 0.16));
@@ -202,13 +202,13 @@ body {
 }
 
 .btn-amber {
-  background: linear-gradient(135deg, #c96a16, #e88a25);
+  background: linear-gradient(135deg, #9a4805, #b45309);
   color: #ffffff;
   border-color: transparent;
 }
 
 .btn-amber:hover {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
+  background: linear-gradient(135deg, #7c3803, #9a4805);
   color: #ffffff;
   border-color: transparent;
 }
