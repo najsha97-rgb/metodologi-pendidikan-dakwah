@@ -2483,3 +2483,22 @@ body::before {
 .fq-schema-item { padding: 9px 11px; border-radius: 9px; background: var(--bg-surface-alt); border: 1px solid var(--border-subtle); margin-bottom: 8px; font-size: 0.88rem; color: var(--text-main); }
 .fq-lock-bar-wrap { height: 10px; border-radius: 999px; background: var(--bg-surface-alt); border: 1px solid var(--border-subtle); overflow: hidden; }
 .fq-lock-bar { height: 100%; background: linear-gradient(90deg, #047857, #10b981); transition: width 0.25s ease; }
+.btn-translit-pill { display: inline-flex; align-items: center; font-weight: 700; }
+dialog.translit-dialog { width: min(860px, 95vw); max-height: 90vh; }
+dialog.translit-dialog[open] { display: flex; flex-direction: column; }
+.translit-modal-body { overflow-y: auto; flex: 1 1 auto; display: grid; gap: 1rem; padding: 16px 18px; }
+.translit-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface-alt); }
+.translit-foot-note { font-size: 0.8rem; color: var(--text-muted); }
+.translit-intro { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg-surface-alt); }
+.translit-intro h2 { margin: 0 0 4px; font-size: 1rem; color: var(--brand-primary); }
+.translit-intro p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--text-main); }
+.translit-section-title { margin: 0 0 8px; font-size: 0.94rem; font-weight: 800; color: var(--brand-primary); }
+.translit-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.translit-table-wrap { overflow-x: auto; border-radius: 11px; border: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.translit-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; color: var(--text-main); }
+.translit-table th, .translit-table td { padding: 7px 10px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+.translit-table thead th { background: var(--bg-surface-alt); color: var(--brand-primary); font-weight: 700; font-size: 0.8rem; }
+.translit-table tbody tr:last-child td { border-bottom: none; }
+.translit-ar-glyph { font-family: 'Amiri', serif; font-size: 1.15rem; font-weight: 700; color: var(--brand-primary); }
+.translit-rumi-code { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--brand-accent-soft); color: var(--brand-accent); font-weight: 700; font-family: Georgia, serif; }
+.translit-rules-list { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 6px; font-size: 0.87rem; line-height: 1.58; color: var(--text-main); }

@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=2.1.0_quiz5jenis">
+  <link rel="stylesheet" href="./css/style.css?v=2.2.0_translit">
 
   <!-- Google Fonts: Amiri (Arabic), Outfit (Headings), Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +47,9 @@
       </a>
       <div class="topbar-actions">
         <button type="button" class="btn btn-amber" id="btnInstallPwa" hidden>Pasang App</button>
+        <button type="button" class="btn btn-translit-pill" id="openTranslitBtn" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" aria-label="Buka Kaedah Transliterasi Arab–Rumi">
+          <svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Transliterasi</span>
+        </button>
         <button type="button" class="btn btn-icon" id="btnThemeToggle" title="Tukar Tema Cerah / Gelap">
           <span class="theme-icon-to-light" aria-hidden="true">☀️<span class="sr-only">Tukar ke mod cerah</span></span>
           <span class="theme-icon-to-dark" aria-hidden="true">🌙<span class="sr-only">Tukar ke mod gelap</span></span>
@@ -316,10 +319,22 @@
     <div class="dialog-body" id="quizLockModalBody"></div>
   </dialog>
 
+  <dialog id="translitModal" class="translit-dialog" closedby="any" aria-labelledby="translitModalTitle">
+    <div class="dialog-head">
+      <h1 id="translitModalTitle">Kaedah Transliterasi Arab–Rumi Aplikasi</h1>
+      <button type="button" class="btn btn-icon" id="closeTranslitModal" aria-label="Tutup dialog">✕</button>
+    </div>
+    <div class="dialog-body translit-modal-body" id="translitModalBody"></div>
+    <div class="translit-dialog-foot">
+      <span class="translit-foot-note">Piawaian Akademik · JAKIM / DBP — <em>Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</em></span>
+      <button type="button" class="fq-btn primary" id="footerCloseTranslitModal">✕ Tutup</button>
+    </div>
+  </dialog>
+
   <button type="button" class="fab-top" id="btnBackToTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/app.js?v=2.1.0_quiz5jenis"></script>
+  <script src="./js/app.js?v=2.2.0_translit"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>
