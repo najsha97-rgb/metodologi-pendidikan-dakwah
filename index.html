@@ -38,13 +38,18 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#beranda" id="brandHomeLink">
-        <img class="brand-logo" src="./icons/icon-192.png" alt="Kulit Manhajiyyah al-Tarbiyyah al-Da‘wiyyah" width="42" height="42">
-        <div class="brand-text">
-          <div class="brand-title">Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</div>
-          <div class="brand-sub">Siri Iḥyā’ Fiqh al-Da‘wah • Kitab Ketujuh</div>
-        </div>
-      </a>
+      <div class="topbar-start">
+        <button type="button" id="headerMenuBtn" class="header-menu-btn mobile-only" aria-label="Buka Menu Kandungan &amp; Navigasi" title="Buka Menu Kandungan (Bab &amp; Subtajuk)" aria-expanded="false" aria-controls="readerSidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a class="brand" href="#beranda" id="brandHomeLink">
+          <img class="brand-logo" src="./icons/icon-192.png" alt="Kulit Manhajiyyah al-Tarbiyyah al-Da‘wiyyah" width="42" height="42">
+          <div class="brand-text">
+            <div class="brand-title">Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</div>
+            <div class="brand-sub">Siri Iḥyā’ Fiqh al-Da‘wah • Kitab Ketujuh</div>
+          </div>
+        </a>
+      </div>
       <div class="topbar-actions">
         <button type="button" class="btn btn-amber" id="btnInstallPwa" hidden>Pasang App</button>
         <button type="button" class="btn btn-translit-pill" id="openTranslitBtn" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" aria-label="Buka Kaedah Transliterasi Arab–Rumi">
@@ -157,6 +162,26 @@
 
       <div class="reader-layout">
         <aside class="reader-sidebar" id="readerSidebar" aria-label="Isi Kandungan &amp; Subtajuk Bab">
+          <div class="drawer-title-bar drawer-mobile-only">
+            <div class="drawer-brand-mini">
+              <img src="./icons/icon-192.png" alt="" class="drawer-brand-logo" width="28" height="28">
+              <div>
+                <div class="drawer-title-main">Menu &amp; Isi Kandungan</div>
+                <div class="drawer-title-sub">Manhajiyyah al-Tarbiyyah</div>
+              </div>
+            </div>
+            <button type="button" id="closeSidebarBtn" class="btn btn-icon drawer-close-btn mobile-only" aria-label="Tutup Menu">✕</button>
+          </div>
+          <nav class="drawer-nav-tabs drawer-mobile-only" aria-label="Navigasi Pantas Modul">
+            <button type="button" class="drawer-tab-btn active" data-view="beranda" aria-current="page">🏠 Beranda</button>
+            <button type="button" class="drawer-tab-btn" data-view="pembaca">📖 Pembaca Kitab</button>
+            <button type="button" class="drawer-tab-btn" data-view="infografik">📊 Ringkasan &amp; Infografik</button>
+            <button type="button" class="drawer-tab-btn" data-view="pbi">🏛️ Gagasan PBI</button>
+            <button type="button" class="drawer-tab-btn" data-view="hikmah">✨ Mutiara Hikmah</button>
+            <button type="button" class="drawer-tab-btn" data-view="carian">🔍 Carian Penuh</button>
+            <button type="button" class="drawer-tab-btn" data-view="penanda">★ Penanda &amp; Nota Kaki</button>
+            <button type="button" class="drawer-tab-btn" data-view="kuiz">📝 Kuiz (94)</button>
+          </nav>
           <div class="sidebar-tabs" role="tablist" aria-label="Pilih Senarai Subtajuk atau Bab">
             <button type="button" class="sidebar-tab-btn active" data-side-tab="subtopics" id="btnSideTabSubtopics" role="tab" aria-selected="true">📑 Subtajuk</button>
             <button type="button" class="sidebar-tab-btn" data-side-tab="chapters" id="btnSideTabChapters" role="tab" aria-selected="false">📚 14 Bab</button>
@@ -170,6 +195,7 @@
             <ul class="sidebar-list" id="sidebarChapters"></ul>
           </div>
         </aside>
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
 
         <div class="reader-content-area">
           <div class="chapter-header-card" id="readerChapterHeader"></div>

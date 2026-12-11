@@ -837,6 +837,112 @@
     return html.join('');
   }
 
+  // --- Mobile & Tablet Drawer Controller ---
+  const mobileMq = window.matchMedia('(max-width: 1024px)');
+  let lastSidebarTrigger = null;
+
+  function setOutsideDrawerInert(isInert) {
+    ['header.topbar', 'nav.nav-tabs', 'main.app-main', 'footer.site-footer'].forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el) el.inert = isInert;
+    });
+  }
+
+  function syncSidebarMount() {
+    const sidebar = document.getElementById('readerSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const layout = document.querySelector('#view-pembaca .reader-layout');
+    const contentArea = document.querySelector('#view-pembaca .reader-content-area');
+    if (!sidebar || !backdrop || !layout || !contentArea) return;
+
+    if (mobileMq.matches) {
+      if (sidebar.parentElement !== document.body) {
+        document.body.appendChild(backdrop);
+        document.body.appendChild(sidebar);
+      }
+      sidebar.setAttribute('role', 'dialog');
+      if (!sidebar.classList.contains('mobile-open')) sidebar.inert = true;
+    } else {
+      closeMobileSidebar(false);
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      sidebar.inert = false;
+      if (sidebar.parentElement !== layout) {
+        layout.insertBefore(sidebar, contentArea);
+        layout.insertBefore(backdrop, contentArea);
+      }
+    }
+  }
+
+  function syncDrawerTriggerStates(isOpen) {
+    ['headerMenuBtn', 'btnToggleSidebar'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+
+  function openMobileSidebar(triggerEl) {
+    const sidebar = document.getElementById('readerSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const closeBtn = document.getElementById('closeSidebarBtn');
+    if (!sidebar || !backdrop) return;
+    if (triggerEl instanceof Element) lastSidebarTrigger = triggerEl;
+    if (mobileMq.matches) syncSidebarMount();
+    sidebar.inert = false;
+    sidebar.classList.add('mobile-open');
+    backdrop.classList.remove('hidden');
+    if (mobileMq.matches) {
+      sidebar.setAttribute('aria-modal', 'true');
+      setOutsideDrawerInert(true);
+      document.body.classList.add('drawer-open');
+    }
+    syncDrawerTriggerStates(true);
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeMobileSidebar(restoreFocus = true) {
+    const sidebar = document.getElementById('readerSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    if (!sidebar || !backdrop) return;
+    const wasOpen = sidebar.classList.contains('mobile-open');
+    sidebar.classList.remove('mobile-open');
+    sidebar.removeAttribute('aria-modal');
+    backdrop.classList.add('hidden');
+    setOutsideDrawerInert(false);
+    document.body.classList.remove('drawer-open');
+    if (mobileMq.matches) sidebar.inert = true;
+    syncDrawerTriggerStates(false);
+    const targetBtn = (lastSidebarTrigger && document.contains(lastSidebarTrigger))
+      ? lastSidebarTrigger
+      : (document.getElementById('headerMenuBtn') || document.getElementById('btnToggleSidebar'));
+    if (wasOpen && restoreFocus && targetBtn && mobileMq.matches) {
+      targetBtn.focus();
+    }
+  }
+
+  function setupDrawerSwipeGesture() {
+    const sidebar = document.getElementById('readerSidebar');
+    if (!sidebar) return;
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    sidebar.addEventListener('touchstart', (e) => {
+      if (!mobileMq.matches || !sidebar.classList.contains('mobile-open') || e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    sidebar.addEventListener('touchend', (e) => {
+      if (!tracking || e.changedTouches.length !== 1) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (dx < -56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        closeMobileSidebar(true);
+      }
+    }, { passive: true });
+  }
+
   // --- View Switching ---
   function switchView(viewName) {
     stopArabicSpeech();
@@ -846,6 +952,12 @@
     });
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+    document.querySelectorAll('.drawer-tab-btn').forEach((btn) => {
+      const active = btn.dataset.view === viewName;
+      btn.classList.toggle('active', active);
+      if (active) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
     });
     if (viewName === 'penanda') {
       renderBookmarksView();
@@ -1064,7 +1176,7 @@
         .join('');
       subDiv.querySelectorAll('[data-sec-idx]').forEach((b) => {
         b.addEventListener('click', () => {
-          document.getElementById('readerSidebar')?.classList.remove('mobile-open');
+          closeMobileSidebar(false);
           selectSubtopicSection(chapterData, Number(b.dataset.secIdx), true);
         });
       });
@@ -1085,7 +1197,7 @@
         .join('');
       ul.querySelectorAll('[data-side-ch]').forEach((b) => {
         b.addEventListener('click', () => {
-          document.getElementById('readerSidebar')?.classList.remove('mobile-open');
+          closeMobileSidebar(false);
           switchSidebarTab('subtopics');
           openChapter(b.dataset.sideCh);
         });
@@ -2095,9 +2207,36 @@
     document.getElementById('btnCoverPhilosophy')?.addEventListener('click', openCoverPhilosophyDialog);
     document.getElementById('btnCoverPhilosophyImg')?.addEventListener('click', openCoverPhilosophyDialog);
 
-    document.getElementById('btnToggleSidebar')?.addEventListener('click', () => {
-      document.getElementById('readerSidebar')?.classList.toggle('mobile-open');
+    document.getElementById('headerMenuBtn')?.addEventListener('click', () => {
+      const btn = document.getElementById('headerMenuBtn');
+      const sb = document.getElementById('readerSidebar');
+      if (sb?.classList.contains('mobile-open')) closeMobileSidebar(true);
+      else openMobileSidebar(btn);
     });
+    document.getElementById('btnToggleSidebar')?.addEventListener('click', () => {
+      const btn = document.getElementById('btnToggleSidebar');
+      const sb = document.getElementById('readerSidebar');
+      if (sb?.classList.contains('mobile-open')) closeMobileSidebar(true);
+      else openMobileSidebar(btn);
+    });
+    document.getElementById('closeSidebarBtn')?.addEventListener('click', () => closeMobileSidebar(true));
+    document.getElementById('sidebarBackdrop')?.addEventListener('click', () => closeMobileSidebar(true));
+    document.querySelectorAll('.drawer-tab-btn[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.view;
+        closeMobileSidebar(false);
+        if (v === 'pembaca' && state.currentChapterId) openChapter(state.currentChapterId);
+        else switchView(v);
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('readerSidebar')?.classList.contains('mobile-open')) {
+        closeMobileSidebar(true);
+      }
+    });
+    if (mobileMq.addEventListener) mobileMq.addEventListener('change', syncSidebarMount);
+    else if (mobileMq.addListener) mobileMq.addListener(syncSidebarMount);
+    setupDrawerSwipeGesture();
 
     // Sidebar tabs: Subtajuk Bab Ini (top default) vs 14 Bab
     document.querySelectorAll('.sidebar-tab-btn[data-side-tab]').forEach((btn) => {
@@ -3009,6 +3148,7 @@
     const savedFocus = readLS(STORAGE_KEYS.FOCUS_MODE, 'subtopic');
     state.focusMode = savedFocus === 'all' ? 'all' : 'subtopic';
 
+    syncSidebarMount();
     bindEvents();
     renderVoiceBar();
 
