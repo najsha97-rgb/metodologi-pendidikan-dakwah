@@ -300,7 +300,7 @@
         if (myId !== state.ttsSessionId) return;
         if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
         stopArabicSpeech();
-        showToast('Suara Arab gagal dimainkan. Sila aktifkan pek bahasa Arabic di Tetapan Teks-ke-Pertuturan peranti anda.');
+        showToast('Suara Arab gagal dimainkan. Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) & aktifkan pek Arabic di Tetapan TTS telefon.');
       };
       try { if (synth.paused) synth.resume(); } catch {}
       synth.speak(u);
@@ -433,7 +433,7 @@
       } else {
         readerBar.hidden = false;
         if (!voices.length) {
-          readerBar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Buka di <strong>Microsoft Edge</strong> atau pasang pek bahasa <em>Arabic (Saudi Arabia)</em> untuk suara <strong>Microsoft Hamed / Zariyah</strong>.</span>';
+          readerBar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Guna pelayar <strong>Chrome</strong>, <strong>Firefox</strong> atau <strong>Edge</strong> (elak <em>Samsung / Mi Browser</em>) &amp; pasang pek bahasa <em>Arabic</em> di Tetapan TTS telefon.</span>';
         } else {
           readerBar.innerHTML = buildVoiceAndRateSelectHtml(voices, chosen, 'selAr');
           wireVoiceSelectPair('selAr');
@@ -456,7 +456,7 @@
         `;
         const voiceHtml = voices.length
           ? buildVoiceAndRateSelectHtml(voices, chosen, 'selQuotes')
-          : '<span>ℹ️ Tip: Buka di Microsoft Edge / aktifkan suara Arab untuk bacaan berterusan.</span>';
+          : '<span>ℹ️ Tip: Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) &amp; aktifkan suara Arab di Tetapan TTS.</span>';
         quotesBar.innerHTML = `${playlistHtml} ${voiceHtml}`;
         if (voices.length) wireVoiceSelectPair('selQuotes');
         document.getElementById('btnPlayAllQuotes')?.addEventListener('click', () => {

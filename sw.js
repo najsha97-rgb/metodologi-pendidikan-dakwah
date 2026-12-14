@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manhajiah-pwa-v2.3.0-drawer-tts4';
+const CACHE_NAME = 'manhajiah-pwa-v2.3.0-drawer-tts5';
 const CORE_ASSETS = [
   './',
   './index.html',
