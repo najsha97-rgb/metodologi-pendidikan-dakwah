@@ -852,7 +852,7 @@
     {
       "id": "ch13",
       "number": "13",
-      "title": "Penutup Kitab (Khātimah)",
+      "title": "Penutup Buku (Khātimah)",
       "arabicTitle": "خَاتِمَةُ الْكِتَابِ",
       "pageStart": 371,
       "pageEnd": 374,
@@ -900,10 +900,10 @@
     {
       "num": "02",
       "cat": "asas",
-      "catLabel": "Peta Kitab",
+      "catLabel": "Peta Buku",
       "title": "Peta Evolusi 4 Tahap Besar Kitab Manhajiah (Bab 1 – 12 + Penutup)",
       "arabic": "خَرِيطَةُ التَّدَرُّجِ الْمَنْهَجِيِّ لِلْكِتَابِ",
-      "ref": "Keseluruhan Kitab • MS 13 – 374",
+      "ref": "Keseluruhan Buku • MS 13 – 374",
       "cid": "ch01",
       "page": 13,
       "layout": "flow-4",

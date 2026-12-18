@@ -134,7 +134,7 @@
       "topic": "Teras Mukadimah & Inisiatif Bab 1",
       "q": "Pilih pernyataan yang BETUL mengenai kandungan Mukadimah dan Bab 1 Manhajiyyah al-Tarbiyyah al-Da‘wiyyah:",
       "opts": [
-        "Epigraf kitab menghimpunkan tiga unsur pembinaan jiwa: «Sayfun ... wa Miḥrābun ... wa Dam‘atu ‘Ābidin»",
+        "Epigraf buku menghimpunkan tiga unsur pembinaan jiwa: «Sayfun ... wa Miḥrābun ... wa Dam‘atu ‘Ābidin»",
         "Hidayah ialah kurniaan kekuasaan Ilahi yang mendidik hati di balik ikhtiar murabbi yang lentur lagi bijaksana",
         "Bab 1 mencadangkan inisiatif strategik industri media dan tarbiah moden untuk menyaingi pengaruh negatif al-sam‘ dan al-baṣar",
         "Kata-kata nasihat lisan tanpa teladan diri terbukti lebih kuat mengubah jiwa manusia berbanding qudwah amali"
@@ -144,7 +144,7 @@
         1,
         2
       ],
-      "exp": "Epigraf kitab, tabir hidayah Ilahi serta keutamaan qudwah dan inovasi media tarbiah moden ditegaskan dalam Mukadimah & Bab 1."
+      "exp": "Epigraf buku, tabir hidayah Ilahi serta keutamaan qudwah dan inovasi media tarbiah moden ditegaskan dalam Mukadimah & Bab 1."
     },
     {
       "groupId": "g1",
@@ -187,7 +187,7 @@
           "b": "Percampuran pelbagai acuan didikan persekitaran dalam diri kader"
         }
       ],
-      "exp": "Keempat-empat elemen ini meletakkan asas kesedaran rohani dan sosiologi pendidikan kitab ketujuh."
+      "exp": "Keempat-empat elemen ini meletakkan asas kesedaran rohani dan sosiologi pendidikan buku ketujuh."
     },
     {
       "groupId": "g1",
@@ -203,7 +203,7 @@
       "topic": "Lengkapkan Epigraf & Kisah Awal",
       "q": "Lengkapkan unsur epigraf dan kesimpulan Mukadimah:",
       "parts": [
-        "Epigraf utama kitab ini berbunyi «[0] ... wa Miḥrābun ... wa Dam‘atu ‘Ābidin». Dalam Mukadimah pula, pengarang menegaskan bahawa metodologi tarbiah berkembang melalui percikan pemikiran [1] yang diuji di relau pengalaman."
+        "Epigraf utama buku ini berbunyi «[0] ... wa Miḥrābun ... wa Dam‘atu ‘Ābidin». Dalam Mukadimah pula, pengarang menegaskan bahawa metodologi tarbiah berkembang melalui percikan pemikiran [1] yang diuji di relau pengalaman."
       ],
       "blanks": [
         {
@@ -1591,11 +1591,11 @@
       "groupId": "g8",
       "type": "single",
       "topic": "Bab 13 (Khātimah) — Amma Ba‘du: Realiti & Jawatankuasa Tarbiah",
-      "q": "Apakah nada keinsafan dan pesanan akhir Syeikh al-Rasyid kepada jawatankuasa-jawatankuasa tarbiah dalam Bab 13 (Penutup Kitab)?",
+      "q": "Apakah nada keinsafan dan pesanan akhir Syeikh al-Rasyid kepada jawatankuasa-jawatankuasa tarbiah dalam Bab 13 (Penutup Buku)?",
       "opts": [
         "Mendesak jawatankuasa membuang seluruh ahli yang belum sempurna pada hari ini juga",
         "Mengakui bahawa melakar gambaran ideal di atas kertas jauh lebih mudah daripada tugas berat jawatankuasa tarbiah yang membumikan cita-cita besar itu ke alam nyata, lalu mendoakan kekuatan buat mereka dan menyeru kepada tarbiah luaran yang praktikal",
-        "Mengumumkan bahawa kitab ini memansuhkan kerja jawatankuasa tarbiah",
+        "Mengumumkan bahawa buku ini memansuhkan kerja jawatankuasa tarbiah",
         "Menyeru supaya buku ini disimpan sebagai bacaan rahsia tanpa pelaksanaan"
       ],
       "ans": 1,
@@ -1685,7 +1685,7 @@
           "b": "Mendidik kader di tengah realiti masyarakat terbuka secara praktikal"
         }
       ],
-      "exp": "Menghubungkan kepimpinan kemuncak (Bab 12) dengan pelan praktikal jawatankuasa lapangan (Bab 13) menyempurnakan kitab ini."
+      "exp": "Menghubungkan kepimpinan kemuncak (Bab 12) dengan pelan praktikal jawatankuasa lapangan (Bab 13) menyempurnakan buku ini."
     },
     {
       "groupId": "g8",

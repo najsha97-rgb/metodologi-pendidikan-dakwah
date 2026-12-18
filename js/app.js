@@ -1418,7 +1418,7 @@
     ch10: { openPage: 217, msBadge: 'BAB 10',        msNum: '10', arOrdinal: 'الْبَابُ الْعَاشِرُ',     arNum: '١٠', msShort: 'Tugasan Fizik Dakwah' },
     ch11: { openPage: 297, msBadge: 'BAB 11',        msNum: '11', arOrdinal: 'الْبَابُ الْحَادِيَ عَشَرَ', arNum: '١١', msShort: 'Tarbiah Berpandukan Sugesti Industri' },
     ch12: { openPage: 338, msBadge: 'BAB 12',        msNum: '12', arOrdinal: 'الْبَابُ الثَّانِيَ عَشَرَ', arNum: '١٢', msShort: 'Mencapai Kemuncak' },
-    ch13: { openPage: 371, msBadge: 'PENUTUP KITAB', msNum: '۞',  arOrdinal: 'خَاتِمَةُ الْكِتَابِ',   arNum: '۞',  msShort: 'Penutup Kitab (Khātimah)' },
+    ch13: { openPage: 371, msBadge: 'PENUTUP BUKU', msNum: '۞',  arOrdinal: 'خَاتِمَةُ الْكِتَابِ',   arNum: '۞',  msShort: 'Penutup Buku (Khātimah)' },
   };
 
   function stripLeadingChapterTitleMs(md, cid) {
@@ -1721,7 +1721,7 @@
   function renderBookmarksView() {
     const wrap = document.getElementById('bookmarksList');
     if (!state.bookmarks.length) {
-      wrap.innerHTML = `<div class="spotlight-card"><p style="margin:0;color:var(--text-muted);">Belum ada halaman yang ditanda. Tekan butang <strong>☆ Tanda</strong> pada mana-mana halaman di dalam Pembaca Kitab untuk menyimpannya di sini.</p></div>`;
+      wrap.innerHTML = `<div class="spotlight-card"><p style="margin:0;color:var(--text-muted);">Belum ada halaman yang ditanda. Tekan butang <strong>☆ Tanda</strong> pada mana-mana halaman di dalam Pembaca Buku untuk menyimpannya di sini.</p></div>`;
       return;
     }
     wrap.innerHTML = state.bookmarks
@@ -1988,6 +1988,15 @@
         <p style="margin:4px 0 0;color:#dbeafe;font-size:0.95rem;">${escHtml(d.subtitle)}</p>
       </div>
 
+      <div class="pbi-stage" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div class="pbi-stage-tag" style="margin-bottom:4px;">📕 Dokumen Rujukan Am Peradaban</div>
+          <div style="font-weight:700;color:var(--text-main);font-size:0.96rem;">Gagasan Ummah Fadhilah, Kuasa Nasional &amp; Peradaban Baru Islam (PBI)</div>
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">Dokumen pengenalan am kerangka tasawur strategik &amp; wawasan 100 tahun kedua (PDF, 425 KB).</div>
+        </div>
+        <a href="./Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:var(--brand-deep);color:#ffffff;font-weight:700;font-size:0.88rem;text-decoration:none;border:1px solid var(--border-strong);flex-shrink:0;">📕 Buka Dokumen Am (.pdf)</a>
+      </div>
+
       <!-- TAHAP 1: TETRALOGI -->
       <section class="pbi-stage">
         <div class="pbi-stage-tag">🌱 Tahap 1: Tetralogi Asas Siri Iḥyā’ Fiqh al-Da‘wah (Pembinaan Dalaman Saf)</div>
@@ -2007,7 +2016,7 @@
 
       <!-- TAHAP 2: MANHAJIYYAH -->
       <section class="pbi-hero-bridge">
-        <div class="hero-badge">👑 Tahap 2: Kitab Ketujuh — Enjin Kejuruteraan Insan Peradaban</div>
+        <div class="hero-badge">👑 Tahap 2: Buku Ketujuh — Enjin Kejuruteraan Insan Peradaban</div>
         <div class="hero-arabic" dir="rtl" style="font-size:1.65rem;">${escHtml(d.position.bridge.ar)}</div>
         <h2 style="font-family:'Outfit',sans-serif;margin:4px 0 6px;font-size:1.35rem;">${escHtml(d.position.bridge.name)} — ${escHtml(d.position.bridge.role)}</h2>
         <p style="margin:0;color:#d6e2f5;font-size:0.94rem;line-height:1.68;">${escHtml(d.position.bridge.desc)}</p>
@@ -2042,7 +2051,7 @@
           <table class="pbi-matrix-table">
             <thead>
               <tr>
-                <th>Bahagian Kitab</th>
+                <th>Bahagian Buku</th>
                 <th>Teras Doktrin Tarbawi</th>
                 <th>Sasaran</th>
                 <th>Impak Strategik</th>
@@ -2207,15 +2216,15 @@
 
     function openCoverPhilosophyDialog() {
       openDialog(
-        '🎨 Falsafah Kulit & Epigraf Kitab',
+        '🎨 Falsafah Kulit & Epigraf Buku',
         `
           <div class="phil-covers-row">
             <div class="phil-cover-card">
-              <img src="./images/cover_manhajiah.jpg" alt="Kulit Hadapan Kitab">
+              <img src="./images/cover_manhajiah.jpg" alt="Kulit Hadapan Buku">
               <div class="phil-cover-cap">Kulit Hadapan — Lukisan Simbolik Pendakwah</div>
             </div>
             <div class="phil-cover-card">
-              <img src="./images/kulit_belakang_manhajiah.jpg" alt="Kulit Belakang Kitab">
+              <img src="./images/kulit_belakang_manhajiah.jpg" alt="Kulit Belakang Buku">
               <div class="phil-cover-cap">Kulit Belakang — Epigraf &amp; Lambang Mihrab</div>
             </div>
           </div>
@@ -2414,10 +2423,10 @@
         'Maklumat Naskhah Digital',
         `
           <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;">
-            <img src="./images/cover_manhajiah.jpg" alt="Kulit Kitab" style="width:110px;border-radius:8px;border:1px solid var(--border-strong);">
+            <img src="./images/cover_manhajiah.jpg" alt="Kulit Buku" style="width:110px;border-radius:8px;border:1px solid var(--border-strong);">
             <div style="flex:1;min-width:200px;">
               <p style="margin:0 0 6px;"><strong>Manhajiyyah al-Tarbiyyah al-Da‘wiyyah</strong><br><em>(Metodologi Pendidikan Dakwah)</em></p>
-              <p style="margin:0 0 6px;font-size:0.9rem;color:var(--text-muted);">Karya: Asy-Syeikh Muhammad Ahmad al-Rasyid <em>rahimahullah</em><br>Siri: <em>Iḥyā’ Fiqh al-Da‘wah</em> — Kitab Ketujuh</p>
+              <p style="margin:0 0 6px;font-size:0.9rem;color:var(--text-muted);">Karya: Asy-Syeikh Muhammad Ahmad al-Rasyid <em>rahimahullah</em><br>Siri: <em>Iḥyā’ Fiqh al-Da‘wah</em> — Buku Ketujuh</p>
               <p style="margin:0 0 8px;font-family:'Amiri',serif;font-size:1.18rem;font-weight:700;color:var(--brand-accent);"><span dir="rtl">«سَيْفٌ ... وَمِحْرَابٌ ... وَدَمْعَةُ عَابِدٍ»</span></p>
               <p style="margin:0 0 6px;font-size:0.86rem;color:var(--text-muted);">Liputan: Mukadimah, Bab 1–12 &amp; Penutup (MS 7 – MS 374 • 88 Subtajuk Fokus)</p>
               <p style="margin:0;font-size:0.88rem;color:var(--text-body);">Penyusun Web-PWA: <strong style="color:var(--brand-primary);">@Nagieb.SY</strong></p>
@@ -2428,7 +2437,7 @@
             <li>Mod <strong>Fokus Subtajuk</strong> memaparkan hanya 1–6 halaman bagi setiap subtajuk untuk bacaan selesa tanpa skrol panjang.</li>
             <li>Semua bab, 150 mutiara hikmah, 12 infografik, carian penuh, dan penanda berfungsi <strong>100% luar talian (Offline PWA)</strong>.</li>
           </ul>
-          <button type="button" class="btn btn-amber" id="btnInfoToCoverPhil">🎨 Lihat Falsafah Kulit &amp; Epigraf Kitab</button>
+          <button type="button" class="btn btn-amber" id="btnInfoToCoverPhil">🎨 Lihat Falsafah Kulit &amp; Epigraf Buku</button>
         `
       );
       document.getElementById('btnInfoToCoverPhil')?.addEventListener('click', openCoverPhilosophyDialog);
@@ -3349,7 +3358,7 @@
       document.getElementById('closeTranslitModal')?.addEventListener('click', () => document.getElementById('translitModal')?.close());
       document.getElementById('footerCloseTranslitModal')?.addEventListener('click', () => document.getElementById('translitModal')?.close());
     } catch (err) {
-      showToast('Gagal memuatkan data kitab — pastikan dilancarkan melalui pelayan HTTP.');
+      showToast('Gagal memuatkan data buku — pastikan dilancarkan melalui pelayan HTTP.');
       console.error(err);
     }
   }

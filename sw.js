@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manhajiah-pwa-v2.3.0-drawer-r2';
+const CACHE_NAME = 'manhajiah-pwa-v2.3.0-drawer-r2-pbi-buku';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const CORE_ASSETS = [
   './data/gagasan_pbi.json',
   './data/quiz_manhajiah.json',
   './js/baqarah-player.js?v=1',
+  './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
 ];
 
 self.addEventListener('install', (event) => {
